@@ -491,8 +491,168 @@
     .feed-user-row {
         display: flex;
         align-items: center;
+        justify-content: space-between;
+        gap: 11px;
+        position: relative;
+    }
+
+    .feed-user-main {
+        min-width: 0;
+        display: flex;
+        align-items: center;
         gap: 11px;
     }
+
+    .post-options {
+        position: relative;
+        margin-left: auto;
+        align-self: flex-start;
+    }
+
+    .post-options-btn {
+        width: 34px;
+        height: 34px;
+        border: none;
+        border-radius: 50%;
+        background: transparent;
+        color: #6b7280;
+        font-size: 24px;
+        font-weight: 900;
+        line-height: 1;
+        cursor: pointer;
+        display: grid;
+        place-items: center;
+        transition: 0.2s;
+    }
+
+        .post-options-btn:hover {
+            background: #f3f4f6;
+            color: #111827;
+        }
+
+    .post-options-menu {
+        display: none;
+        position: absolute;
+        top: 38px;
+        right: 0;
+        width: 145px;
+        padding: 6px;
+        background: white;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
+        z-index: 50;
+    }
+
+        .post-options-menu.open {
+            display: block;
+        }
+
+    .post-option-item {
+        width: 100%;
+        border: none;
+        background: transparent;
+        color: #374151;
+        padding: 9px 10px;
+        border-radius: 8px;
+        text-align: left;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        transition: 0.15s;
+    }
+
+        .post-option-item:hover {
+            background: #f5f7ff;
+            color: #6674ff;
+        }
+
+        .post-option-item.delete {
+            color: #dc2626;
+        }
+
+            .post-option-item.delete:hover {
+                background: #fff1f2;
+                color: #b91c1c;
+            }
+
+    .post-option-form {
+        margin: 0;
+    }
+
+    .post-edit-box {
+        display: none;
+        margin-top: 14px;
+        padding: 14px;
+        background: #f8fafc;
+        border: 1px solid #e5e7eb;
+        border-radius: 14px;
+    }
+
+        .post-edit-box.open {
+            display: block;
+        }
+
+    .post-edit-input {
+        width: 100%;
+        min-height: 96px;
+        resize: vertical;
+        border: 1px solid #d7dce3;
+        border-radius: 12px;
+        padding: 11px 12px;
+        background: white;
+        color: #111827;
+        font-family: inherit;
+        font-size: 14px;
+        line-height: 1.55;
+        outline: none;
+    }
+
+        .post-edit-input:focus {
+            border-color: #6674ff;
+            box-shadow: 0 0 0 3px rgba(102,116,255,0.08);
+        }
+
+    .post-edit-note {
+        margin-top: 7px;
+        color: #8a93a3;
+        font-size: 10px;
+    }
+
+    .post-edit-actions {
+        margin-top: 10px;
+        display: flex;
+        justify-content: flex-end;
+        gap: 8px;
+    }
+
+    .post-edit-cancel,
+    .post-edit-save {
+        min-height: 36px;
+        padding: 8px 13px;
+        border-radius: 10px;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 800;
+        cursor: pointer;
+    }
+
+    .post-edit-cancel {
+        background: white;
+        color: #4b5563;
+        border: 1px solid #dfe3ea;
+    }
+
+    .post-edit-save {
+        background: #6674ff;
+        color: white;
+        border: none;
+    }
+
+        .post-edit-save:hover {
+            background: #5664ef;
+        }
 
     .feed-user-name {
         font-size: 14px;
@@ -1547,23 +1707,119 @@
 
                             <div class="feed-user-row">
 
-                                <div class="feed-avatar">
-                                    @((post.User?.Username ?? "U").Substring(0, 1).ToUpper())
-                                </div>
+                                <div class="feed-user-main">
 
-                                <div>
-
-                                    <div class="feed-user-name">
-                                        @(post.User?.Username ?? "Unknown User")
+                                    <div class="feed-avatar">
+                                        @((post.User?.Username ?? "U").Substring(0, 1).ToUpper())
                                     </div>
 
-                                    <div class="feed-time">
-                                        @(post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt"))
+                                    <div>
+
+                                        <div class="feed-user-name">
+                                            @(post.User?.Username ?? "Unknown User")
+                                        </div>
+
+                                        <div class="feed-time">
+                                            @(post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt"))
+                                        </div>
+
                                     </div>
 
                                 </div>
+
+                                @if (post.UserId == currentUserId)
+                                {
+                                    <div class="post-options">
+
+                                        <button type="button"
+                                                class="post-options-btn"
+                                                aria-label="Post options"
+                                                onclick="togglePostOptions(@post.PostId, event)">
+                                            &#8942;
+                                        </button>
+
+                                        <div class="post-options-menu"
+                                             id="post-options-@post.PostId">
+
+                                            <button type="button"
+                                                    class="post-option-item"
+                                                    onclick="openPostEditor(@post.PostId, event)">
+                                                Edit
+                                            </button>
+
+                                            <form asp-controller="Community"
+                                                  asp-action="DeletePost"
+                                                  method="post"
+                                                  class="post-option-form"
+                                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="postId"
+                                                       value="@post.PostId" />
+
+                                                <button type="submit"
+                                                        class="post-option-item delete">
+                                                    Delete
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </div>
+                                }
 
                             </div>
+
+                            @if (post.UserId == currentUserId)
+                            {
+                                <div class="post-edit-box"
+                                     id="post-edit-@post.PostId">
+
+                                    <form asp-controller="Community"
+                                          asp-action="EditPost"
+                                          method="post">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="postId"
+                                               value="@post.PostId" />
+
+                                        <textarea name="content"
+                                      maxlength="2000"
+                                      class="post-edit-input"
+                                      placeholder="Edit your post...">@post.Content</textarea>
+
+                                        @if (!string.IsNullOrWhiteSpace(post.ImagePath) ||
+                                                                    !string.IsNullOrWhiteSpace(post.VideoPath))
+                                        {
+                                            <div class="post-edit-note">
+                                                Your current picture/video will remain attached.
+                                            </div>
+                                        }
+
+                                        <div class="post-edit-actions">
+
+                                            <button type="button"
+                                                    class="post-edit-cancel"
+                                                    onclick="closePostEditor(@post.PostId)">
+                                                Cancel
+                                            </button>
+
+                                            <button type="submit"
+                                                    class="post-edit-save">
+                                                Save Changes
+                                            </button>
+
+                                        </div>
+
+                                    </form>
+
+                                </div>
+                            }
 
                             @if (!string.IsNullOrWhiteSpace(post.Content))
                             {
@@ -2920,5 +3176,98 @@
 
             }
         );
+
+
+    // ================= POST OWNER OPTIONS =================
+
+    function closePostOptionMenus() {
+
+        document
+            .querySelectorAll(".post-options-menu.open")
+            .forEach(menu =>
+                menu.classList.remove("open")
+            );
+    }
+
+
+    function togglePostOptions(postId, event) {
+
+        if (event) {
+            event.stopPropagation();
+        }
+
+        const menu =
+            document.getElementById(
+                "post-options-" + postId
+            );
+
+        if (!menu) {
+            return;
+        }
+
+        const shouldOpen =
+            !menu.classList.contains("open");
+
+        closePostOptionMenus();
+
+        if (shouldOpen) {
+            menu.classList.add("open");
+        }
+    }
+
+
+    function openPostEditor(postId, event) {
+
+        if (event) {
+            event.stopPropagation();
+        }
+
+        closePostOptionMenus();
+
+        const editor =
+            document.getElementById(
+                "post-edit-" + postId
+            );
+
+        if (!editor) {
+            return;
+        }
+
+        editor.classList.add("open");
+
+        const textarea =
+            editor.querySelector(
+                ".post-edit-input"
+            );
+
+        if (textarea) {
+            textarea.focus();
+        }
+    }
+
+
+    function closePostEditor(postId) {
+
+        const editor =
+            document.getElementById(
+                "post-edit-" + postId
+            );
+
+        if (editor) {
+            editor.classList.remove("open");
+        }
+    }
+
+
+    document.addEventListener(
+        "click",
+        function (event) {
+
+            if (!event.target.closest(
+                    ".post-options")) {
+                closePostOptionMenus();
+            }
+        }
+    );
 
 </script>

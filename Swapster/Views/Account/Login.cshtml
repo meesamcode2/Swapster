@@ -5,280 +5,388 @@
 }
 
 <style>
+    * {
+        box-sizing: border-box;
+    }
+
     .auth-page {
-        margin: 0;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f6f8ff;
+        background: #f6f8ff !important;
+        color: #111827;
     }
 
     .auth-split {
         min-height: 100vh;
+        width: 100%;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        background: radial-gradient(circle at top left, rgba(104, 124, 255, 0.20), transparent 35%), radial-gradient(circle at bottom right, rgba(255, 100, 170, 0.18), transparent 35%), #f6f8ff;
+        grid-template-columns: 1.05fr 0.95fr;
+        background: radial-gradient(circle at top left, rgba(104,124,255,0.18), transparent 35%), radial-gradient(circle at bottom right, rgba(217,87,59,0.10), transparent 34%), #f6f8ff;
     }
+
+    /* ================= LEFT SIDE ================= */
 
     .auth-image-side {
         position: relative;
         overflow: hidden;
-        padding: 60px;
+        padding: 58px 7%;
         display: flex;
         align-items: center;
         justify-content: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
+        background: linear-gradient(135deg, #6674ff 0%, #7580f2 58%, #d9573b 135%);
     }
 
-        .auth-image-side::before {
-            content: "";
-            position: absolute;
-            width: 520px;
-            height: 520px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.16);
-            top: -150px;
-            left: -130px;
-        }
-
+        .auth-image-side::before,
         .auth-image-side::after {
             content: "";
             position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .auth-image-side::before {
+            width: 520px;
+            height: 520px;
+            top: -180px;
+            left: -160px;
+            background: rgba(255,255,255,0.13);
+        }
+
+        .auth-image-side::after {
             width: 420px;
             height: 420px;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.13);
-            bottom: -120px;
-            right: -100px;
+            right: -120px;
+            bottom: -130px;
+            background: rgba(255,255,255,0.10);
         }
 
     .auth-image-overlay {
         position: absolute;
         inset: 0;
-        background: linear-gradient(135deg, rgba(17, 24, 39, 0.20), rgba(17, 24, 39, 0.05));
         z-index: 1;
+        background: linear-gradient(135deg, rgba(17,24,39,0.08), rgba(17,24,39,0.02));
     }
 
     .auth-image-content {
         position: relative;
         z-index: 2;
-        max-width: 520px;
+        width: 100%;
+        max-width: 560px;
         color: white;
     }
 
+
         .auth-image-content h1 {
-            font-size: 56px;
-            line-height: 1.05;
-            font-weight: 900;
-            letter-spacing: -2px;
-            margin: 0 0 22px;
+            margin: 0;
+            max-width: 540px;
+            font-size: clamp(44px, 5vw, 62px);
+            line-height: 1.03;
+            font-weight: 950;
+            letter-spacing: -2.5px;
         }
 
-        .auth-image-content p {
-            font-size: 17px;
+        .auth-image-content > p {
+            max-width: 500px;
+            margin: 20px 0 28px;
+            color: rgba(255,255,255,0.90);
+            font-size: 16px;
             line-height: 1.7;
-            opacity: 0.95;
-            max-width: 460px;
-            margin-bottom: 34px;
         }
 
-    .login-preview {
+    .login-benefits {
         display: grid;
-        gap: 16px;
-        max-width: 430px;
+        gap: 12px;
+        max-width: 500px;
     }
 
-    .preview-card {
-        background: rgba(255, 255, 255, 0.18);
-        border: 1px solid rgba(255, 255, 255, 0.35);
-        backdrop-filter: blur(16px);
-        border-radius: 22px;
-        padding: 18px;
-        display: flex;
+    .benefit-item {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
         align-items: center;
-        gap: 15px;
-        box-shadow: 0 18px 40px rgba(0, 0, 0, 0.12);
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: rgba(255,255,255,0.14);
+        border: 1px solid rgba(255,255,255,0.25);
+        backdrop-filter: blur(12px);
+        box-shadow: 0 14px 28px rgba(19,24,65,0.09);
     }
 
-    .preview-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 16px;
-        background: white;
-        color: #6674ff;
+    .benefit-icon {
+        width: 42px;
+        height: 42px;
         display: grid;
         place-items: center;
-        font-size: 24px;
-        flex-shrink: 0;
+        border-radius: 13px;
+        background: white;
+        color: #6674ff;
+        font-size: 15px;
+        font-weight: 950;
     }
 
-    .preview-card h4 {
-        margin: 0 0 4px;
-        font-size: 16px;
-        font-weight: 800;
+    .benefit-item h4 {
+        margin: 0 0 3px;
+        font-size: 14px;
+        font-weight: 900;
     }
 
-    .preview-card p {
+    .benefit-item p {
         margin: 0;
-        font-size: 13px;
+        color: rgba(255,255,255,0.84);
+        font-size: 11px;
         line-height: 1.5;
-        opacity: 0.88;
     }
+
+    .left-note {
+        margin-top: 20px;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: rgba(255,255,255,0.82);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+
+    .note-icon {
+        width: 22px;
+        height: 22px;
+        display: inline-grid;
+        place-items: center;
+        flex: 0 0 22px;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        border: 1px solid rgba(255,255,255,0.26);
+        color: white;
+        font-size: 11px;
+        font-weight: 950;
+    }
+
+
+    /* ================= RIGHT SIDE ================= */
 
     .auth-form-side {
+        min-height: 100vh;
         display: flex;
         align-items: center;
         justify-content: center;
-        padding: 45px;
+        padding: 42px;
     }
 
     .auth-form-wrapper {
         width: 100%;
         max-width: 460px;
+        padding: 38px;
+        border-radius: 30px;
         background: white;
-        padding: 42px;
-        border-radius: 32px;
-        box-shadow: 0 24px 60px rgba(35, 45, 90, 0.13);
-        border: 1px solid #eef0f7;
+        border: 1px solid #eceef6;
+        box-shadow: 0 24px 60px rgba(35,45,90,0.12);
+    }
+
+    .top-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 22px;
     }
 
     .brand-name {
         display: inline-block;
         text-decoration: none;
-        color: #111827;
-        font-size: 28px;
-        font-weight: 900;
-        margin-bottom: 26px;
+        color: #d9573b !important;
+        font-size: 29px;
+        font-weight: 800;
         letter-spacing: -0.8px;
     }
 
         .brand-name span {
-            color: #6674ff;
+            color: #6674ff !important;
         }
 
-        .brand-name:hover {
+    .back-home {
+        text-decoration: none;
+        color: #7b8190;
+        font-size: 11px;
+        font-weight: 800;
+        transition: 0.2s;
+    }
+
+        .back-home:hover {
             color: #6674ff;
         }
 
     .form-heading {
-        font-size: 34px;
-        font-weight: 900;
-        color: #111827;
-        margin: 0 0 8px;
-        letter-spacing: -1px;
+        margin: 0;
+        font-size: 33px;
+        font-weight: 950;
+        letter-spacing: -1.2px;
     }
 
     .form-subtitle {
+        margin: 8px 0 24px;
         color: #6b7280;
-        margin-bottom: 28px;
+        font-size: 14px;
         line-height: 1.6;
     }
 
+    .welcome-note {
+        margin-bottom: 22px;
+        padding: 12px 14px;
+        border-radius: 15px;
+        background: #f5f7ff;
+        border: 1px solid #e5e9ff;
+        color: #555f72;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+        .welcome-note strong {
+            color: #4f5bd5;
+        }
+
     .form-group {
-        margin-bottom: 18px;
+        margin-bottom: 16px;
     }
 
         .form-group label {
             display: block;
-            font-size: 14px;
-            font-weight: 700;
+            margin-bottom: 7px;
             color: #374151;
-            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 800;
         }
 
     .form-control {
         width: 100%;
-        height: 50px;
-        border-radius: 16px;
+        height: 48px;
+        padding: 11px 14px;
+        border-radius: 14px;
         border: 1px solid #e5e7eb;
-        padding: 12px 15px;
-        font-size: 15px;
-        color: #111827;
+        outline: none;
         background: #f9fafb;
-        transition: 0.25s;
-        box-sizing: border-box;
+        color: #111827;
+        font-size: 14px;
+        transition: 0.2s;
     }
+
+        .form-control::placeholder {
+            color: #a1a7b2;
+        }
 
         .form-control:focus {
             background: white;
             border-color: #6674ff;
-            box-shadow: 0 0 0 4px rgba(102, 116, 255, 0.13);
-            outline: none;
+            box-shadow: 0 0 0 4px rgba(102,116,255,0.11);
+        }
+
+    .password-wrap {
+        position: relative;
+    }
+
+        .password-wrap .form-control {
+            padding-right: 58px;
+        }
+
+    .password-toggle {
+        position: absolute;
+        right: 10px;
+        top: 50%;
+        transform: translateY(-50%);
+        border: none;
+        background: transparent;
+        color: #7b8190;
+        cursor: pointer;
+        font-size: 11px;
+        font-weight: 850;
+        padding: 6px;
+    }
+
+        .password-toggle:hover {
+            color: #6674ff;
         }
 
     .forgot-link {
         text-align: right;
-        margin-top: -6px;
-        margin-bottom: 18px;
+        margin-top: -4px;
+        margin-bottom: 16px;
     }
 
     .auth-error {
-        background: #fff1f2;
-        color: #e11d48;
-        border: 1px solid #fecdd3;
+        margin-bottom: 16px;
         padding: 12px 14px;
-        border-radius: 15px;
-        font-size: 14px;
-        font-weight: 600;
-        margin-bottom: 18px;
+        border-radius: 14px;
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #be123c;
+        font-size: 12px;
+        font-weight: 700;
     }
 
     .auth-btn-primary {
         width: 100%;
-        height: 52px;
+        height: 50px;
+        margin-top: 4px;
         border: none;
-        border-radius: 18px;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        font-size: 15px;
-        font-weight: 900;
-        letter-spacing: 0.6px;
+        border-radius: 15px;
         cursor: pointer;
-        box-shadow: 0 14px 28px rgba(102, 116, 255, 0.28);
-        transition: 0.3s;
-        margin-top: 5px;
+        background: linear-gradient(135deg, #6674ff, #7580f2 62%, #d9573b 135%);
+        color: white;
+        font-size: 13px;
+        font-weight: 900;
+        letter-spacing: 0.5px;
+        box-shadow: 0 14px 28px rgba(102,116,255,0.24);
+        transition: 0.22s;
     }
 
         .auth-btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 18px 36px rgba(102, 116, 255, 0.35);
+            transform: translateY(-2px);
+            box-shadow: 0 18px 34px rgba(102,116,255,0.30);
         }
+
+    .admin-login {
+        margin-top: 12px;
+    }
 
     .auth-btn-dark {
         width: 100%;
-        height: 50px;
-        border-radius: 18px;
-        background: #111827;
-        color: white;
+        height: 48px;
+        border-radius: 14px;
+        border: 1px solid #e5e7eb;
+        background: white;
+        color: #374151;
         text-decoration: none;
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 15px;
+        font-size: 12px;
         font-weight: 850;
-        transition: 0.3s;
-        box-shadow: 0 12px 25px rgba(17, 24, 39, 0.18);
+        transition: 0.2s;
     }
 
         .auth-btn-dark:hover {
-            color: white;
-            transform: translateY(-3px);
-            background: #1f2937;
+            border-color: #cfd4ff;
+            color: #6674ff;
+            background: #fafbff;
         }
 
     .auth-footer-text {
-        margin-top: 26px;
+        margin-top: 22px;
         text-align: center;
         color: #6b7280;
-        font-size: 15px;
+        font-size: 13px;
     }
 
     .auth-link {
         color: #6674ff;
-        font-weight: 800;
+        font-weight: 850;
         text-decoration: none;
     }
 
         .auth-link:hover {
-            color: #ff64aa;
+            color: #d9573b;
         }
 
     @@media (max-width: 992px) {
@@ -287,91 +395,239 @@
         }
 
         .auth-image-side {
-            min-height: 420px;
-            padding: 45px 30px;
+            min-height: auto;
+            padding: 50px 30px;
         }
 
-        .auth-image-content h1 {
-            font-size: 42px;
+        .auth-image-content {
+            max-width: 700px;
         }
-    }
 
-    @@media (max-width: 576px) {
+        .login-benefits {
+            grid-template-columns: repeat(3, 1fr);
+            max-width: none;
+        }
+
+        .benefit-item {
+            grid-template-columns: 1fr;
+            align-items: flex-start;
+        }
+
         .auth-form-side {
-            padding: 24px;
+            min-height: auto;
+            padding: 34px 24px 48px;
         }
 
         .auth-form-wrapper {
-            padding: 28px 22px;
+            max-width: 620px;
+        }
+    }
+
+    @@media (max-width: 680px) {
+        .auth-image-side {
+            padding: 38px 22px;
+        }
+
+        .auth-image-content h1 {
+            font-size: 38px;
+            letter-spacing: -1.5px;
+        }
+
+        .login-benefits {
+            grid-template-columns: 1fr;
+        }
+
+        .auth-form-side {
+            padding: 22px 14px 34px;
+        }
+
+        .auth-form-wrapper {
+            padding: 26px 20px;
             border-radius: 24px;
         }
 
         .form-heading {
             font-size: 28px;
         }
-
-        .auth-image-content h1 {
-            font-size: 34px;
-        }
     }
 </style>
 
 <div class="auth-split">
+
     <div class="auth-image-side">
+
         <div class="auth-image-overlay"></div>
+
         <div class="auth-image-content">
-            <h1>Your skills<br />are waiting.</h1>
-            <p>Log in to continue swapping skills, finding compatible learners, and growing with the Swapster community.</p>
-            <div class="login-preview">
-                <div class="preview-card">
-                    
-                    <div><h4>Explore Skills</h4><p>Find people sharing skills you want to learn.</p></div>
+
+            <h1>
+                Welcome back.<br />
+                Keep learning.<br />
+                Keep improving.
+            </h1>
+
+            <p>
+                Log in to continue discovering skills, connecting with suitable partners,
+                and learning at the time and location that work best for you.
+            </p>
+
+            <div class="login-benefits">
+
+                <div class="benefit-item">
+                    <div>
+                        <h4>Explore Skills</h4>
+                        <p>Find people sharing the skills you want to learn.</p>
+                    </div>
                 </div>
-                <div class="preview-card">
-                    
-                    <div><h4>Continue Swapping</h4><p>Send requests and connect with compatible users.</p></div>
+
+                <div class="benefit-item">
+                    <div>
+                        <h4>Continue Exchanges</h4>
+                        <p>Manage requests and keep your ongoing skill swaps moving.</p>
+                    </div>
                 </div>
-                <div class="preview-card">
-                    
-                    <div><h4>AI Skill Help</h4><p>Use Swapster assistant to get learning guidance.</p></div>
+
+                <div class="benefit-item">
+                    <div>
+                        <h4>Smart Guidance</h4>
+                        <p>Use recommendations and the Swapster assistant when you need help.</p>
+                    </div>
                 </div>
+
             </div>
+
+            <div class="left-note">
+                <span class="note-icon">✓</span>
+                <span>Continue learning from where you left off.</span>
+            </div>
+
         </div>
+
     </div>
 
-    <div class="auth-form-side">
-        <div class="auth-form-wrapper">
-            <a asp-controller="Home" asp-action="Index" class="brand-name">Swap<span>ster</span></a>
-            <h2 class="form-heading">Log in</h2>
-            <p class="form-subtitle">Welcome back! Enter your credentials to continue.</p>
 
-            <form asp-action="Login" method="post">
+    <div class="auth-form-side">
+
+        <div class="auth-form-wrapper">
+
+            <div class="top-row">
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="brand-name">
+                    Swap<span>ster</span>
+                </a>
+
+                <a asp-controller="Home"
+                   asp-action="Index"
+                   class="back-home">
+                    Back to Home
+                </a>
+
+            </div>
+
+            <h2 class="form-heading">
+                Welcome back
+            </h2>
+
+            <p class="form-subtitle">
+                Enter your credentials to continue to your Swapster account.
+            </p>
+
+            <div class="welcome-note">
+                <strong>Your skills, requests and profile are waiting.</strong>
+                Continue from where you left off.
+            </div>
+
+            <form asp-action="Login"
+                  method="post">
+
+                @Html.AntiForgeryToken()
+
                 <div class="form-group">
-                    <label>Email</label>
-                    <input type="email" name="email" class="form-control" placeholder="you@example.com" required />
+                    <label for="loginEmail">Email</label>
+
+                    <input type="email"
+                           id="loginEmail"
+                           name="email"
+                           class="form-control"
+                           placeholder="you@example.com"
+                           autocomplete="email"
+                           required />
                 </div>
+
                 <div class="form-group">
-                    <label>Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="Enter your password" required />
+                    <label for="loginPassword">Password</label>
+
+                    <div class="password-wrap">
+                        <input type="password"
+                               id="loginPassword"
+                               name="password"
+                               class="form-control"
+                               placeholder="Enter your password"
+                               autocomplete="current-password"
+                               required />
+
+                        <button type="button"
+                                class="password-toggle"
+                                onclick="togglePassword('loginPassword', this)">
+                            Show
+                        </button>
+                    </div>
                 </div>
+
                 <div class="forgot-link">
-                    <a asp-action="ForgotPassword" class="auth-link">Forgot Password?</a>
+                    <a asp-action="ForgotPassword"
+                       class="auth-link">
+                        Forgot Password?
+                    </a>
                 </div>
 
                 @if (!string.IsNullOrEmpty(ViewBag.Error?.ToString()))
                 {
-                    <div class="auth-error">@ViewBag.Error</div>
+                    <div class="auth-error">
+                        @ViewBag.Error
+                    </div>
                 }
 
-                <button type="submit" class="auth-btn-primary">LOGIN</button>
-                <div style="margin-top: 1.25rem;">
-                    <a asp-action="AdminLogin" class="auth-btn-dark">Login as Admin</a>
+                <button type="submit"
+                        class="auth-btn-primary">
+                    LOGIN
+                </button>
+
+                <div class="admin-login">
+                    <a asp-action="AdminLogin"
+                       class="auth-btn-dark">
+                        Login as Admin
+                    </a>
                 </div>
+
             </form>
 
             <div class="auth-footer-text">
-                Don't have an account? <a asp-action="Signup" class="auth-link">Sign up</a>
+                Don't have an account?
+                <a asp-action="Signup"
+                   class="auth-link">
+                    Sign up
+                </a>
             </div>
+
         </div>
+
     </div>
+
 </div>
+
+<script>
+    function togglePassword(inputId, button) {
+        const input = document.getElementById(inputId);
+
+        if (!input)
+            return;
+
+        const showing = input.type === "text";
+
+        input.type = showing ? "password" : "text";
+        button.textContent = showing ? "Show" : "Hide";
+    }
+</script>

@@ -441,6 +441,231 @@ namespace Swapster.Controllers
         }
 
         // =====================================================
+        // EDIT POST
+        // Only the owner can edit the post.
+        // Existing image/video remains attached.
+        // =====================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditPost(
+            int postId,
+            string? content)
+        {
+            var currentUser =
+                await GetAuthenticatedUserAsync();
+
+            if (currentUser == null)
+            {
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            var post =
+                await _context.Posts
+                    .FirstOrDefaultAsync(item =>
+                        item.PostId == postId &&
+                        item.UserId == currentUser.UserId);
+
+            if (post == null)
+            {
+                TempData["Error"] =
+                    "You can only edit your own posts.";
+
+                return RedirectToAction(
+                    "Dashboard",
+                    "Home"
+                );
+            }
+
+            string cleanedContent =
+                content?.Trim() ?? string.Empty;
+
+            if (cleanedContent.Length > 2000)
+            {
+                TempData["Error"] =
+                    "Post text cannot exceed 2000 characters.";
+
+                return RedirectToAction(
+                    "Dashboard",
+                    "Home",
+                    fragment: $"post-{postId}"
+                );
+            }
+
+            bool hasExistingMedia =
+                !string.IsNullOrWhiteSpace(post.ImagePath) ||
+                !string.IsNullOrWhiteSpace(post.VideoPath);
+
+            if (string.IsNullOrWhiteSpace(cleanedContent) &&
+                !hasExistingMedia)
+            {
+                TempData["Error"] =
+                    "A text-only post cannot be empty.";
+
+                return RedirectToAction(
+                    "Dashboard",
+                    "Home",
+                    fragment: $"post-{postId}"
+                );
+            }
+
+            post.Content =
+                string.IsNullOrWhiteSpace(cleanedContent)
+                    ? null
+                    : cleanedContent;
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Post updated successfully.";
+
+            return RedirectToAction(
+                "Dashboard",
+                "Home",
+                fragment: $"post-{postId}"
+            );
+        }
+
+
+        // =====================================================
+        // DELETE POST
+        // Permanent delete. Only the owner can delete it.
+        // =====================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePost(
+            int postId)
+        {
+            var currentUser =
+                await GetAuthenticatedUserAsync();
+
+            if (currentUser == null)
+            {
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            var post =
+                await _context.Posts
+                    .Include(item => item.Likes)
+                    .Include(item => item.Comments)
+                    .Include(item => item.Shares)
+                    .FirstOrDefaultAsync(item =>
+                        item.PostId == postId &&
+                        item.UserId == currentUser.UserId);
+
+            if (post == null)
+            {
+                TempData["Error"] =
+                    "You can only delete your own posts.";
+
+                return RedirectToAction(
+                    "Dashboard",
+                    "Home"
+                );
+            }
+
+            string? imagePath = post.ImagePath;
+            string? videoPath = post.VideoPath;
+
+            if (post.Likes.Any())
+            {
+                _context.PostLikes.RemoveRange(
+                    post.Likes
+                );
+            }
+
+            if (post.Comments.Any())
+            {
+                _context.PostComments.RemoveRange(
+                    post.Comments
+                );
+            }
+
+            if (post.Shares.Any())
+            {
+                _context.PostShares.RemoveRange(
+                    post.Shares
+                );
+            }
+
+            _context.Posts.Remove(post);
+
+            await _context.SaveChangesAsync();
+
+            DeleteUploadedPostFile(imagePath);
+            DeleteUploadedPostFile(videoPath);
+
+            TempData["Success"] =
+                "Post deleted successfully.";
+
+            return RedirectToAction(
+                "Dashboard",
+                "Home"
+            );
+        }
+
+
+        // =====================================================
+        // DELETE UPLOADED POST FILE
+        // Only files under wwwroot/uploads/posts are deleted.
+        // =====================================================
+
+        private void DeleteUploadedPostFile(
+            string? relativePath)
+        {
+            if (string.IsNullOrWhiteSpace(relativePath))
+            {
+                return;
+            }
+
+            string normalizedPath =
+                relativePath
+                    .Trim()
+                    .Replace('\\', '/');
+
+            if (!normalizedPath.StartsWith(
+                    "/uploads/posts/",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                return;
+            }
+
+            string webRoot =
+                _environment.WebRootPath
+                ?? Path.Combine(
+                    Directory.GetCurrentDirectory(),
+                    "wwwroot"
+                );
+
+            string localRelativePath =
+                normalizedPath
+                    .TrimStart('/')
+                    .Replace(
+                        '/',
+                        Path.DirectorySeparatorChar
+                    );
+
+            string physicalPath =
+                Path.Combine(
+                    webRoot,
+                    localRelativePath
+                );
+
+            if (System.IO.File.Exists(physicalPath))
+            {
+                System.IO.File.Delete(physicalPath);
+            }
+        }
+
+
+        // =====================================================
         // LIKE / UNLIKE POST
         // =====================================================
 

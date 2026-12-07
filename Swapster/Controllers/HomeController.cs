@@ -550,7 +550,7 @@ namespace Swapster.Controllers
 
                 var response =
                     await client.PostAsync(
-                        "http://127.0.0.1:5000/chat",
+                        "https://swapster-ai-fyp-2026.azurewebsites.net/chat",
                         content
                     );
 

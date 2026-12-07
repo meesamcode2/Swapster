@@ -18,10 +18,10 @@ builder.Services.AddScoped<EmailService>();
 builder.Services.AddHttpClient<AiRecommendationService>(client =>
 {
     client.BaseAddress =
-        new Uri("http://127.0.0.1:5000/");
+        new Uri("https://swapster-ai-fyp-2026.azurewebsites.net/");
 
     client.Timeout =
-        TimeSpan.FromSeconds(30);
+        TimeSpan.FromSeconds(120);
 });
 
 builder.Services.AddDistributedMemoryCache();

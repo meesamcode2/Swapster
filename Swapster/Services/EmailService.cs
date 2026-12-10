@@ -24,6 +24,8 @@ namespace Swapster.Services
                         message.Subject = subject;
                         message.Body = body;
                         message.IsBodyHtml = true;
+                        message.SubjectEncoding = System.Text.Encoding.UTF8;
+                        message.BodyEncoding = System.Text.Encoding.UTF8;
 
                         smtp.Send(message);
                     }

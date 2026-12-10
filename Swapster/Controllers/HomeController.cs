@@ -217,6 +217,118 @@ namespace Swapster.Controllers
                         communityPosts
                 };
 
+            // =================================================
+            // OVERVIEW STATS, SKILLS + RECENT EXCHANGES
+            // =================================================
+
+            if (currentUserId.HasValue)
+            {
+                int uid =
+                    currentUserId.Value;
+
+                model.PostedSkills =
+                    await _context.UserSkills
+                        .AsNoTracking()
+                        .Where(skill =>
+                            skill.UserId == uid &&
+                            skill.IsActive &&
+                            !skill.IsDeleted)
+                        .OrderByDescending(skill =>
+                            skill.SkillId)
+                        .ToListAsync();
+
+                model.WantedSkills =
+                    await _context.UserWantedSkills
+                        .AsNoTracking()
+                        .Where(wanted =>
+                            wanted.UserId == uid &&
+                            wanted.IsActive &&
+                            !wanted.IsDeleted)
+                        .OrderByDescending(wanted =>
+                            wanted.CreatedAt)
+                        .ToListAsync();
+
+                model.SkillsOffered =
+                    model.PostedSkills.Count;
+
+                model.SkillsWanted =
+                    model.WantedSkills.Count;
+
+                var requestStats =
+                    await _context.SkillRequests
+                        .AsNoTracking()
+                        .Where(request =>
+                            request.SenderId == uid ||
+                            request.ReceiverId == uid)
+                        .Select(request => new
+                        {
+                            request.SenderId,
+                            request.ReceiverId,
+                            request.Status
+                        })
+                        .ToListAsync();
+
+                model.IncomingRequests =
+                    requestStats.Count(request =>
+                        request.ReceiverId == uid &&
+                        request.Status == "Pending");
+
+                model.OutgoingRequests =
+                    requestStats.Count(request =>
+                        request.SenderId == uid &&
+                        request.Status == "Pending");
+
+                model.ActiveSwaps =
+                    requestStats.Count(request =>
+                        request.Status == "Accepted");
+
+                model.CompletedSwaps =
+                    requestStats.Count(request =>
+                        request.Status == "Completed");
+
+                model.SkillRequests =
+                    await _context.SkillRequests
+                        .AsNoTracking()
+                        .Include(request =>
+                            request.Sender)
+                        .Include(request =>
+                            request.Receiver)
+                        .Include(request =>
+                            request.Skill)
+                        .Where(request =>
+                            request.SenderId == uid ||
+                            request.ReceiverId == uid)
+                        .OrderByDescending(request =>
+                            request.CreatedAt)
+                        .Take(4)
+                        .ToListAsync();
+
+                var profile =
+                    await _context.UserProfiles
+                        .AsNoTracking()
+                        .FirstOrDefaultAsync(item =>
+                            item.UserId == uid);
+
+                model.HasProfile =
+                    profile != null;
+
+                model.HasBio =
+                    !string.IsNullOrWhiteSpace(
+                        profile?.Bio);
+
+                model.Location =
+                    profile?.Location ?? string.Empty;
+
+                model.MemberSince =
+                    await _context.Users
+                        .AsNoTracking()
+                        .Where(user =>
+                            user.UserId == uid)
+                        .Select(user =>
+                            (DateTime?)user.CreatedAt)
+                        .FirstOrDefaultAsync();
+            }
+
             return View(model);
         }
 

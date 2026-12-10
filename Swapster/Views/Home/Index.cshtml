@@ -3,7 +3,7 @@
 @using System.Linq
 
 @{
-    ViewData["Title"] = "Exchange skills, not fees";
+    ViewData["Title"] = "Home";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
     ViewData["BodyClass"] = "landing-page";
@@ -12,819 +12,1139 @@
         Context.Session.GetInt32("UserId") != null;
 
     var trendingSkills =
-        Model?.RecommendedSkills ?? new List<UserSkill>();
+        Model?.RecommendedSkills?.Take(6).ToList();
 
     bool hasTrendingSkills =
-        trendingSkills.Any();
+        trendingSkills != null && trendingSkills.Count > 0;
+
+
+    int? totalMembers = ViewData["TotalMembers"] as int?;
+    int? totalSkills = ViewData["TotalSkills"] as int?;
+    int? completedSwaps = ViewData["CompletedSwaps"] as int?;
+
+    bool hasStats =
+        totalMembers.HasValue ||
+        totalSkills.HasValue ||
+        completedSwaps.HasValue;
 }
 
 <style>
-    /* ============================================================
-           Swapster — landing page
-           Scoped to .lp-* so it does not collide with _Layout or Bootstrap.
 
-           NOTE: the display face is imported here to keep this view
-           self-contained. For production, move this @@import to the
-           <link> block in Views/Shared/_Layout.cshtml beside Inter.
-           ============================================================ */
-
-    @@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@@0;1&display=swap');
-
-    /* ---------- Design tokens ---------- */
-
-    .lp {
-        --ink: #17150f;
-        --ink-70: #454036;
-        --ink-45: #6f6859;
-        --paper: #faf8f4;
-        --surface: #ffffff;
-        --line: #e4ded2;
-        --line-strong: #d0c8b8;
-        --accent: #bf4526;
-        --accent-tint: #fbefe9;
-        --radius: 10px;
-        --radius-sm: 6px;
-        --mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
-        --serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
-        --gutter: clamp(20px, 6vw, 92px);
-    }
 
     body.landing-page {
-        background: #faf8f4;
-        color: #17150f;
+        margin: 0;
+        background: #f6f8ff;
+        color: #111827;
     }
 
-    .lp {
-        background: var(--paper);
-        color: var(--ink);
+    .sw,
+    #chatButton,
+    #chatBox {
+        --indigo: #6674ff;
+        --pink: #ff64aa;
+        --rust: #d9573b;
+        --grad: linear-gradient(135deg, #6674ff, #ff64aa);
+        --ink: #111827;
+        --body: #4b5563;
+        --muted: #6b7280;
+        --soft: #9aa3b5;
+        --bg: #f6f8ff;
+        --white: #ffffff;
+        --line: #e9ecf6;
+        --tint: #eef1ff;
+        --pink-tint: #fff0f7;
+        --shadow: 0 12px 30px rgba(35, 45, 90, 0.06);
+        --shadow-lg: 0 25px 50px rgba(35, 45, 90, 0.10);
+        --gutter: 7%;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        -webkit-font-smoothing: antialiased;
     }
 
-        .lp *,
-        .lp *::before,
-        .lp *::after {
+        #chatBox *,
+        #chatBox *::before,
+        #chatBox *::after {
             box-sizing: border-box;
         }
 
-        .lp a {
+    .sw {
+        min-height: 100vh;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(900px 480px at -5% -10%, rgba(102, 116, 255, 0.12), transparent 60%), radial-gradient(700px 420px at 105% 0%, rgba(255, 100, 170, 0.10), transparent 60%), var(--bg);
+        -webkit-font-smoothing: antialiased;
+    }
+
+        .sw *,
+        .sw *::before,
+        .sw *::after {
+            box-sizing: border-box;
+        }
+
+        .sw a {
             color: inherit;
             text-decoration: none;
         }
 
-        .lp :focus-visible {
-            outline: 2px solid var(--accent);
+        .sw :focus-visible {
+            outline: 2px solid var(--indigo);
             outline-offset: 3px;
-            border-radius: 3px;
+            border-radius: 6px;
         }
 
-    /* ---------- Shared type ---------- */
-
-    .lp-eyebrow {
-        font-size: 11px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--ink-45);
-        margin: 0 0 18px;
+    .sw-sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
     }
 
-    .lp-display {
-        font-family: var(--serif);
-        font-weight: 400;
-        letter-spacing: -0.015em;
-        line-height: 1.04;
-        margin: 0;
-        color: var(--ink);
-    }
 
-        .lp-display em {
-            font-style: italic;
-            color: var(--accent);
-        }
-
-    .lp-lede {
-        font-size: 17px;
-        line-height: 1.62;
-        color: var(--ink-70);
-        margin: 20px 0 0;
-        max-width: 50ch;
-    }
-
-    .lp-tag {
-        display: inline-block;
-        font-family: var(--mono);
-        font-size: 10.5px;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        color: var(--ink-45);
-        border: 1px solid var(--line);
-        border-radius: 3px;
-        padding: 3px 7px;
-        background: var(--surface);
-    }
-
-    /* ---------- Buttons ---------- */
-
-    .lp-btn {
+    .sw-btn {
         display: inline-flex;
         align-items: center;
         justify-content: center;
         gap: 8px;
-        min-height: 46px;
-        padding: 0 22px;
+        min-height: 48px;
+        padding: 0 24px;
         border: 1px solid transparent;
-        border-radius: var(--radius-sm);
-        font-size: 14.5px;
-        font-weight: 600;
+        border-radius: 40px;
         font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
         cursor: pointer;
-        transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+        white-space: nowrap;
+        transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, color .2s ease, background-color .2s ease;
     }
 
-    .lp-btn-primary {
-        background: var(--ink);
-        color: var(--paper);
-    }
-
-        .lp-btn-primary:hover {
-            background: var(--accent);
-            color: #fff;
+        .sw-btn:hover {
+            transform: translateY(-2px);
         }
 
-    .lp-btn-ghost {
-        background: transparent;
-        border-color: var(--line-strong);
+    .sw-btn-primary {
+        background: var(--grad);
+        color: #fff !important;
+        box-shadow: 0 12px 24px rgba(102, 116, 255, 0.25);
+    }
+
+        .sw-btn-primary:hover {
+            box-shadow: 0 16px 30px rgba(102, 116, 255, 0.32);
+        }
+
+    .sw-btn-white {
+        background: var(--white);
         color: var(--ink);
+        border-color: var(--line);
     }
 
-        .lp-btn-ghost:hover {
-            border-color: var(--ink);
-            background: var(--surface);
+        .sw-btn-white:hover {
+            border-color: var(--indigo);
+            color: var(--indigo);
         }
 
-    .lp-btn-sm {
-        min-height: 38px;
-        padding: 0 15px;
-        font-size: 13.5px;
+    .sw-btn-dark {
+        background: var(--ink);
+        color: #fff !important;
     }
 
-    .lp-textlink {
+        .sw-btn-dark:hover {
+            background: var(--indigo);
+        }
+
+    .sw-btn-sm {
+        min-height: 40px;
+        padding: 0 18px;
         font-size: 14px;
-        font-weight: 600;
-        color: var(--accent);
-        border-bottom: 1px solid currentColor;
-        padding-bottom: 1px;
     }
 
-        .lp-textlink:hover {
-            color: var(--ink);
-        }
 
-    /* ---------- Navigation ---------- */
-
-    .lp-nav {
+    .sw-nav {
         position: sticky;
         top: 0;
-        z-index: 50;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 24px;
-        padding: 0 var(--gutter);
-        height: 70px;
-        background: rgba(250, 248, 244, 0.86);
-        backdrop-filter: blur(12px);
-        border-bottom: 1px solid var(--line);
-    }
-
-    .lp-wordmark {
-        font-family: var(--serif);
-        font-size: 25px;
-        letter-spacing: -0.01em;
-        color: var(--ink);
-    }
-
-        .lp-wordmark i {
-            font-style: normal;
-            color: var(--accent);
-        }
-
-    .lp-nav-links {
-        display: flex;
-        align-items: center;
-        gap: 28px;
-    }
-
-        .lp-nav-links a:not(.lp-btn) {
-            font-size: 14px;
-            font-weight: 500;
-            color: var(--ink-70);
-            padding: 4px 0;
-            border-bottom: 1px solid transparent;
-        }
-
-            .lp-nav-links a:not(.lp-btn):hover {
-                color: var(--ink);
-                border-bottom-color: var(--ink);
-            }
-
-    /* ---------- Hero ---------- */
-
-    .lp-hero {
-        display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-        gap: clamp(32px, 6vw, 80px);
-        align-items: start;
-        padding: clamp(48px, 7vw, 88px) var(--gutter) clamp(52px, 7vw, 86px);
-        border-bottom: 1px solid var(--line);
-    }
-
-        .lp-hero h1 {
-            font-size: clamp(42px, 6.4vw, 72px);
-        }
-
-    .lp-hero-actions {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
-    }
-
-    /* Search */
-
-    .lp-search {
-        display: flex;
-        margin-top: 28px;
-        max-width: 520px;
-        border: 1px solid var(--line-strong);
-        border-radius: var(--radius-sm);
-        background: var(--surface);
-        overflow: hidden;
-        transition: border-color .18s ease;
-    }
-
-        .lp-search:focus-within {
-            border-color: var(--ink);
-        }
-
-        .lp-search input {
-            flex: 1;
-            min-width: 0;
-            border: 0;
-            outline: 0;
-            background: transparent;
-            padding: 14px 16px;
-            font-family: inherit;
-            font-size: 14.5px;
-            color: var(--ink);
-        }
-
-            .lp-search input::placeholder {
-                color: var(--ink-45);
-            }
-
-        .lp-search button {
-            border: 0;
-            border-left: 1px solid var(--line);
-            background: var(--surface);
-            padding: 0 20px;
-            font-family: inherit;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--ink);
-            cursor: pointer;
-            transition: background-color .18s ease, color .18s ease;
-        }
-
-            .lp-search button:hover {
-                background: var(--ink);
-                color: var(--paper);
-            }
-
-    .lp-search-note {
-        margin: 10px 0 0;
-        font-size: 12.5px;
-        color: var(--ink-45);
-    }
-
-    /* ---------- Exchange specimen card ---------- */
-
-    .lp-specimen {
-        border: 1px solid var(--line-strong);
-        border-radius: var(--radius);
-        background: var(--surface);
-        box-shadow: 0 1px 2px rgba(23, 21, 15, .04), 0 12px 28px -16px rgba(23, 21, 15, .14);
-        overflow: hidden;
-    }
-
-    .lp-specimen-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        padding: 13px 18px;
-        border-bottom: 1px solid var(--line);
-        background: var(--paper);
-    }
-
-        .lp-specimen-head span {
-            font-family: var(--mono);
-            font-size: 10.5px;
-            letter-spacing: 0.08em;
-            text-transform: uppercase;
-            color: var(--ink-45);
-        }
-
-    .lp-specimen-body {
-        display: grid;
-        grid-template-columns: 1fr auto 1fr;
-        align-items: stretch;
-        gap: 0;
-    }
-
-    .lp-side {
-        padding: 22px 20px 24px;
-    }
-
-        .lp-side + .lp-swap + .lp-side {
-            border-left: 1px solid var(--line);
-        }
-
-    .lp-side-role {
-        font-family: var(--mono);
-        font-size: 10px;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--accent);
-        margin: 0 0 10px;
-    }
-
-    .lp-side h3 {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: 24px;
-        line-height: 1.15;
-        margin: 0 0 8px;
-        color: var(--ink);
-    }
-
-    .lp-side p {
-        margin: 0 0 14px;
-        font-size: 13px;
-        line-height: 1.55;
-        color: var(--ink-45);
-        min-height: 40px;
-    }
-
-    .lp-swap {
-        display: grid;
-        place-items: center;
-        width: 54px;
-        color: var(--ink-45);
-        border-left: 1px solid var(--line);
-        background: var(--paper);
-    }
-
-    /* Proficiency dots */
-
-    .lp-dots {
-        display: flex;
-        align-items: center;
-        gap: 4px;
-    }
-
-    .lp-dot {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        border: 1px solid var(--line-strong);
-        background: transparent;
-    }
-
-        .lp-dot.is-on {
-            background: var(--accent);
-            border-color: var(--accent);
-        }
-
-    .lp-dots-label {
-        margin-left: 7px;
-        font-family: var(--mono);
-        font-size: 10.5px;
-        letter-spacing: 0.05em;
-        color: var(--ink-45);
-    }
-
-    /* ---------- Generic section ---------- */
-
-    .lp-section {
-        padding: clamp(52px, 7vw, 92px) var(--gutter);
-        border-bottom: 1px solid var(--line);
-    }
-
-    .lp-section-head {
-        max-width: 60ch;
-        margin-bottom: clamp(32px, 4vw, 52px);
-    }
-
-        .lp-section-head h2 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: clamp(30px, 3.9vw, 44px);
-            line-height: 1.1;
-            letter-spacing: -0.015em;
-            margin: 0;
-        }
-
-        .lp-section-head p {
-            margin: 14px 0 0;
-            font-size: 16px;
-            line-height: 1.6;
-            color: var(--ink-70);
-        }
-
-    /* Heading on the left, a link on the right */
-
-    .lp-bar {
-        display: flex;
-        align-items: flex-end;
-        justify-content: space-between;
-        gap: 24px;
-        flex-wrap: wrap;
-        margin-bottom: clamp(32px, 4vw, 52px);
-    }
-
-        .lp-bar .lp-section-head {
-            margin-bottom: 0;
-        }
-
-    /* ---------- How it works ---------- */
-
-    .lp-steps {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 0;
-        border-top: 1px solid var(--line);
-    }
-
-    .lp-step {
-        padding: 30px 28px 10px;
-        border-left: 1px solid var(--line);
-    }
-
-        .lp-step:first-child {
-            border-left: 0;
-            padding-left: 0;
-        }
-
-    .lp-step-num {
-        font-family: var(--serif);
-        font-size: 40px;
-        line-height: 1;
-        color: var(--line-strong);
-        margin-bottom: 16px;
-    }
-
-    .lp-step h3 {
-        font-size: 16.5px;
-        font-weight: 600;
-        margin: 0 0 8px;
-        color: var(--ink);
-    }
-
-    .lp-step p {
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.62;
-        color: var(--ink-70);
-    }
-
-    /* ---------- Trending skills ---------- */
-
-    .lp-skills {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 18px;
-    }
-
-    .lp-skill {
-        display: flex;
-        flex-direction: column;
-        padding: 22px;
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        background: var(--surface);
-        transition: border-color .18s ease, background-color .18s ease;
-    }
-
-        .lp-skill:hover {
-            border-color: var(--line-strong);
-            background: #fffdfa;
-        }
-
-    .lp-skill-top {
-        display: flex;
-        align-items: flex-start;
-        justify-content: space-between;
-        gap: 12px;
-        margin-bottom: 14px;
-    }
-
-    .lp-skill h3 {
-        font-family: var(--serif);
-        font-weight: 400;
-        font-size: 23px;
-        line-height: 1.18;
-        margin: 0;
-        color: var(--ink);
-    }
-
-    .lp-skill-desc {
-        margin: 0 0 18px;
-        font-size: 14px;
-        line-height: 1.6;
-        color: var(--ink-70);
-    }
-
-    .lp-skill-foot {
-        margin-top: auto;
-        padding-top: 16px;
-        border-top: 1px solid var(--line);
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-    }
-
-    .lp-skill-by {
-        font-size: 12.5px;
-        color: var(--ink-45);
-    }
-
-        .lp-skill-by strong {
-            color: var(--ink-70);
-            font-weight: 600;
-        }
-
-    /* Empty state — shown when no skills exist yet */
-
-    .lp-empty {
-        border: 1px dashed var(--line-strong);
-        border-radius: var(--radius);
-        background: var(--surface);
-        padding: clamp(32px, 5vw, 52px);
-        text-align: center;
-    }
-
-        .lp-empty h3 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: 26px;
-            margin: 0 0 10px;
-        }
-
-        .lp-empty p {
-            margin: 0 auto 22px;
-            max-width: 46ch;
-            font-size: 14.5px;
-            line-height: 1.6;
-            color: var(--ink-70);
-        }
-
-    /* ---------- Approach / matching ---------- */
-
-    .lp-approach {
-        display: grid;
-        grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-        gap: clamp(28px, 5vw, 72px);
-        align-items: start;
-    }
-
-    .lp-rows {
-        border-top: 1px solid var(--line);
-    }
-
-    .lp-row {
-        display: grid;
-        grid-template-columns: 34px 1fr;
-        gap: 18px;
-        padding: 22px 0;
-        border-bottom: 1px solid var(--line);
-    }
-
-    .lp-row-icon {
-        width: 34px;
-        height: 34px;
-        display: grid;
-        place-items: center;
-        border: 1px solid var(--line);
-        border-radius: var(--radius-sm);
-        background: var(--accent-tint);
-        color: var(--accent);
-    }
-
-    .lp-row h3 {
-        font-size: 15.5px;
-        font-weight: 600;
-        margin: 6px 0 6px;
-        color: var(--ink);
-    }
-
-    .lp-row p {
-        margin: 0;
-        font-size: 14px;
-        line-height: 1.62;
-        color: var(--ink-70);
-        max-width: 56ch;
-    }
-
-    /* ---------- Closing call to action ---------- */
-
-    .lp-closing {
-        padding: clamp(56px, 8vw, 104px) var(--gutter);
-        background: var(--ink);
-        color: var(--paper);
-        text-align: center;
-    }
-
-        .lp-closing h2 {
-            font-family: var(--serif);
-            font-weight: 400;
-            font-size: clamp(32px, 4.6vw, 54px);
-            line-height: 1.08;
-            letter-spacing: -0.015em;
-            margin: 0 auto;
-            max-width: 24ch;
-        }
-
-            .lp-closing h2 em {
-                font-style: italic;
-                color: #e8865f;
-            }
-
-        .lp-closing p {
-            margin: 20px auto 0;
-            max-width: 52ch;
-            font-size: 16px;
-            line-height: 1.62;
-            color: rgba(250, 248, 244, 0.72);
-        }
-
-    .lp-closing-actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin-top: 32px;
-    }
-
-    .lp-btn-invert {
-        background: var(--paper);
-        color: var(--ink);
-    }
-
-        .lp-btn-invert:hover {
-            background: #fff;
-            color: var(--accent);
-        }
-
-    .lp-btn-outline-invert {
-        background: transparent;
-        border-color: rgba(250, 248, 244, 0.28);
-        color: var(--paper);
-    }
-
-        .lp-btn-outline-invert:hover {
-            border-color: var(--paper);
-            background: rgba(250, 248, 244, 0.08);
-        }
-
-    /* ---------- Footer ---------- */
-
-    .lp-footer {
+        z-index: 100;
         display: flex;
         align-items: center;
         justify-content: space-between;
         gap: 20px;
+        padding: 16px var(--gutter);
+        background: rgba(246, 248, 255, 0.82);
+        backdrop-filter: blur(14px);
+        border-bottom: 1px solid rgba(233, 236, 246, 0.8);
+    }
+
+    .sw-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        font-size: 26px;
+        font-weight: 800;
+        letter-spacing: -0.6px;
+        color: var(--rust) !important;
+    }
+
+    .sw-brand-text {
+        color: var(--rust);
+    }
+
+        .sw-brand-text span {
+            color: var(--indigo);
+        }
+
+    .sw-brand-dot {
+        width: 11px;
+        height: 11px;
+        border-radius: 50%;
+        background: var(--grad);
+        flex-shrink: 0;
+    }
+
+    .sw-nav-links {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .sw-nav-links > a:not(.sw-btn) {
+            padding: 9px 14px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--body);
+            transition: background-color .2s ease, color .2s ease;
+        }
+
+            .sw-nav-links > a:not(.sw-btn):hover {
+                background: var(--tint);
+                color: var(--indigo);
+            }
+
+        .sw-nav-links .sw-btn {
+            margin-left: 8px;
+        }
+
+    
+
+    .sw-hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+        gap: clamp(32px, 5vw, 64px);
+        align-items: center;
+        padding: clamp(40px, 6vw, 76px) var(--gutter) clamp(48px, 6vw, 84px);
+    }
+
+    .sw-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 7px 14px 7px 10px;
+        border: 1px solid var(--line);
+        border-radius: 40px;
+        background: var(--white);
+        color: var(--body);
+        font-size: 13.5px;
+        font-weight: 600;
+    }
+
+        .sw-badge i {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+        }
+
+    .sw-hero h1 {
+        margin: 20px 0 0;
+        font-size: clamp(38px, 5.2vw, 60px);
+        font-weight: 800;
+        line-height: 1.06;
+        letter-spacing: -2px;
+        color: var(--ink);
+    }
+
+        .sw-hero h1 span {
+            color: var(--indigo);
+        }
+
+    .sw-lede {
+        margin: 20px 0 0;
+        max-width: 560px;
+        font-size: 18px;
+        line-height: 1.7;
+        color: var(--body);
+    }
+
+    
+
+    .sw-search {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-top: 30px;
+        max-width: 560px;
+        padding: 7px 7px 7px 18px;
+        border: 1px solid var(--line);
+        border-radius: 50px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        transition: border-color .2s ease;
+    }
+
+        .sw-search:focus-within {
+            border-color: var(--indigo);
+        }
+
+        .sw-search svg {
+            flex-shrink: 0;
+            color: var(--soft);
+        }
+
+        .sw-search input {
+            flex: 1;
+            min-width: 0;
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 12px 6px;
+            font-family: inherit;
+            font-size: 15px;
+            color: var(--ink);
+        }
+
+            .sw-search input::placeholder {
+                color: var(--soft);
+            }
+
+    .sw-hero-actions {
+        display: flex;
         flex-wrap: wrap;
-        padding: 26px var(--gutter);
-        background: var(--paper);
+        align-items: center;
+        gap: 14px;
+        margin-top: 22px;
+    }
+
+    .sw-hero-note {
+        font-size: 13.5px;
+        color: var(--muted);
+    }
+
+    /* Hero visual: an example match, in place of the old empty circle */
+
+    .sw-visual {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 32px;
+        background: var(--white);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .sw-visual-inner {
+        position: relative;
+        padding: 26px 22px 22px;
+        border-radius: 24px;
+        background: linear-gradient(135deg, #e3e7ff, #ffe5f1);
+    }
+
+    .sw-visual-label {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 18px;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #5560c9;
+    }
+
+    .sw-chip {
+        display: inline-block;
+        padding: 5px 11px;
+        border-radius: 20px;
+        background: var(--tint);
+        color: var(--indigo);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0;
+        text-transform: none;
+        white-space: nowrap;
+    }
+
+    .sw-visual-label .sw-chip {
+        background: rgba(255, 255, 255, 0.75);
+    }
+
+    .sw-offer {
+        position: relative;
+        padding: 18px;
+        border-radius: 20px;
+        background: var(--white);
+        box-shadow: 0 10px 24px rgba(35, 45, 90, 0.08);
+    }
+
+        .sw-offer + .sw-swap + .sw-offer {
+            margin-left: 14%;
+        }
+
+        .sw-offer:first-child {
+            margin-right: 14%;
+        }
+
+    .sw-offer-top {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .sw-avatar {
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        background: var(--tint);
+        color: var(--indigo);
+        font-size: 17px;
+        font-weight: 800;
+    }
+
+        .sw-avatar.pink {
+            background: var(--pink-tint);
+            color: #e0428b;
+        }
+
+    .sw-offer-role {
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+    }
+
+    .sw-offer-skill {
+        margin-top: 2px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        color: var(--ink);
+    }
+
+    .sw-offer p {
+        margin: 12px 0 0;
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+    }
+
+    .sw-level {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        margin-top: 12px;
+    }
+
+        .sw-level b {
+            width: 18px;
+            height: 5px;
+            border-radius: 4px;
+            background: #e3e7f5;
+        }
+
+            .sw-level b.on {
+                background: var(--indigo);
+            }
+
+        .sw-level span {
+            margin-left: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--muted);
+        }
+
+    .sw-swap {
+        display: grid;
+        place-items: center;
+        width: 46px;
+        height: 46px;
+        margin: -8px auto;
+        position: relative;
+        z-index: 1;
+        border: 4px solid #f1eaff;
+        border-radius: 50%;
+        background: var(--white);
+        color: var(--indigo);
+        box-shadow: 0 8px 18px rgba(102, 116, 255, 0.18);
+    }
+
+    .sw-reasons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 18px;
+    }
+
+        .sw-reasons span {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 7px 11px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            font-size: 12.5px;
+            font-weight: 600;
+            color: var(--body);
+        }
+
+        .sw-reasons svg {
+            color: #16a34a;
+        }
+
+
+    .sw-stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+        padding: 0 var(--gutter) clamp(40px, 5vw, 64px);
+    }
+
+    .sw-stat {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+    }
+
+        .sw-stat strong {
+            display: block;
+            font-size: 32px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--ink);
+        }
+
+        .sw-stat span {
+            display: block;
+            margin-top: 4px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--muted);
+        }
+
+
+    .sw-section {
+        padding: clamp(52px, 7vw, 88px) var(--gutter);
+    }
+
+    .sw-section-white {
+        background: var(--white);
+        border-top: 1px solid var(--line);
+        border-bottom: 1px solid var(--line);
+    }
+
+    .sw-head {
+        max-width: 620px;
+        margin-bottom: clamp(30px, 4vw, 46px);
+    }
+
+    .sw-eyebrow {
+        margin: 0 0 12px;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--indigo);
+    }
+
+    .sw-head h2 {
+        margin: 0;
+        font-size: clamp(28px, 3.6vw, 40px);
+        font-weight: 800;
+        line-height: 1.15;
+        letter-spacing: -1.2px;
+        color: var(--ink);
+    }
+
+    .sw-head p {
+        margin: 14px 0 0;
+        font-size: 16px;
+        line-height: 1.65;
+        color: var(--body);
+    }
+
+    .sw-head-row {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: clamp(30px, 4vw, 46px);
+    }
+
+        .sw-head-row .sw-head {
+            margin-bottom: 0;
+        }
+
+    .sw-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--indigo) !important;
+        transition: gap .2s ease;
+    }
+
+        .sw-more:hover {
+            gap: 10px;
+        }
+
+
+    .sw-skills {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .sw-skill {
+        display: flex;
+        flex-direction: column;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+        transition: border-color .2s ease, box-shadow .2s ease;
+    }
+
+        .sw-skill:hover {
+            border-color: #d6dbff;
+            box-shadow: 0 18px 38px rgba(102, 116, 255, 0.12);
+        }
+
+    .sw-skill-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .sw-skill h3 {
+        margin: 0 0 8px;
+        font-size: 19px;
+        font-weight: 800;
+        letter-spacing: -0.4px;
+        color: var(--ink);
+    }
+
+    .sw-skill-desc {
+        margin: 0 0 18px;
+        font-size: 14.5px;
+        line-height: 1.6;
+        color: var(--body);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .sw-skill-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: auto;
+        padding-top: 16px;
         border-top: 1px solid var(--line);
     }
 
-        .lp-footer p {
-            margin: 0;
-            font-size: 13px;
-            color: var(--ink-45);
+    .sw-skill-by {
+        font-size: 13px;
+        color: var(--muted);
+    }
+
+        .sw-skill-by strong {
+            font-weight: 700;
+            color: var(--ink);
         }
 
-    .lp-footer-links {
+    .sw-empty {
+        padding: clamp(36px, 5vw, 56px) 24px;
+        border: 1.5px dashed #d6dbff;
+        border-radius: 24px;
+        background: var(--white);
+        text-align: center;
+    }
+
+        .sw-empty h3 {
+            margin: 0 0 10px;
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+        }
+
+        .sw-empty p {
+            margin: 0 auto 22px;
+            max-width: 460px;
+            font-size: 15px;
+            line-height: 1.6;
+            color: var(--body);
+        }
+
+
+    .sw-steps {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        counter-reset: step;
+    }
+
+    .sw-step {
+        position: relative;
+        padding: 26px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--bg);
+    }
+
+    .sw-step-num {
+        display: inline-grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        margin-bottom: 18px;
+        border-radius: 14px;
+        background: var(--white);
+        border: 1px solid var(--line);
+        color: var(--indigo);
+        font-size: 16px;
+        font-weight: 800;
+    }
+
+    .sw-step h3 {
+        margin: 0 0 8px;
+        font-size: 18px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+    }
+
+    .sw-step p {
+        margin: 0;
+        font-size: 14.5px;
+        line-height: 1.65;
+        color: var(--body);
+    }
+
+
+    .sw-features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+    }
+
+    .sw-feature {
+        padding: 24px 22px;
+        border: 1px solid var(--line);
+        border-radius: 24px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+    }
+
+    .sw-feature-icon {
+        width: 46px;
+        height: 46px;
+        display: grid;
+        place-items: center;
+        margin-bottom: 18px;
+        border-radius: 15px;
+        background: var(--tint);
+        color: var(--indigo);
+    }
+
+        .sw-feature-icon.pink {
+            background: var(--pink-tint);
+            color: #e0428b;
+        }
+
+    .sw-feature h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+    }
+
+    .sw-feature p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.62;
+        color: var(--body);
+    }
+
+
+    .sw-cta {
+        position: relative;
+        overflow: hidden;
+        margin: 0 var(--gutter) clamp(52px, 7vw, 88px);
+        padding: clamp(44px, 6vw, 68px) clamp(26px, 5vw, 60px);
+        border-radius: 32px;
+        background: var(--ink);
+        color: #fff;
+        text-align: center;
+    }
+
+        .sw-cta::before,
+        .sw-cta::after {
+            content: "";
+            position: absolute;
+            width: 420px;
+            height: 420px;
+            border-radius: 50%;
+            filter: blur(10px);
+            pointer-events: none;
+        }
+
+        .sw-cta::before {
+            top: -260px;
+            left: -140px;
+            background: radial-gradient(circle, rgba(102, 116, 255, 0.45), transparent 70%);
+        }
+
+        .sw-cta::after {
+            right: -160px;
+            bottom: -280px;
+            background: radial-gradient(circle, rgba(255, 100, 170, 0.35), transparent 70%);
+        }
+
+        .sw-cta > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .sw-cta h2 {
+            margin: 0 auto;
+            max-width: 620px;
+            font-size: clamp(28px, 3.8vw, 40px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -1.2px;
+        }
+
+        .sw-cta p {
+            margin: 14px auto 0;
+            max-width: 520px;
+            font-size: 16px;
+            line-height: 1.65;
+            color: rgba(255, 255, 255, 0.72);
+        }
+
+    .sw-cta-actions {
         display: flex;
-        gap: 22px;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 28px;
+    }
+
+    .sw-btn-ghost-light {
+        background: transparent;
+        border-color: rgba(255, 255, 255, 0.28);
+        color: #fff !important;
+    }
+
+        .sw-btn-ghost-light:hover {
+            border-color: #fff;
+        }
+
+
+    .sw-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        flex-wrap: wrap;
+        padding: 26px var(--gutter);
+        border-top: 1px solid var(--line);
+        background: var(--white);
+        font-size: 14px;
+        color: var(--muted);
+    }
+
+    .sw-footer-links {
+        display: flex;
+        gap: 20px;
         flex-wrap: wrap;
     }
 
-        .lp-footer-links a {
-            font-size: 13px;
-            color: var(--ink-45);
+        .sw-footer-links a {
+            font-weight: 600;
+            transition: color .2s ease;
         }
 
-            .lp-footer-links a:hover {
-                color: var(--ink);
+            .sw-footer-links a:hover {
+                color: var(--indigo);
             }
 
-    /* ---------- Responsive ---------- */
 
-    @@media (max-width: 1000px) {
-        .lp-hero {
+    #chatButton {
+        position: fixed;
+        right: 22px;
+        bottom: 22px;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        width: 58px;
+        height: 58px;
+        border: none;
+        border-radius: 50%;
+        background: var(--grad);
+        color: #fff;
+        cursor: pointer;
+        box-shadow: 0 12px 26px rgba(102, 116, 255, 0.32);
+        transition: transform .2s ease;
+    }
+
+        #chatButton:hover {
+            transform: scale(1.06);
+        }
+
+    #chatBox {
+        position: fixed;
+        right: 22px;
+        bottom: 92px;
+        z-index: 9999;
+        display: none;
+        flex-direction: column;
+        width: 360px;
+        height: 500px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        background: var(--white);
+        box-shadow: 0 24px 50px rgba(17, 24, 39, 0.18);
+    }
+
+        #chatBox.open {
+            display: flex;
+        }
+
+    #chatHeader {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 14px 16px;
+        background: var(--grad);
+        color: #fff;
+    }
+
+        #chatHeader strong {
+            display: block;
+            font-size: 15.5px;
+            font-weight: 800;
+        }
+
+        #chatHeader small {
+            display: block;
+            font-size: 12px;
+            opacity: .85;
+        }
+
+    #chatClose {
+        border: none;
+        background: rgba(255, 255, 255, 0.18);
+        color: #fff;
+        width: 32px;
+        height: 32px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+    }
+
+    #chatMessages {
+        flex: 1;
+        overflow-y: auto;
+        padding: 14px;
+        background: var(--bg);
+        font-size: 14px;
+    }
+
+    .user-msg,
+    .bot-msg {
+        margin-bottom: 10px;
+        padding: 10px 12px;
+        line-height: 1.5;
+        word-wrap: break-word;
+    }
+
+    .user-msg {
+        max-width: 85%;
+        margin-left: auto;
+        border-radius: 14px 14px 4px 14px;
+        background: var(--indigo);
+        color: #fff;
+    }
+
+    .bot-msg {
+        max-width: 92%;
+        border: 1px solid var(--line);
+        border-radius: 14px 14px 14px 4px;
+        background: var(--white);
+        color: #374151;
+    }
+
+        .bot-msg a {
+            color: var(--indigo);
+            font-weight: 700;
+            text-decoration: underline;
+        }
+
+    .bot-detail {
+        margin-top: 6px;
+        font-size: 13px;
+    }
+
+        .bot-detail ol,
+        .bot-detail ul {
+            margin: 6px 0 0;
+            padding-left: 20px;
+        }
+
+    .thinking-text {
+        font-style: italic;
+        color: var(--muted);
+    }
+
+    #chatInputBox {
+        display: flex;
+        gap: 8px;
+        padding: 10px;
+        border-top: 1px solid var(--line);
+        background: var(--white);
+    }
+
+    #chatInput {
+        flex: 1;
+        min-width: 0;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 20px;
+        outline: none;
+        font-family: inherit;
+        font-size: 14px;
+    }
+
+        #chatInput:focus {
+            border-color: var(--indigo);
+        }
+
+        #chatInput:disabled {
+            background: var(--bg);
+        }
+
+    #chatSend {
+        border: none;
+        border-radius: 20px;
+        padding: 0 16px;
+        background: var(--ink);
+        color: #fff;
+        font-family: inherit;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+        #chatSend:disabled {
+            opacity: .45;
+            cursor: not-allowed;
+        }
+
+
+    @@media (max-width: 1050px) {
+        .sw-hero {
             grid-template-columns: 1fr;
         }
 
-        .lp-approach {
-            grid-template-columns: 1fr;
+        .sw-visual {
+            max-width: 560px;
         }
 
-        .lp-skills {
+        .sw-features {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .sw-skills,
+        .sw-steps {
             grid-template-columns: repeat(2, 1fr);
         }
     }
 
-    @@media (max-width: 720px) {
-        .lp-nav {
-            height: auto;
-            padding-top: 14px;
-            padding-bottom: 14px;
+    @@media (max-width: 680px) {
+        .sw {
+            --gutter: 20px;
+        }
+
+        .sw-nav-links > a.sw-hide-sm {
+            display: none;
+        }
+
+        .sw-brand {
+            font-size: 23px;
+        }
+
+        .sw-stats,
+        .sw-skills,
+        .sw-steps,
+        .sw-features {
+            grid-template-columns: 1fr;
+        }
+
+        .sw-offer:first-child,
+        .sw-offer + .sw-swap + .sw-offer {
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        .sw-search {
             flex-wrap: wrap;
+            border-radius: 22px;
+            padding: 8px;
         }
 
-        .lp-nav-links {
-            gap: 18px;
-        }
-
-            .lp-nav-links a.lp-hide-sm {
-                display: none;
+            .sw-search svg {
+                margin-left: 10px;
             }
 
-        .lp-steps {
-            grid-template-columns: 1fr;
-        }
-
-        .lp-step {
-            border-left: 0;
-            padding: 24px 0 4px;
-            border-bottom: 1px solid var(--line);
-        }
-
-            .lp-step:last-child {
-                border-bottom: 0;
+            .sw-search .sw-btn {
+                width: 100%;
             }
 
-        .lp-skills {
-            grid-template-columns: 1fr;
+        #chatBox {
+            right: 12px;
+            width: calc(100% - 24px);
+            height: 70vh;
         }
-
-        .lp-specimen-body {
-            grid-template-columns: 1fr;
-        }
-
-        .lp-side + .lp-swap + .lp-side {
-            border-left: 0;
-            border-top: 1px solid var(--line);
-        }
-
-        .lp-swap {
-            width: 100%;
-            height: 46px;
-            border-left: 0;
-            border-top: 1px solid var(--line);
-        }
-            /* Point the arrows down the stacked layout, not across it */
-            .lp-swap svg {
-                transform: rotate(90deg);
-            }
     }
 </style>
 
-<div class="lp">
+<div class="sw">
 
-    <!-- ========================= NAVIGATION ========================= -->
 
-    <nav class="lp-nav">
+    <nav class="sw-nav">
 
-        <a class="lp-wordmark" asp-controller="Home" asp-action="Index">
-            Swap<i>ster</i>
+        <a class="sw-brand" asp-controller="Home" asp-action="Index">
+            <span class="sw-brand-dot"></span>
+            <span class="sw-brand-text">Swap<span>ster</span></span>
         </a>
 
-        <div class="lp-nav-links">
+        <div class="sw-nav-links">
 
-            <a href="#how" class="lp-hide-sm">How it works</a>
-            <a href="#skills" class="lp-hide-sm">Skills</a>
+            <a href="#how" class="sw-hide-sm">How it works</a>
+            <a href="#trending" class="sw-hide-sm">Skills</a>
 
             @if (isSignedIn)
             {
                 <a asp-controller="Home" asp-action="Dashboard">Dashboard</a>
 
-                <a class="lp-btn lp-btn-primary lp-btn-sm"
+                <a class="sw-btn sw-btn-primary sw-btn-sm"
                    asp-controller="Skill"
                    asp-action="Index">
                     My skills
@@ -832,12 +1152,12 @@
             }
             else
             {
-                <a asp-controller="Account" asp-action="Login">Sign in</a>
+                <a asp-controller="Account" asp-action="Login">Login</a>
 
-                <a class="lp-btn lp-btn-primary lp-btn-sm"
+                <a class="sw-btn sw-btn-primary sw-btn-sm"
                    asp-controller="Account"
                    asp-action="Signup">
-                    Create account
+                    Start swapping
                 </a>
             }
 
@@ -845,256 +1165,249 @@
 
     </nav>
 
-    <!-- ============================ HERO ============================ -->
+ 
 
-    <section class="lp-hero">
+    <section class="sw-hero">
 
         <div>
 
-            <p class="lp-eyebrow">Peer-to-peer skill exchange</p>
+            <span class="sw-badge"><i></i> Skill exchange community</span>
 
-            <h1 class="lp-display">
-                Teach what you know.<br />
-                Learn what you <em>don't</em>.
+            <h1>
+                Learn new skills.<br />
+                Teach what you <span>know.</span>
             </h1>
 
-            <p class="lp-lede">
-                Swapster pairs you with people whose skills match what you want to
-                learn — and who want to learn what you already do. No course fees,
-                no subscriptions. You agree the time, the place and the trade.
+            <p class="sw-lede">
+                Swapster connects people who want to learn with people who can teach.
+                Offer a skill you already have, get one you need in return &mdash;
+                no course fees involved.
             </p>
 
             <form asp-controller="Skill"
                   asp-action="Search"
                   method="get"
-                  class="lp-search"
+                  class="sw-search"
                   role="search">
 
-                <label for="lpSearch" class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">
-                    Search skills
-                </label>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="7" />
+                    <path d="M20 20l-3.5-3.5" />
+                </svg>
 
-                <input id="lpSearch"
+                <label for="swSearch" class="sw-sr-only">Search skills</label>
+
+                <input id="swSearch"
                        type="text"
                        name="searchTerm"
-                       placeholder="Search a skill, description or member…"
+                       placeholder="Try &ldquo;Python&rdquo;, &ldquo;guitar&rdquo; or &ldquo;Canva&rdquo;"
                        autocomplete="off" />
 
-                <button type="submit">Search</button>
+                <button type="submit" class="sw-btn sw-btn-dark sw-btn-sm">Search</button>
             </form>
 
-            <p class="lp-search-note">
-                Browse freely — you only need an account to send an exchange request.
-            </p>
-
-            <div class="lp-hero-actions">
+            <div class="sw-hero-actions">
 
                 @if (isSignedIn)
                 {
-                    <a class="lp-btn lp-btn-primary"
-                       asp-controller="Home"
-                       asp-action="Dashboard">
+                    <a class="sw-btn sw-btn-primary" asp-controller="Home" asp-action="Dashboard">
                         Go to dashboard
                     </a>
                 }
                 else
                 {
-                    <a class="lp-btn lp-btn-primary"
-                       asp-controller="Account"
-                       asp-action="Signup">
-                        Create a free account
+                    <a class="sw-btn sw-btn-primary" asp-controller="Account" asp-action="Signup">
+                        Start swapping
                     </a>
                 }
 
-                <a class="lp-btn lp-btn-ghost" href="#how">
-                    See how it works
-                </a>
+                <a class="sw-btn sw-btn-white" href="#how">How it works</a>
 
             </div>
 
         </div>
 
-        <!-- Worked example of a single exchange -->
 
-        <div class="lp-specimen" aria-label="Example of a skill exchange">
 
-            <div class="lp-specimen-head">
-                <span>Example exchange</span>
-                <span class="lp-tag">Two-way match</span>
-            </div>
+        <div class="sw-visual" aria-label="Example of a skill match">
+            <div class="sw-visual-inner">
 
-            <div class="lp-specimen-body">
+                <div class="sw-visual-label">
+                    Example match
+                    <span class="sw-chip">Two-way match</span>
+                </div>
 
-                <div class="lp-side">
-                    <p class="lp-side-role">You offer</p>
-
-                    <h3>ASP.NET&nbsp;Core</h3>
-
-                    <p>
-                        MVC, Entity Framework and deploying a web app end to end.
-                    </p>
-
-                    <div class="lp-dots" role="img" aria-label="Proficiency 4 of 5">
-                        <span class="lp-dot is-on"></span>
-                        <span class="lp-dot is-on"></span>
-                        <span class="lp-dot is-on"></span>
-                        <span class="lp-dot is-on"></span>
-                        <span class="lp-dot"></span>
-                        <span class="lp-dots-label">Advanced</span>
+                <div class="sw-offer">
+                    <div class="sw-offer-top">
+                        <div class="sw-avatar">J</div>
+                        <div>
+                            <div class="sw-offer-role">You can teach</div>
+                            <div class="sw-offer-skill">Java</div>
+                        </div>
+                    </div>
+                    <p>OOP basics, collections and a first console project.</p>
+                    <div class="sw-level" role="img" aria-label="Level 4 of 5">
+                        <b class="on"></b><b class="on"></b><b class="on"></b><b class="on"></b><b></b>
+                        <span>Advanced</span>
                     </div>
                 </div>
 
-                <div class="lp-swap" aria-hidden="true">
-                    <!-- swap arrows -->
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none"
-                         stroke="currentColor" stroke-width="1.6"
+                <div class="sw-swap" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
                          stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M4 9h13l-3.5-3.5" />
-                        <path d="M20 15H7l3.5 3.5" />
+                        <path d="M7 4v14l-3-3" />
+                        <path d="M17 20V6l3 3" />
                     </svg>
                 </div>
 
-                <div class="lp-side">
-                    <p class="lp-side-role">You want</p>
-
-                    <h3>German&nbsp;A1</h3>
-
-                    <p>
-                        Conversation practice and grammar basics for a beginner.
-                    </p>
-
-                    <div class="lp-dots" role="img" aria-label="Target level 1 of 5">
-                        <span class="lp-dot is-on"></span>
-                        <span class="lp-dot"></span>
-                        <span class="lp-dot"></span>
-                        <span class="lp-dot"></span>
-                        <span class="lp-dot"></span>
-                        <span class="lp-dots-label">Beginner</span>
+                <div class="sw-offer">
+                    <div class="sw-offer-top">
+                        <div class="sw-avatar pink">G</div>
+                        <div>
+                            <div class="sw-offer-role">You want to learn</div>
+                            <div class="sw-offer-skill">Graphic Design</div>
+                        </div>
+                    </div>
+                    <p>Canva, colour basics and simple social media posts.</p>
+                    <div class="sw-level" role="img" aria-label="Level 1 of 5">
+                        <b class="on"></b><b></b><b></b><b></b><b></b>
+                        <span>Beginner</span>
                     </div>
                 </div>
 
-            </div>
+                <div class="sw-reasons">
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        Same city
+                    </span>
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        Free on weekends
+                    </span>
+                    <span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg>
+                        Levels fit
+                    </span>
+                </div>
 
+            </div>
         </div>
 
     </section>
 
-    <!-- ======================== HOW IT WORKS ======================== -->
+  
 
-    <section class="lp-section" id="how">
+    @if (hasStats)
+    {
+        <section class="sw-stats">
 
-        <div class="lp-section-head">
-            <p class="lp-eyebrow">How it works</p>
+            @if (totalMembers.HasValue)
+            {
+                <div class="sw-stat">
+                    <strong>@totalMembers.Value</strong>
+                    <span>Members</span>
+                </div>
+            }
 
-            <h2>Four steps from signing up to sitting down together.</h2>
+            @if (totalSkills.HasValue)
+            {
+                <div class="sw-stat">
+                    <strong>@totalSkills.Value</strong>
+                    <span>Skills on offer</span>
+                </div>
+            }
 
-            <p>
-                Swapster handles the matching and the paperwork around an exchange.
-                What you actually teach each other stays between the two of you.
-            </p>
-        </div>
+            @if (completedSwaps.HasValue)
+            {
+                <div class="sw-stat">
+                    <strong>@completedSwaps.Value</strong>
+                    <span>Completed swaps</span>
+                </div>
+            }
 
-        <div class="lp-steps">
+        </section>
+    }
 
-            <div class="lp-step">
-                <div class="lp-step-num">01</div>
-                <h3>List both sides</h3>
-                <p>
-                    Add the skills you can teach with a proficiency level, and the
-                    skills you want to learn with a target level.
-                </p>
+
+    <section class="sw-section sw-section-white" id="trending">
+
+        <div class="sw-head-row">
+
+            <div class="sw-head">
+                <p class="sw-eyebrow">Trending skills</p>
+                <h2>What members are teaching right now</h2>
             </div>
 
-            <div class="lp-step">
-                <div class="lp-step-num">02</div>
-                <h3>Get matched</h3>
-                <p>
-                    Swapster ranks members by how well their skills answer your
-                    goals, then filters by your location and weekly availability.
-                </p>
-            </div>
-
-            <div class="lp-step">
-                <div class="lp-step-num">03</div>
-                <h3>Agree the swap</h3>
-                <p>
-                    Send a request, talk it through in chat, and settle on a time
-                    that suits you both. Either side can decline.
-                </p>
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- ====================== TRENDING SKILLS ======================= -->
-
-    <section class="lp-section" id="skills">
-
-        <div class="lp-bar">
-
-            <div class="lp-section-head">
-                <p class="lp-eyebrow">On Swapster now</p>
-
-                <h2>Skills members are offering.</h2>
-            </div>
-
-            <a class="lp-textlink"
-               asp-controller="Skill"
-               asp-action="Search">
+            <a class="sw-more" asp-controller="Skill" asp-action="Search">
                 Browse all skills
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2.2"
+                     stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14" />
+                    <path d="M13 6l6 6-6 6" />
+                </svg>
             </a>
 
         </div>
 
         @if (hasTrendingSkills)
         {
-            <div class="lp-skills">
+            <div class="sw-skills">
 
-                @foreach (var skill in trendingSkills.Take(6))
+                @foreach (var r in trendingSkills)
                 {
-                    var levelName = skill.ProficiencyLevel switch
+                    var initial =
+                    string.IsNullOrWhiteSpace(r.SkillName)
+                    ? "?"
+                    : r.SkillName.Trim().Substring(0, 1).ToUpper();
+
+                    var levelName = r.ProficiencyLevel switch
                     {
                         1 => "Beginner",
                         2 => "Elementary",
                         3 => "Intermediate",
                         4 => "Advanced",
                         5 => "Expert",
-                        _ => "Unrated"
+                        _ => "Any level"
                     };
 
-                    <article class="lp-skill">
+                    <article class="sw-skill">
 
-                        <div class="lp-skill-top">
-                            <h3>@skill.SkillName</h3>
-                            <span class="lp-tag">@levelName</span>
+                        <div class="sw-skill-top">
+                            <div class="sw-avatar">@initial</div>
+                            <span class="sw-chip">@levelName</span>
                         </div>
 
-                        <p class="lp-skill-desc">
-                            @(string.IsNullOrWhiteSpace(skill.Description)
+                        <h3>@r.SkillName</h3>
+
+                        <p class="sw-skill-desc">
+                            @(string.IsNullOrWhiteSpace(r.Description)
                                                 ? "No description added yet."
-                                                : skill.Description)
+                                                : r.Description)
                 </p>
 
-                        <div class="lp-skill-foot">
+                        <div class="sw-skill-foot">
 
-                            <span class="lp-skill-by">
-                                Offered by
-                                <strong>@(skill.User?.Username ?? "a member")</strong>
+                            <span class="sw-skill-by">
+                                by <strong>@(r.User?.Username ?? "Swapster member")</strong>
                             </span>
 
                     @if (isSignedIn)
                             {
-                                <a class="lp-textlink"
-                                   asp-controller="Skill"
-                                   asp-action="Search"
-                                   asp-route-searchTerm="@skill.SkillName">
-                                    View
+                                <a class="sw-btn sw-btn-dark sw-btn-sm"
+                                   asp-controller="Request"
+                                   asp-action="Send"
+                                   asp-route-skillId="@r.SkillId"
+                                   asp-route-receiverId="@r.UserId">
+                                    Request skill
                                 </a>
                             }
                             else
                             {
-                                <a class="lp-textlink"
+                                <a class="sw-btn sw-btn-dark sw-btn-sm"
                                    asp-controller="Account"
                                    asp-action="Signup">
                                     Sign up to request
@@ -1110,29 +1423,24 @@
         }
         else
         {
-            <div class="lp-empty">
+            <div class="sw-empty">
 
-                <h3>No skills listed yet.</h3>
+                <h3>No skills listed yet</h3>
 
                 <p>
-                    Swapster is new. The first members are still adding what they
-                    can teach — be one of them and you will be the first match
-                    anyone sees.
+                    Swapster is just getting started. Add the first skill and you
+                    will be the first match other members see.
                 </p>
 
                 @if (isSignedIn)
                 {
-                    <a class="lp-btn lp-btn-primary"
-                       asp-controller="Skill"
-                       asp-action="Create">
+                    <a class="sw-btn sw-btn-primary" asp-controller="Skill" asp-action="Create">
                         Add a skill you can teach
                     </a>
                 }
                 else
                 {
-                    <a class="lp-btn lp-btn-primary"
-                       asp-controller="Account"
-                       asp-action="Signup">
+                    <a class="sw-btn sw-btn-primary" asp-controller="Account" asp-action="Signup">
                         Create an account
                     </a>
                 }
@@ -1142,103 +1450,143 @@
 
     </section>
 
-    <!-- ===================== MATCHING APPROACH ====================== -->
 
-    <section class="lp-section">
 
-        <div class="lp-approach">
+    <section class="sw-section" id="how">
 
-            <div class="lp-section-head" style="margin-bottom:0;">
-                <p class="lp-eyebrow">Why the matches are useful</p>
+        <div class="sw-head">
+            <p class="sw-eyebrow">How it works</p>
+            <h2>From sign-up to your first swap in three steps</h2>
+        </div>
 
-                <h2>Matching on meaning, not keywords.</h2>
+        <div class="sw-steps">
 
+            <div class="sw-step">
+                <div class="sw-step-num">1</div>
+                <h3>Build your profile</h3>
                 <p>
-                    Searching for &ldquo;React&rdquo; should still find the member who
-                    wrote &ldquo;ReactJS&rdquo; or &ldquo;frontend development&rdquo;.
-                    Swapster compares what skills <em>mean</em>, then weighs the
-                    practical details that decide whether an exchange actually happens.
+                    List the skills you can teach and the ones you want to learn,
+                    each with a level, plus your city and free hours.
                 </p>
             </div>
 
-            <div class="lp-rows">
+            <div class="sw-step">
+                <div class="sw-step-num">2</div>
+                <h3>Find your match</h3>
+                <p>
+                    Swapster suggests members whose skills fit what you are looking
+                    for &mdash; and who want what you can offer.
+                </p>
+            </div>
 
-                <div class="lp-row">
-                    <div class="lp-row-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 9h13l-3.5-3.5" />
-                            <path d="M20 15H7l3.5 3.5" />
-                        </svg>
-                    </div>
+            <div class="sw-step">
+                <div class="sw-step-num">3</div>
+                <h3>Swap and learn</h3>
+                <p>
+                    Send a request, agree on a time in chat, and start learning
+                    from each other. Either side can accept or decline.
+                </p>
+            </div>
 
-                    <div>
-                        <h3>Two-way matches rank highest</h3>
-                        <p>
-                            An exchange only works if both people get something. Members
-                            who can teach what you want <em>and</em> want what you teach
-                            come first.
-                        </p>
-                    </div>
+        </div>
+
+    </section>
+
+
+    <section class="sw-section sw-section-white">
+
+        <div class="sw-head">
+            <p class="sw-eyebrow">Why Swapster</p>
+            <h2>Matches that actually turn into sessions</h2>
+            <p>
+                A good match is more than a shared keyword. Swapster also checks
+                the details that decide whether two people can really meet.
+            </p>
+        </div>
+
+        <div class="sw-features">
+
+            <div class="sw-feature">
+                <div class="sw-feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M7 4v14l-3-3" />
+                        <path d="M17 20V6l3 3" />
+                    </svg>
                 </div>
+                <h3>Two-way matching</h3>
+                <p>People who can teach you <em>and</em> want to learn from you are shown first.</p>
+            </div>
 
-                <div class="lp-row">
-                    <div class="lp-row-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="12" cy="12" r="8.5" />
-                            <path d="M12 7.5V12l3 1.8" />
-                        </svg>
-                    </div>
-
-                    <div>
-                        <h3>Filtered by your real availability</h3>
-                        <p>
-                            Set the days and hours you are free. Members whose weekly
-                            schedule cannot overlap with yours are filtered out.
-                        </p>
-                    </div>
+            <div class="sw-feature">
+                <div class="sw-feature-icon pink">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z" />
+                        <circle cx="12" cy="10.5" r="2.3" />
+                    </svg>
                 </div>
+                <h3>Near you</h3>
+                <p>Filter by city so meeting in person is realistic, not just possible.</p>
+            </div>
 
-                <div class="lp-row">
-                    <div class="lp-row-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M12 21s6.5-5.4 6.5-10.2A6.5 6.5 0 0 0 5.5 10.8C5.5 15.6 12 21 12 21z" />
-                            <circle cx="12" cy="10.5" r="2.3" />
-                        </svg>
-                    </div>
-
-                    <div>
-                        <h3>Narrowed to your city</h3>
-                        <p>
-                            Search by location so an in-person session is realistic
-                            rather than theoretical.
-                        </p>
-                    </div>
+            <div class="sw-feature">
+                <div class="sw-feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="8.5" />
+                        <path d="M12 7.5V12l3 1.8" />
+                    </svg>
                 </div>
+                <h3>Fits your schedule</h3>
+                <p>Members whose free hours never overlap with yours are left out.</p>
+            </div>
 
-                <div class="lp-row">
-                    <div class="lp-row-icon">
-                        <svg width="17" height="17" viewBox="0 0 24 24" fill="none"
-                             stroke="currentColor" stroke-width="1.7"
-                             stroke-linecap="round" stroke-linejoin="round">
-                            <path d="M4 15.5l5-5 3.5 3.5L20 7" />
-                            <path d="M15 7h5v5" />
-                        </svg>
-                    </div>
-
-                    <div>
-                        <h3>Levels are matched, not ignored</h3>
-                        <p>
-                            A beginner looking for the basics is not matched with
-                            someone who only teaches at an advanced level.
-                        </p>
-                    </div>
+            <div class="sw-feature">
+                <div class="sw-feature-icon pink">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h0a2 2 0 0 1-2-2z" />
+                        <path d="M9 9.5h6M9 12.5h3.5" />
+                    </svg>
                 </div>
+                <h3>Swapster AI</h3>
+                <p>Ask the assistant for a learning roadmap, tools and practice projects for any skill.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <section style="padding-top: clamp(52px, 7vw, 88px);">
+
+        <div class="sw-cta">
+
+            <h2>Someone out there wants to learn what you already know.</h2>
+
+            <p>
+                Add one skill you can teach and one you want to learn &mdash;
+                that is all Swapster needs to start finding matches.
+            </p>
+
+            <div class="sw-cta-actions">
+
+                @if (isSignedIn)
+                {
+                    <a class="sw-btn sw-btn-primary" asp-controller="Skill" asp-action="Create">
+                        Add a skill
+                    </a>
+                    <a class="sw-btn sw-btn-ghost-light" asp-controller="Home" asp-action="Dashboard">
+                        Go to dashboard
+                    </a>
+                }
+                else
+                {
+                    <a class="sw-btn sw-btn-primary" asp-controller="Account" asp-action="Signup">
+                        Create free account
+                    </a>
+                    <a class="sw-btn sw-btn-ghost-light" asp-controller="Account" asp-action="Login">
+                        Login
+                    </a>
+                }
 
             </div>
 
@@ -1246,61 +1594,12 @@
 
     </section>
 
-    <!-- ========================= CLOSING CTA ======================== -->
 
-    <section class="lp-closing">
+    <footer class="sw-footer">
 
-        <h2>
-            There is someone who wants to learn <em>exactly</em> what you already know.
-        </h2>
+        <div>&copy; @DateTime.Now.Year Swapster. A skill exchange platform.</div>
 
-        <p>
-            Add one skill you can teach and one you want to learn. That is enough
-            for Swapster to start looking.
-        </p>
-
-        <div class="lp-closing-actions">
-
-            @if (isSignedIn)
-            {
-                <a class="lp-btn lp-btn-invert"
-                   asp-controller="Skill"
-                   asp-action="Create">
-                    Add a skill
-                </a>
-
-                <a class="lp-btn lp-btn-outline-invert"
-                   asp-controller="Home"
-                   asp-action="Dashboard">
-                    Go to dashboard
-                </a>
-            }
-            else
-            {
-                <a class="lp-btn lp-btn-invert"
-                   asp-controller="Account"
-                   asp-action="Signup">
-                    Create a free account
-                </a>
-
-                <a class="lp-btn lp-btn-outline-invert"
-                   asp-controller="Account"
-                   asp-action="Login">
-                    Sign in
-                </a>
-            }
-
-        </div>
-
-    </section>
-
-    <!-- =========================== FOOTER =========================== -->
-
-    <footer class="lp-footer">
-
-        <p>Swapster — a skill exchange platform.</p>
-
-        <div class="lp-footer-links">
+        <div class="sw-footer-links">
             <a asp-controller="Home" asp-action="Contact">Contact</a>
             <a asp-controller="Home" asp-action="Privacy">Privacy</a>
             <a asp-controller="Home" asp-action="Terms">Terms</a>
@@ -1309,3 +1608,172 @@
     </footer>
 
 </div>
+
+<button id="chatButton" type="button" aria-label="Open Swapster AI chat" aria-expanded="false">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M5 6.5A2.5 2.5 0 0 1 7.5 4h9A2.5 2.5 0 0 1 19 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4 3.5V16h0a2 2 0 0 1-2-2z" />
+    </svg>
+</button>
+
+<div id="chatBox" role="dialog" aria-label="Swapster AI chat">
+
+    <div id="chatHeader">
+        <div>
+            <strong>Swapster AI</strong>
+            <small>Roadmaps, tools and project ideas</small>
+        </div>
+        <button id="chatClose" type="button" aria-label="Close chat">&times;</button>
+    </div>
+
+    <div id="chatMessages" aria-live="polite"></div>
+
+    <div id="chatInputBox">
+        <input type="text" id="chatInput" placeholder="Ask about a skill..." autocomplete="off" />
+        <button type="button" id="chatSend">Send</button>
+    </div>
+
+</div>
+
+<script>
+    (function () {
+
+        const isSignedIn = @(isSignedIn ? "true" : "false");
+        const loginUrl = "@Url.Action("Login", "Account")";
+
+        const chatButton = document.getElementById("chatButton");
+        const chatBox = document.getElementById("chatBox");
+        const chatClose = document.getElementById("chatClose");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatInput = document.getElementById("chatInput");
+        const chatSend = document.getElementById("chatSend");
+
+        function escapeHtml(text) {
+            if (text === null || text === undefined) return "";
+
+            return text
+                .toString()
+                .replaceAll("&", "&amp;")
+                .replaceAll("<", "&lt;")
+                .replaceAll(">", "&gt;")
+                .replaceAll('"', "&quot;")
+                .replaceAll("'", "&#039;");
+        }
+
+        function addBotMessage(html) {
+            chatMessages.insertAdjacentHTML("beforeend", `<div class="bot-msg">${html}</div>`);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        if (isSignedIn) {
+            addBotMessage("Hi! Tell me a skill you want to learn and I will suggest a roadmap, tools and practice projects.");
+        } else {
+            addBotMessage(`Swapster AI is available to members. <a href="${loginUrl}">Login</a> to start chatting.`);
+            chatInput.disabled = true;
+            chatSend.disabled = true;
+            chatInput.placeholder = "Login to use Swapster AI";
+        }
+
+        function toggleChat(open) {
+            const shouldOpen = open ?? !chatBox.classList.contains("open");
+            chatBox.classList.toggle("open", shouldOpen);
+            chatButton.setAttribute("aria-expanded", shouldOpen ? "true" : "false");
+
+            if (shouldOpen && !chatInput.disabled) {
+                chatInput.focus();
+            }
+        }
+
+        function listHtml(title, items, ordered) {
+            if (!items || items.length === 0) return "";
+
+            const tag = ordered ? "ol" : "ul";
+            const rows = items.map(item => `<li>${escapeHtml(item)}</li>`).join("");
+
+            return `<div class="bot-detail"><b>${title}:</b><${tag}>${rows}</${tag}></div>`;
+        }
+
+        function lineHtml(title, value) {
+            if (!value || (Array.isArray(value) && value.length === 0)) return "";
+
+            const text = Array.isArray(value)
+                ? value.map(escapeHtml).join(", ")
+                : escapeHtml(value);
+
+            return `<div class="bot-detail"><b>${title}:</b> ${text}</div>`;
+        }
+
+        function sendMessage() {
+            const msg = chatInput.value.trim();
+            if (msg === "" || chatInput.disabled) return;
+
+            chatMessages.insertAdjacentHTML(
+                "beforeend",
+                `<div class="user-msg">${escapeHtml(msg)}</div>`
+            );
+
+            const thinkingId = "thinking-" + Date.now();
+
+            chatMessages.insertAdjacentHTML(
+                "beforeend",
+                `<div class="bot-msg" id="${thinkingId}"><span class="thinking-text">Thinking...</span></div>`
+            );
+
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            chatInput.value = "";
+            chatSend.disabled = true;
+
+            fetch("/Home/Chat", {
+                method: "POST",
+                headers: { "Content-Type": "application/x-www-form-urlencoded" },
+                body: "message=" + encodeURIComponent(msg)
+            })
+                .then(res => res.json())
+                .then(data => {
+                    let response;
+
+                    try {
+                        response = typeof data === "string" ? JSON.parse(data) : data;
+                    } catch (e) {
+                        response = data;
+                    }
+
+                    let botHtml = `<div>${escapeHtml(response?.answer || "No answer found.")}</div>`;
+
+                    botHtml += lineHtml("Category", response?.category);
+                    botHtml += lineHtml("Level", response?.level);
+                    botHtml += lineHtml("Skills", response?.skills);
+                    botHtml += lineHtml("Tools", response?.tools);
+                    botHtml += listHtml("Roadmap", response?.roadmap, true);
+                    botHtml += listHtml("Projects", response?.projects, false);
+
+                    document.getElementById(thinkingId).innerHTML = botHtml;
+                })
+                .catch(error => {
+                    console.error("Chat error:", error);
+                    document.getElementById(thinkingId).innerHTML =
+                        "Could not reach Swapster AI right now. Please try again in a moment.";
+                })
+                .finally(() => {
+                    chatSend.disabled = false;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                });
+        }
+
+        chatButton.addEventListener("click", () => toggleChat());
+        chatClose.addEventListener("click", () => toggleChat(false));
+        chatSend.addEventListener("click", sendMessage);
+
+        chatInput.addEventListener("keydown", function (e) {
+            if (e.key === "Enter") {
+                e.preventDefault();
+                sendMessage();
+            }
+        });
+
+        document.addEventListener("keydown", function (e) {
+            if (e.key === "Escape" && chatBox.classList.contains("open")) {
+                toggleChat(false);
+            }
+        });
+    })();
+</script>

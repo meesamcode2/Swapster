@@ -1,0 +1,305 @@
+﻿@{
+    ViewData["HideNavbar"] = true;
+    ViewData["Title"] = "Check your email";
+    ViewData["BodyClass"] = "auth-page";
+
+    string email = ViewBag.Email as string ?? string.Empty;
+    string reason = ViewBag.Reason as string ?? "sent";
+
+    string heading = "Check your inbox";
+    string message = "We've sent a welcome email with a verification link to";
+    string noteClass = "note-info";
+    string? note = null;
+
+    switch (reason)
+    {
+        case "failed":
+            heading = "Almost there";
+            message = "Your account is ready, but we couldn't send the verification email to";
+            noteClass = "note-error";
+            note = "Something went wrong while sending the email. Please tap \"Resend email\" below.";
+            break;
+
+        case "resent":
+            note = "A fresh verification link is on its way. Older links will no longer work.";
+            noteClass = "note-success";
+            break;
+
+        case "wait":
+            note = "We just sent you an email. Please wait a minute before asking for another one.";
+            break;
+
+        case "pending":
+            heading = "You're already signed up";
+            message = "This email is registered but not verified yet. We've sent a new verification link to";
+            break;
+
+        case "unverified":
+            heading = "Verify your email to log in";
+            message = "Please confirm your email before logging in. Look for our welcome email sent to";
+            break;
+    }
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    .auth-page {
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 100vh;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        background: #f6f8ff !important;
+        color: #111827;
+    }
+
+    .check-wrap {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px 16px;
+        background: radial-gradient(circle at top left, rgba(104,124,255,0.18), transparent 35%), radial-gradient(circle at bottom right, rgba(217,87,59,0.11), transparent 32%), #f6f8ff;
+    }
+
+    .check-card {
+        width: 100%;
+        max-width: 480px;
+        background: #ffffff;
+        border: 1px solid #eceef6;
+        border-radius: 28px;
+        box-shadow: 0 24px 60px rgba(102,116,255,0.14);
+        overflow: hidden;
+        text-align: center;
+    }
+
+    .check-top {
+        padding: 34px 30px 30px;
+        background: linear-gradient(135deg, #6674ff 0%, #7580f2 58%, #d9573b 135%);
+        color: #fff;
+    }
+
+    .brand-name {
+        font-size: 24px;
+        font-weight: 850;
+        color: #fff;
+        text-decoration: none;
+        letter-spacing: -0.4px;
+    }
+
+        .brand-name span {
+            color: #ffd8cf;
+        }
+
+    .mail-icon {
+        width: 84px;
+        height: 84px;
+        margin: 24px auto 0;
+        border-radius: 50%;
+        background: rgba(255,255,255,0.18);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: float 2.8s ease-in-out infinite;
+    }
+
+        .mail-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+    @@keyframes float {
+        0%, 100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-6px);
+        }
+    }
+
+    .check-body {
+        padding: 30px 32px 34px;
+    }
+
+        .check-body h1 {
+            margin: 0 0 12px;
+            font-size: 26px;
+            font-weight: 850;
+            color: #111827;
+        }
+
+        .check-body p {
+            margin: 0;
+            font-size: 14px;
+            line-height: 1.7;
+            color: #6b7280;
+        }
+
+    .email-pill {
+        display: inline-block;
+        margin: 10px 0 0;
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: #f5f7ff;
+        border: 1px solid #e5e9ff;
+        color: #4f5bd5;
+        font-weight: 800;
+        font-size: 14px;
+        word-break: break-all;
+    }
+
+    .steps {
+        margin: 24px 0 0;
+        padding: 16px 18px;
+        border-radius: 18px;
+        background: #f9fafb;
+        border: 1px solid #eef0f4;
+        text-align: left;
+        font-size: 13px;
+        color: #4b5563;
+        line-height: 1.8;
+    }
+
+        .steps strong {
+            color: #111827;
+        }
+
+    .note {
+        margin-top: 18px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        font-size: 12px;
+        font-weight: 700;
+        text-align: left;
+    }
+
+    .note-info {
+        background: #f5f7ff;
+        border: 1px solid #e5e9ff;
+        color: #4f5bd5;
+    }
+
+    .note-success {
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #047857;
+    }
+
+    .note-error {
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #be123c;
+    }
+
+    .btn-primary-grad {
+        display: block;
+        width: 100%;
+        height: 50px;
+        margin-top: 22px;
+        border: none;
+        border-radius: 16px;
+        background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 850;
+        letter-spacing: 0.4px;
+        cursor: pointer;
+        transition: transform .15s ease, box-shadow .15s ease;
+    }
+
+        .btn-primary-grad:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(102,116,255,0.30);
+        }
+
+    .resend-hint {
+        margin-top: 14px !important;
+        font-size: 12px !important;
+        color: #9ca3af !important;
+    }
+
+    .links {
+        margin-top: 22px;
+        font-size: 13px;
+        color: #6b7280;
+    }
+
+        .links a {
+            color: #6674ff;
+            font-weight: 800;
+            text-decoration: none;
+        }
+
+            .links a:hover {
+                color: #d9573b;
+            }
+</style>
+
+<div class="check-wrap">
+    <div class="check-card">
+
+        <div class="check-top">
+            <a asp-controller="Home" asp-action="Index" class="brand-name">
+                Swap<span>ster</span>
+            </a>
+
+            <div class="mail-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8"
+                     stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="14" rx="2.5" />
+                    <path d="M3.5 6.5l8.5 6.5 8.5-6.5" />
+                </svg>
+            </div>
+        </div>
+
+        <div class="check-body">
+
+            <h1>@heading</h1>
+
+            <p>@message</p>
+
+            @if (!string.IsNullOrWhiteSpace(email))
+            {
+                <div class="email-pill">@email</div>
+            }
+
+            <div class="steps">
+                <strong>1.</strong> Open the email from <strong>Swapster</strong><br />
+                <strong>2.</strong> Click <strong>Verify my email</strong><br />
+                <strong>3.</strong> You'll be signed in automatically 🎉
+            </div>
+
+            @if (!string.IsNullOrEmpty(note))
+            {
+                <div class="note @noteClass">@note</div>
+            }
+
+            @if (!string.IsNullOrWhiteSpace(email))
+            {
+                <form asp-action="ResendVerificationEmail" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="email" value="@email" />
+
+                    <button type="submit" class="btn-primary-grad">
+                        RESEND EMAIL
+                    </button>
+                </form>
+            }
+
+            <p class="resend-hint">
+                Can't find it? Check your Spam or Promotions folder. The link expires in 24 hours.
+            </p>
+
+            <div class="links">
+                Already verified?
+                <a asp-action="Login">Log in</a>
+                &nbsp;·&nbsp;
+                <a asp-action="Signup">Use a different email</a>
+            </div>
+
+        </div>
+    </div>
+</div>

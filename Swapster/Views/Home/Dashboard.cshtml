@@ -1,6 +1,7 @@
 ﻿@model Swapster.Models.DashboardViewModel
 @using Microsoft.AspNetCore.Http
 @using System.Linq
+@using Microsoft.AspNetCore.Html
 
 @{
     ViewData["Title"] = "Home";
@@ -10,298 +11,690 @@
 
     int currentUserId =
         Context.Session.GetInt32("UserId") ?? 0;
+
+    string userName =
+        string.IsNullOrWhiteSpace(Model?.UserName)
+            ? "User"
+            : Model!.UserName;
+
+    string userInitial =
+        userName.Trim().Substring(0, 1).ToUpper();
+
+    // ===== Profile strength =====
+    var profileSteps = new List<(bool Done, string Label, string Controller, string Action)>
+    {
+        (true, "Create your account", "Account", "MyAccount"),
+        (Model?.HasProfile ?? false, "Set up your profile", "Profile", "Setup"),
+        (Model?.HasBio ?? false, "Write a short bio", "Account", "MyAccount"),
+        ((Model?.SkillsOffered ?? 0) > 0, "Add a skill you can teach", "Skill", "Create"),
+        ((Model?.SkillsWanted ?? 0) > 0, "Add a skill you want to learn", "Skill", "Create")
+    };
+
+    int profileDone = profileSteps.Count(step => step.Done);
+    int profilePercent = (int)Math.Round(profileDone * 100.0 / profileSteps.Count);
+    var nextStep = profileSteps.FirstOrDefault(step => !step.Done);
+}
+
+@functions {
+
+    private static HtmlString Icon(string name)
+    {
+        string paths = name switch
+        {
+            "home" => "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>",
+            "explore" => "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>",
+            "swap" => "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"m17 20 4-4-4-4\"/><path d=\"M21 16H7\"/>",
+            "message" => "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/>",
+            "star" => "<path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/>",
+            "user" => "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>",
+            "settings" => "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/>",
+            "logout" => "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>",
+            "search" => "<circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/>",
+            "plus" => "<path d=\"M12 5v14M5 12h14\"/>",
+            "inbox" => "<path d=\"M22 12h-6l-2 3h-4l-2-3H2\"/><path d=\"M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6z\"/>",
+            "check" => "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m8.5 12.5 2.5 2.5 5-5.5\"/>",
+            "book" => "<path d=\"M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z\"/><path d=\"M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5\"/>",
+            "image" => "<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"3\"/><circle cx=\"9\" cy=\"9\" r=\"2\"/><path d=\"m21 15-5-5L5 21\"/>",
+            "video" => "<rect x=\"2\" y=\"6\" width=\"14\" height=\"12\" rx=\"2\"/><path d=\"m22 8-6 4 6 4z\"/>",
+            "heart" => "<path d=\"M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z\"/>",
+            "share" => "<path d=\"M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7\"/><path d=\"m16 6-4-4-4 4\"/><path d=\"M12 2v13\"/>",
+            "pin" => "<path d=\"M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z\"/><circle cx=\"12\" cy=\"10\" r=\"2.5\"/>",
+            "calendar" => "<rect x=\"3\" y=\"4\" width=\"18\" height=\"18\" rx=\"2\"/><path d=\"M16 2v4M8 2v4M3 10h18\"/>",
+            "arrow" => "<path d=\"M5 12h14\"/><path d=\"m13 6 6 6-6 6\"/>",
+            "menu" => "<path d=\"M3 6h18M3 12h18M3 18h18\"/>",
+            "pulse" => "<path d=\"M22 12h-4l-3 9L9 3l-3 9H2\"/>",
+            _ => ""
+        };
+
+        return new HtmlString(
+            "<svg class=\"db-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">" + paths + "</svg>");
+    }
+    private static string Initial(string? text) =>
+        string.IsNullOrWhiteSpace(text)
+            ? "U"
+            : text.Trim().Substring(0, 1).ToUpper();
+
+    private static string LevelName(int level) => level switch
+    {
+        1 => "Beginner",
+        2 => "Elementary",
+        3 => "Intermediate",
+        4 => "Advanced",
+        5 => "Expert",
+        _ => "Not specified"
+    };
+
+    private static string TimeAgo(DateTime createdUtc)
+    {
+        var span = DateTime.UtcNow - createdUtc;
+
+        if (span.TotalSeconds < 60) return "Just now";
+        if (span.TotalMinutes < 60) return $"{(int)span.TotalMinutes}m ago";
+        if (span.TotalHours < 24) return $"{(int)span.TotalHours}h ago";
+        if (span.TotalDays < 7) return $"{(int)span.TotalDays}d ago";
+
+        return createdUtc.ToLocalTime().ToString("dd MMM yyyy");
+    }
+
+    private static string StatusClass(string? status) => status switch
+    {
+        "Pending" => "pending",
+        "Accepted" => "active",
+        "Completed" => "done",
+        "Rejected" => "rejected",
+        _ => "pending"
+    };
 }
 
 <style>
-    * {
+    *, *::before, *::after {
         box-sizing: border-box;
+    }
+
+    :root {
+        --sw-brand: #6674ff;
+        --sw-brand-dark: #4f5bd5;
+        --sw-brand-soft: #eef0ff;
+        --sw-accent: #d9573b;
+        --sw-accent-soft: #fdf0ec;
+        --sw-ink: #111827;
+        --sw-text: #374151;
+        --sw-muted: #6b7280;
+        --sw-faint: #9ca3af;
+        --sw-line: #e8eaf2;
+        --sw-bg: #f4f6fb;
+        --sw-card: #ffffff;
+        --sw-green: #10b981;
+        --sw-green-soft: #e8f8f1;
+        --sw-amber: #f59e0b;
+        --sw-amber-soft: #fef5e4;
+        --sw-radius: 18px;
+        --sw-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px rgba(17,24,39,0.05);
+        --sw-sidebar: 264px;
     }
 
     body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f4f6fb;
-        color: #111827;
+        background: var(--sw-bg);
+        color: var(--sw-ink);
+        -webkit-font-smoothing: antialiased;
     }
 
     .dashboard-layout {
         min-height: 100vh;
         display: flex;
-        background: #f4f6fb;
+        background: var(--sw-bg);
+    }
+
+    .db-icon {
+        width: 18px;
+        height: 18px;
+        flex-shrink: 0;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.9;
+        stroke-linecap: round;
+        stroke-linejoin: round;
     }
 
     /* ================= SIDEBAR ================= */
 
     .sidebar {
-        width: 250px;
-        min-height: 100vh;
-        background: linear-gradient(180deg, #111827, #1f2937);
-        color: white;
-        padding: 26px 20px;
+        width: var(--sw-sidebar);
+        height: 100vh;
+        background: linear-gradient(180deg, #111827 0%, #1a2233 100%);
+        color: #fff;
+        padding: 26px 18px 20px;
         position: fixed;
         top: 0;
         left: 0;
         z-index: 1000;
+        display: flex;
+        flex-direction: column;
         overflow-y: auto;
-        box-shadow: 10px 0 28px rgba(17, 24, 39, 0.12);
+        transition: transform .25s ease;
     }
 
     .sidebar-brand {
-        text-decoration: none;
         display: inline-flex;
         align-items: center;
-        font-size: 29px;
+        gap: 10px;
+        padding: 0 10px;
+        margin-bottom: 30px;
+        text-decoration: none;
+        font-size: 27px;
         font-weight: 900;
-        margin-bottom: 34px;
         letter-spacing: -1px;
     }
 
+    .brand-mark {
+        width: 34px;
+        height: 34px;
+        border-radius: 11px;
+        background: linear-gradient(135deg, var(--sw-brand), var(--sw-accent));
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 17px;
+        font-weight: 900;
+        letter-spacing: 0;
+        box-shadow: 0 6px 16px rgba(102,116,255,0.35);
+    }
+
     .brand-swap {
-        color: #d9573b;
+        color: var(--sw-accent);
     }
 
     .brand-ster {
-        color: #6674ff;
+        color: var(--sw-brand);
+    }
+
+    .menu-label {
+        padding: 0 12px;
+        margin: 6px 0 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 1.2px;
+        text-transform: uppercase;
+        color: #64748b;
     }
 
     .sidebar-menu {
         display: grid;
-        gap: 7px;
+        gap: 4px;
+        margin-bottom: 18px;
     }
 
     .sidebar a.menu-link {
         display: flex;
         align-items: center;
+        gap: 12px;
         color: #cbd5e1;
-        padding: 13px 14px;
+        padding: 11px 12px;
         border-radius: 12px;
         text-decoration: none;
-        font-weight: 650;
-        transition: 0.2s;
+        font-size: 14px;
+        font-weight: 600;
+        position: relative;
+        transition: background .18s, color .18s;
     }
 
-        .sidebar a.menu-link:hover,
-        .sidebar a.menu-link.active {
-            background: rgba(255,255,255,0.10);
-            color: white;
-            transform: translateX(3px);
+        .sidebar a.menu-link:hover {
+            background: rgba(255,255,255,0.07);
+            color: #fff;
         }
 
+        .sidebar a.menu-link.active {
+            background: linear-gradient(110deg, rgba(102,116,255,0.95), rgba(117,128,242,0.85));
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(102,116,255,0.30);
+        }
+
+    .menu-badge {
+        margin-left: auto;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: var(--sw-accent);
+        color: #fff;
+        font-size: 11px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+    }
+
+    .sidebar-footer {
+        margin-top: auto;
+        padding-top: 16px;
+        border-top: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .sidebar-user {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 10px;
+        border-radius: 14px;
+        background: rgba(255,255,255,0.05);
+        text-decoration: none;
+        margin-bottom: 10px;
+    }
+
+        .sidebar-user:hover {
+            background: rgba(255,255,255,0.09);
+        }
+
+        .sidebar-user .avatar-sm {
+            width: 38px;
+            height: 38px;
+            font-size: 15px;
+        }
+
+    .sidebar-user-name {
+        color: #fff;
+        font-size: 14px;
+        font-weight: 700;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 150px;
+    }
+
+    .sidebar-user-role {
+        color: #94a3b8;
+        font-size: 12px;
+    }
+
     .logout-form {
-        margin-top: 28px;
+        margin: 0;
     }
 
     .logout-btn {
         width: 100%;
-        border: 1px solid rgba(255,255,255,0.13);
-        background: rgba(255,255,255,0.05);
-        color: white;
-        padding: 12px 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        border: 1px solid rgba(255,255,255,0.10);
+        background: transparent;
+        color: #cbd5e1;
+        padding: 10px 14px;
         border-radius: 12px;
-        font-weight: 750;
+        font-size: 13px;
+        font-weight: 700;
         cursor: pointer;
-        transition: 0.2s;
+        transition: .18s;
     }
 
         .logout-btn:hover {
-            background: rgba(239, 68, 68, 0.16);
+            background: rgba(239,68,68,0.14);
+            border-color: rgba(239,68,68,0.35);
+            color: #fecaca;
         }
+
+    .sidebar-backdrop {
+        display: none;
+    }
 
     /* ================= MAIN ================= */
 
     .main {
-        margin-left: 250px;
-        width: calc(100% - 250px);
-        padding: 26px 30px 45px;
+        margin-left: var(--sw-sidebar);
+        width: calc(100% - var(--sw-sidebar));
+        padding: 26px 32px 60px;
+    }
+
+    .main-inner {
+        max-width: 1320px;
+        margin: 0 auto;
     }
 
     /* ================= TOPBAR ================= */
 
     .topbar {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 17px;
-        padding: 13px 18px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 24px;
-        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
-        margin-bottom: 20px;
+        gap: 20px;
+        margin-bottom: 24px;
     }
 
-    .topbar-title {
-        flex-shrink: 0;
+    .topbar-left {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        min-width: 0;
     }
 
-        .topbar-title h2 {
-            margin: 0;
-            font-size: 22px;
-            font-weight: 900;
-            letter-spacing: -0.4px;
-        }
+    .menu-toggle {
+        display: none;
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        border: 1px solid var(--sw-line);
+        background: #fff;
+        color: var(--sw-ink);
+        cursor: pointer;
+        place-items: center;
+    }
+
+    .greeting h1 {
+        margin: 0;
+        font-size: 25px;
+        font-weight: 850;
+        letter-spacing: -0.5px;
+        color: var(--sw-ink);
+    }
+
+    .greeting p {
+        margin: 3px 0 0;
+        font-size: 14px;
+        color: var(--sw-muted);
+    }
 
     .topbar-actions {
-        flex: 1;
         display: flex;
-        justify-content: flex-end;
         align-items: center;
-        gap: 12px;
+        gap: 10px;
     }
 
     .search-wrapper {
         position: relative;
-        width: 100%;
-        max-width: 500px;
+        width: 330px;
+        margin: 0;
     }
 
     .search-icon {
         position: absolute;
-        left: 14px;
+        left: 6px;
         top: 50%;
         transform: translateY(-50%);
-        color: #9ca3af;
-        font-size: 15px;
+        width: 34px;
+        height: 34px;
         border: none;
         background: transparent;
-        padding: 0;
+        color: var(--sw-faint);
+        display: grid;
+        place-items: center;
         cursor: pointer;
-        z-index: 2;
+        padding: 0;
     }
-
-        .search-icon:hover {
-            color: #6674ff;
-        }
 
     .search-bar {
         width: 100%;
-        height: 46px;
-        border: 1px solid #dfe3ea;
-        border-radius: 23px;
-        background: #f8fafc;
-        padding: 0 17px 0 42px;
-        outline: none;
+        height: 44px;
+        padding: 0 16px 0 40px;
+        border-radius: 13px;
+        border: 1px solid var(--sw-line);
+        background: #fff;
         font-size: 14px;
-        color: #111827;
-        transition: 0.2s;
+        color: var(--sw-ink);
+        outline: none;
+        transition: border-color .18s, box-shadow .18s;
     }
+
+        .search-bar::placeholder {
+            color: var(--sw-faint);
+        }
 
         .search-bar:focus {
-            background: white;
-            border-color: #6674ff;
-            box-shadow: 0 0 0 3px rgba(102, 116, 255, 0.10);
+            border-color: var(--sw-brand);
+            box-shadow: 0 0 0 4px rgba(102,116,255,0.12);
         }
 
-    .message-top-btn {
-        height: 46px;
+    .icon-btn {
+        position: relative;
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        border: 1px solid var(--sw-line);
+        background: #fff;
+        color: var(--sw-text);
+        display: grid;
+        place-items: center;
+        text-decoration: none;
+        transition: .18s;
+    }
+
+        .icon-btn:hover {
+            color: var(--sw-brand);
+            border-color: #cdd2ff;
+        }
+
+    .icon-btn-dot {
+        position: absolute;
+        top: 9px;
+        right: 10px;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--sw-accent);
+        border: 2px solid #fff;
+    }
+
+    .primary-btn {
+        height: 44px;
+        padding: 0 18px;
+        border-radius: 13px;
+        border: none;
+        background: linear-gradient(110deg, var(--sw-brand) 0%, var(--sw-brand) 58%, var(--sw-accent) 100%);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 750;
         display: inline-flex;
         align-items: center;
-        justify-content: center;
-        padding: 0 19px;
-        border-radius: 23px;
+        gap: 8px;
         text-decoration: none;
-        background: #111827;
-        color: white;
-        font-size: 13px;
-        font-weight: 800;
         white-space: nowrap;
-        transition: 0.2s;
+        cursor: pointer;
+        box-shadow: 0 8px 18px rgba(102,116,255,0.25);
+        transition: transform .15s, box-shadow .15s;
     }
 
-        .message-top-btn:hover {
-            background: #1f2937;
-            color: white;
+        .primary-btn:hover {
+            color: #fff;
             transform: translateY(-1px);
+            box-shadow: 0 12px 24px rgba(102,116,255,0.32);
         }
 
-    /* ================= INTRO ================= */
-
-    .dashboard-intro {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 17px;
-        padding: 18px 20px;
-        margin-bottom: 20px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 20px;
-        box-shadow: 0 5px 18px rgba(15, 23, 42, 0.035);
-    }
-
-        .dashboard-intro h2 {
-            margin: 0;
-            font-size: 20px;
-            font-weight: 850;
-        }
-
-        .dashboard-intro p {
-            margin: 5px 0 0;
-            color: #6b7280;
-            font-size: 13px;
-        }
-
-    .explore-top-btn {
-        text-decoration: none;
-        background: #6674ff;
-        color: white;
-        padding: 10px 17px;
-        border-radius: 23px;
-        font-size: 13px;
-        font-weight: 800;
-        white-space: nowrap;
-        transition: 0.2s;
-    }
-
-        .explore-top-btn:hover {
-            background: #5664ef;
-            color: white;
-            transform: translateY(-1px);
-        }
+    /* ================= ALERTS ================= */
 
     .dashboard-alert {
-        margin-bottom: 16px;
-        padding: 12px 15px;
-        border-radius: 13px;
-        font-size: 12px;
-        font-weight: 750;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 18px;
+        padding: 13px 16px;
+        border-radius: 14px;
+        font-size: 14px;
+        font-weight: 600;
     }
 
     .dashboard-alert-success {
         background: #ecfdf5;
-        color: #047857;
         border: 1px solid #a7f3d0;
+        color: #047857;
     }
 
     .dashboard-alert-error {
-        background: #fef2f2;
-        color: #b91c1c;
-        border: 1px solid #fecaca;
+        background: #fff1f2;
+        border: 1px solid #fecdd3;
+        color: #be123c;
     }
 
-    /* ================= MAIN SOCIAL LAYOUT ================= */
+    /* ================= STATS ================= */
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .stat-card {
+        background: var(--sw-card);
+        border: 1px solid var(--sw-line);
+        border-radius: var(--sw-radius);
+        padding: 18px 18px 16px;
+        box-shadow: var(--sw-shadow);
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+        text-decoration: none;
+        color: inherit;
+        transition: transform .18s, box-shadow .18s;
+    }
+
+        .stat-card:hover {
+            color: inherit;
+            transform: translateY(-2px);
+            box-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 14px 30px rgba(17,24,39,0.08);
+        }
+
+    .stat-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .stat-label {
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--sw-muted);
+    }
+
+    .stat-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        display: grid;
+        place-items: center;
+    }
+
+        .stat-icon .db-icon {
+            width: 20px;
+            height: 20px;
+        }
+
+    .tone-brand {
+        background: var(--sw-brand-soft);
+        color: var(--sw-brand);
+    }
+
+    .tone-accent {
+        background: var(--sw-accent-soft);
+        color: var(--sw-accent);
+    }
+
+    .tone-green {
+        background: var(--sw-green-soft);
+        color: var(--sw-green);
+    }
+
+    .tone-amber {
+        background: var(--sw-amber-soft);
+        color: var(--sw-amber);
+    }
+
+    .stat-value {
+        font-size: 30px;
+        font-weight: 850;
+        letter-spacing: -1px;
+        line-height: 1;
+        color: var(--sw-ink);
+    }
+
+    .stat-sub {
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--sw-faint);
+        font-weight: 600;
+    }
+
+    /* ================= CONTENT GRID ================= */
 
     .social-layout {
         display: grid;
-        grid-template-columns: minmax(0, 2fr) 310px;
-        gap: 20px;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 24px;
         align-items: start;
-        margin-bottom: 32px;
     }
 
     .feed-column {
         min-width: 0;
+        display: grid;
+        gap: 18px;
     }
 
-    /* ================= POST COMPOSER ================= */
+    .right-column {
+        display: grid;
+        gap: 18px;
+    }
+
+    .panel {
+        background: var(--sw-card);
+        border: 1px solid var(--sw-line);
+        border-radius: var(--sw-radius);
+        box-shadow: var(--sw-shadow);
+    }
+
+    .panel-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 18px 20px 0;
+    }
+
+        .panel-head h3 {
+            margin: 0;
+            font-size: 15px;
+            font-weight: 800;
+            color: var(--sw-ink);
+        }
+
+    .panel-link {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--sw-brand);
+        text-decoration: none;
+    }
+
+        .panel-link:hover {
+            color: var(--sw-accent);
+        }
+
+    .panel-body {
+        padding: 14px 20px 20px;
+    }
+
+    /* ================= AVATARS ================= */
+
+    .avatar,
+    .avatar-sm,
+    .feed-avatar,
+    .profile-large-avatar {
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        flex-shrink: 0;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--sw-brand), #8b93ff 60%, var(--sw-accent) 140%);
+    }
+
+    .avatar, .feed-avatar {
+        width: 44px;
+        height: 44px;
+        font-size: 17px;
+    }
+
+    /* ================= COMPOSER ================= */
 
     .post-composer {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 18px;
-        margin-bottom: 15px;
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+        padding: 18px 20px;
     }
 
     .composer-top {
@@ -311,157 +704,135 @@
         margin-bottom: 14px;
     }
 
-    .avatar,
-    .feed-avatar {
-        width: 45px;
-        height: 45px;
-        flex-shrink: 0;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        font-weight: 900;
-        font-size: 16px;
+    .composer-user strong {
+        display: block;
+        font-size: 15px;
+        font-weight: 750;
     }
 
-    .composer-user {
-        display: flex;
-        flex-direction: column;
+    .composer-user span {
+        font-size: 13px;
+        color: var(--sw-muted);
     }
-
-        .composer-user strong {
-            font-size: 14px;
-            color: #111827;
-        }
-
-        .composer-user span {
-            margin-top: 2px;
-            color: #6b7280;
-            font-size: 12px;
-        }
 
     .composer-input {
         width: 100%;
-        min-height: 82px;
+        min-height: 92px;
         resize: vertical;
-        border: 1px solid #d1d5db;
-        border-radius: 16px;
         padding: 14px 16px;
-        background: white;
+        border-radius: 14px;
+        border: 1px solid var(--sw-line);
+        background: #fafbfe;
         font-family: inherit;
         font-size: 14px;
-        color: #111827;
+        line-height: 1.6;
+        color: var(--sw-ink);
         outline: none;
+        transition: border-color .18s, box-shadow .18s, background .18s;
     }
 
         .composer-input:focus {
-            border-color: #6674ff;
-            box-shadow: 0 0 0 3px rgba(102, 116, 255, 0.08);
+            background: #fff;
+            border-color: var(--sw-brand);
+            box-shadow: 0 0 0 4px rgba(102,116,255,0.10);
         }
 
-    .composer-footer {
-        margin-top: 11px;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 12px;
-        flex-wrap: wrap;
-    }
-
-    .composer-media {
-        display: flex;
-        align-items: center;
-        gap: 10px;
-        flex-wrap: wrap;
-    }
-
-    .image-picker {
-        position: relative;
-        overflow: hidden;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        min-height: 38px;
-        padding: 0 14px;
-        border-radius: 20px;
-        border: 1px solid #dfe3ea;
-        background: white;
-        color: #4f46e5;
-        font-size: 12px;
-        font-weight: 800;
-        cursor: pointer;
-    }
-
-        .image-picker input {
-            position: absolute;
-            inset: 0;
-            opacity: 0;
-            cursor: pointer;
-        }
-
-    .image-preview-wrap {
+    .image-preview-wrap,
+    .video-preview-wrap {
         display: none;
-        margin-top: 12px;
         position: relative;
+        margin-top: 12px;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--sw-line);
+        background: #0f172a;
     }
 
-    .image-preview {
+    .image-preview,
+    .video-preview {
+        display: block;
         width: 100%;
         max-height: 360px;
-        object-fit: cover;
-        border-radius: 16px;
-        border: 1px solid #e5e7eb;
+        object-fit: contain;
     }
 
     .remove-preview-btn {
         position: absolute;
         top: 10px;
         right: 10px;
-        border: none;
         width: 32px;
         height: 32px;
         border-radius: 50%;
-        background: rgba(17, 24, 39, 0.82);
-        color: white;
-        font-weight: 900;
+        border: none;
+        background: rgba(17,24,39,0.75);
+        color: #fff;
+        font-size: 20px;
+        line-height: 1;
         cursor: pointer;
     }
 
-    .video-preview-wrap {
-        display: none;
+    .composer-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         margin-top: 12px;
-        position: relative;
+        padding-top: 12px;
+        border-top: 1px solid #f0f1f6;
     }
 
-    .video-preview {
-        width: 100%;
-        max-height: 420px;
-        border-radius: 16px;
-        border: 1px solid #e5e7eb;
-        background: #111827;
+    .composer-media {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
-    .composer-hint {
-        color: #9ca3af;
-        font-size: 11px;
+    .image-picker {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 8px 12px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--sw-text);
+        cursor: pointer;
+        margin: 0;
+        transition: background .18s, color .18s;
     }
+
+        .image-picker:hover {
+            background: var(--sw-brand-soft);
+            color: var(--sw-brand);
+        }
+
+        .image-picker.photo .db-icon {
+            color: var(--sw-green);
+        }
+
+        .image-picker.video .db-icon {
+            color: var(--sw-accent);
+        }
+
+        .image-picker input {
+            display: none;
+        }
 
     .post-btn {
+        height: 40px;
+        padding: 0 22px;
         border: none;
-        background: #6674ff;
-        color: white;
-        border-radius: 22px;
-        padding: 9px 21px;
-        font-weight: 800;
-        font-size: 13px;
+        border-radius: 11px;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 14px;
+        font-weight: 750;
         cursor: pointer;
-        transition: 0.2s;
+        transition: background .18s;
     }
 
         .post-btn:hover {
-            background: #5664ef;
-            transform: translateY(-1px);
+            background: var(--sw-brand-dark);
         }
 
     /* ================= FEED ================= */
@@ -470,102 +841,191 @@
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin: 21px 2px 12px;
+        margin-top: 4px;
     }
 
         .feed-heading h3 {
             margin: 0;
-            font-size: 18px;
-            font-weight: 900;
+            font-size: 17px;
+            font-weight: 800;
+        }
+
+        .feed-heading span {
+            font-size: 13px;
+            color: var(--sw-faint);
+            font-weight: 600;
         }
 
     .feed-post {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 18px 18px 14px;
-        margin-bottom: 16px;
-        box-shadow: 0 4px 14px rgba(15, 23, 42, 0.035);
+        padding: 18px 20px 6px;
     }
 
     .feed-user-row {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 11px;
-        position: relative;
+        gap: 12px;
     }
 
     .feed-user-main {
-        min-width: 0;
         display: flex;
         align-items: center;
-        gap: 11px;
+        gap: 12px;
     }
+
+    .feed-user-name {
+        font-size: 15px;
+        font-weight: 750;
+        color: var(--sw-ink);
+    }
+
+    .feed-time {
+        font-size: 12px;
+        color: var(--sw-faint);
+        font-weight: 500;
+    }
+
+    .feed-content {
+        margin-top: 14px;
+        font-size: 14.5px;
+        line-height: 1.7;
+        color: var(--sw-text);
+        white-space: pre-line;
+        word-break: break-word;
+    }
+
+    .feed-post-image,
+    .feed-post-video {
+        display: block;
+        width: 100%;
+        max-height: 520px;
+        object-fit: cover;
+        margin-top: 14px;
+        border-radius: 14px;
+        border: 1px solid var(--sw-line);
+        background: #0f172a;
+    }
+
+    .feed-post-video {
+        object-fit: contain;
+    }
+
+    .feed-stats {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-top: 14px;
+        font-size: 12.5px;
+        color: var(--sw-faint);
+        font-weight: 600;
+    }
+
+    .share-status {
+        margin-left: auto;
+        color: var(--sw-green);
+    }
+
+    .feed-actions {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+        margin-top: 10px;
+        padding: 6px 0;
+        border-top: 1px solid #f0f1f6;
+    }
+
+    .feed-action-form {
+        margin: 0;
+    }
+
+    .feed-action {
+        width: 100%;
+        height: 40px;
+        border: none;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--sw-muted);
+        font-size: 13.5px;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        cursor: pointer;
+        transition: background .18s, color .18s;
+    }
+
+        .feed-action:hover {
+            background: #f4f5fb;
+            color: var(--sw-brand);
+        }
+
+        .feed-action.liked {
+            color: var(--sw-accent);
+        }
+
+            .feed-action.liked .db-icon {
+                fill: currentColor;
+            }
+
+    /* Post options */
 
     .post-options {
         position: relative;
-        margin-left: auto;
-        align-self: flex-start;
     }
 
     .post-options-btn {
         width: 34px;
         height: 34px;
+        border-radius: 10px;
         border: none;
-        border-radius: 50%;
         background: transparent;
-        color: #6b7280;
-        font-size: 24px;
-        font-weight: 900;
-        line-height: 1;
+        color: var(--sw-muted);
+        font-size: 20px;
         cursor: pointer;
-        display: grid;
-        place-items: center;
-        transition: 0.2s;
     }
 
         .post-options-btn:hover {
-            background: #f3f4f6;
-            color: #111827;
+            background: #f4f5fb;
         }
 
     .post-options-menu {
         display: none;
         position: absolute;
-        top: 38px;
         right: 0;
-        width: 145px;
+        top: 38px;
+        min-width: 150px;
         padding: 6px;
-        background: white;
-        border: 1px solid #e5e7eb;
         border-radius: 12px;
-        box-shadow: 0 14px 34px rgba(15, 23, 42, 0.14);
-        z-index: 50;
+        background: #fff;
+        border: 1px solid var(--sw-line);
+        box-shadow: 0 14px 34px rgba(17,24,39,0.12);
+        z-index: 20;
     }
 
         .post-options-menu.open {
             display: block;
         }
 
+    .post-option-form {
+        margin: 0;
+    }
+
     .post-option-item {
         width: 100%;
+        padding: 9px 12px;
         border: none;
-        background: transparent;
-        color: #374151;
-        padding: 9px 10px;
         border-radius: 8px;
+        background: transparent;
         text-align: left;
-        font-family: inherit;
-        font-size: 12px;
-        font-weight: 800;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--sw-text);
         cursor: pointer;
-        transition: 0.15s;
     }
 
         .post-option-item:hover {
-            background: #f5f7ff;
-            color: #6674ff;
+            background: #f4f5fb;
         }
 
         .post-option-item.delete {
@@ -573,21 +1033,14 @@
         }
 
             .post-option-item.delete:hover {
-                background: #fff1f2;
-                color: #b91c1c;
+                background: #fef2f2;
             }
 
-    .post-option-form {
-        margin: 0;
-    }
+    /* Post editor */
 
     .post-edit-box {
         display: none;
         margin-top: 14px;
-        padding: 14px;
-        background: #f8fafc;
-        border: 1px solid #e5e7eb;
-        border-radius: 14px;
     }
 
         .post-edit-box.open {
@@ -596,159 +1049,57 @@
 
     .post-edit-input {
         width: 100%;
-        min-height: 96px;
-        resize: vertical;
-        border: 1px solid #d7dce3;
+        min-height: 100px;
+        padding: 12px 14px;
         border-radius: 12px;
-        padding: 11px 12px;
-        background: white;
-        color: #111827;
+        border: 1px solid var(--sw-brand);
         font-family: inherit;
         font-size: 14px;
-        line-height: 1.55;
         outline: none;
+        box-shadow: 0 0 0 4px rgba(102,116,255,0.10);
     }
 
-        .post-edit-input:focus {
-            border-color: #6674ff;
-            box-shadow: 0 0 0 3px rgba(102,116,255,0.08);
-        }
-
     .post-edit-note {
-        margin-top: 7px;
-        color: #8a93a3;
-        font-size: 10px;
+        margin-top: 8px;
+        font-size: 12px;
+        color: var(--sw-muted);
     }
 
     .post-edit-actions {
-        margin-top: 10px;
         display: flex;
         justify-content: flex-end;
         gap: 8px;
+        margin-top: 10px;
     }
 
     .post-edit-cancel,
     .post-edit-save {
-        min-height: 36px;
-        padding: 8px 13px;
+        height: 38px;
+        padding: 0 16px;
         border-radius: 10px;
-        font-family: inherit;
-        font-size: 11px;
-        font-weight: 800;
+        font-size: 13px;
+        font-weight: 700;
         cursor: pointer;
     }
 
     .post-edit-cancel {
-        background: white;
-        color: #4b5563;
-        border: 1px solid #dfe3ea;
+        border: 1px solid var(--sw-line);
+        background: #fff;
+        color: var(--sw-text);
     }
 
     .post-edit-save {
-        background: #6674ff;
-        color: white;
         border: none;
+        background: var(--sw-brand);
+        color: #fff;
     }
 
-        .post-edit-save:hover {
-            background: #5664ef;
-        }
-
-    .feed-user-name {
-        font-size: 14px;
-        font-weight: 900;
-    }
-
-    .feed-time {
-        margin-top: 2px;
-        color: #9ca3af;
-        font-size: 11px;
-    }
-
-    .feed-content {
-        margin-top: 14px;
-        color: #1f2937;
-        font-size: 15px;
-        line-height: 1.55;
-        white-space: pre-line;
-        overflow-wrap: anywhere;
-    }
-
-    .feed-post-image {
-        width: 100%;
-        max-height: 560px;
-        object-fit: cover;
-        display: block;
-        margin-top: 14px;
-        border-radius: 14px;
-        border: 1px solid #eef0f7;
-        background: #f8fafc;
-    }
-
-    .feed-post-video {
-        width: 100%;
-        max-height: 560px;
-        display: block;
-        margin-top: 14px;
-        border-radius: 14px;
-        border: 1px solid #eef0f7;
-        background: #111827;
-    }
-
-    .feed-counts {
-        margin-top: 14px;
-        padding: 0 2px 10px;
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        color: #6b7280;
-        font-size: 12px;
-        font-weight: 650;
-    }
-
-    .feed-actions {
-        padding: 8px 0;
-        border-top: 1px solid #eef0f3;
-        border-bottom: 1px solid #eef0f3;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        align-items: center;
-        gap: 6px;
-    }
-
-    .feed-action {
-        width: 100%;
-        border: none;
-        background: transparent;
-        color: #4b5563;
-        font-size: 13px;
-        font-weight: 750;
-        padding: 9px 10px;
-        border-radius: 8px;
-        cursor: pointer;
-        transition: 0.2s;
-        text-align: center;
-    }
-
-        .feed-action:hover {
-            background: #f3f4f6;
-            color: #111827;
-        }
-
-        .feed-action.liked {
-            color: #4f46e5;
-            background: #eef2ff;
-        }
-
-    .feed-action-form {
-        margin: 0;
-        width: 100%;
-    }
+    /* Comments */
 
     .comments-panel {
         display: none;
-        margin-top: 12px;
-        padding-top: 2px;
+        padding: 12px 0 14px;
+        border-top: 1px solid #f0f1f6;
     }
 
         .comments-panel.open {
@@ -757,364 +1108,652 @@
 
     .comment-form {
         display: flex;
-        align-items: center;
-        gap: 9px;
+        gap: 8px;
         margin-bottom: 12px;
     }
 
     .comment-input {
         flex: 1;
-        min-width: 0;
-        height: 42px;
-        border: 1px solid #d7dce3;
-        border-radius: 22px;
-        padding: 0 15px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        border: 1px solid var(--sw-line);
+        background: #fafbfe;
+        font-size: 13.5px;
         outline: none;
-        background: #f8fafc;
-        font-family: inherit;
-        font-size: 13px;
-        color: #111827;
     }
 
         .comment-input:focus {
-            border-color: #6674ff;
-            box-shadow: 0 0 0 3px rgba(102,116,255,.08);
+            border-color: var(--sw-brand);
+            background: #fff;
         }
 
     .comment-submit {
-        height: 42px;
+        height: 40px;
+        padding: 0 16px;
         border: none;
-        border-radius: 22px;
-        padding: 0 17px;
-        background: #111827;
-        color: white;
-        font-size: 12px;
-        font-weight: 800;
+        border-radius: 999px;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
         cursor: pointer;
     }
 
     .comment-item {
-        padding: 8px 0 4px;
-        border-bottom: none;
+        padding: 10px 14px;
+        border-radius: 14px;
+        background: #f6f7fb;
+        margin-bottom: 8px;
     }
-
-        .comment-item:last-child {
-            border-bottom: none;
-        }
 
     .comment-meta {
         display: flex;
-        align-items: baseline;
+        align-items: center;
         gap: 8px;
         margin-bottom: 3px;
     }
 
     .comment-user {
         font-size: 13px;
-        font-weight: 850;
-        color: #111827;
+        font-weight: 750;
+        color: var(--sw-ink);
     }
 
     .comment-time {
-        font-size: 11px;
-        color: #9ca3af;
+        font-size: 11.5px;
+        color: var(--sw-faint);
     }
 
     .comment-text {
-        display: inline-block;
-        max-width: 92%;
-        padding: 8px 11px;
-        border-radius: 12px;
-        background: #f3f4f6;
+        font-size: 13.5px;
+        line-height: 1.55;
+        color: var(--sw-text);
+        word-break: break-word;
+    }
+
+    .comments-empty {
         font-size: 13px;
-        line-height: 1.45;
-        color: #374151;
-        white-space: pre-line;
-        overflow-wrap: anywhere;
-    }
-
-    .share-status {
-        margin-left: auto;
-        font-size: 11px;
-        color: #059669;
-        font-weight: 750;
-    }
-
-    .feed-empty {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 32px;
+        color: var(--sw-faint);
         text-align: center;
-        color: #6b7280;
+        padding: 4px 0;
     }
 
-        .feed-empty h4 {
-            margin: 0 0 5px;
-            color: #111827;
+    .feed-empty,
+    .empty-state {
+        padding: 40px 24px;
+        text-align: center;
+    }
+
+        .feed-empty h4,
+        .empty-state h4 {
+            margin: 14px 0 6px;
+            font-size: 16px;
+            font-weight: 800;
         }
 
-    /* ================= RIGHT PROFILE ================= */
+        .feed-empty p,
+        .empty-state p {
+            margin: 0 auto;
+            max-width: 340px;
+            font-size: 14px;
+            color: var(--sw-muted);
+            line-height: 1.6;
+        }
 
-    .right-column {
-        position: sticky;
-        top: 20px;
+    .empty-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: var(--sw-brand-soft);
+        color: var(--sw-brand);
     }
 
-    .side-card {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 18px;
-        margin-bottom: 14px;
-        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.035);
+        .empty-icon .db-icon {
+            width: 26px;
+            height: 26px;
+        }
+
+    /* ================= RIGHT COLUMN ================= */
+
+    .profile-card {
+        overflow: hidden;
+    }
+
+    .profile-cover {
+        height: 74px;
+        background: linear-gradient(120deg, var(--sw-brand) 0%, #7580f2 58%, var(--sw-accent) 135%);
     }
 
     .profile-summary {
+        padding: 0 20px 18px;
         text-align: center;
     }
 
     .profile-large-avatar {
-        width: 68px;
-        height: 68px;
-        margin: 0 auto 11px;
-        border-radius: 50%;
-        display: grid;
-        place-items: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        font-size: 23px;
-        font-weight: 900;
+        width: 76px;
+        height: 76px;
+        margin: -38px auto 10px;
+        font-size: 28px;
+        border: 4px solid #fff;
+        box-shadow: 0 8px 20px rgba(102,116,255,0.25);
     }
 
     .profile-summary h3 {
         margin: 0;
-        font-size: 17px;
-        font-weight: 900;
+        font-size: 18px;
+        font-weight: 800;
     }
 
-    .profile-summary p {
-        margin: 4px 0 0;
-        color: #6b7280;
-        font-size: 12px;
+    .profile-meta {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 6px 14px;
+        margin-top: 6px;
+        font-size: 12.5px;
+        color: var(--sw-muted);
     }
 
-    .side-divider {
-        height: 1px;
-        background: #f1f5f9;
-        margin: 16px 0;
+        .profile-meta span {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .profile-meta .db-icon {
+            width: 14px;
+            height: 14px;
+        }
+
+    .profile-numbers {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        border-top: 1px solid #f0f1f6;
+        border-bottom: 1px solid #f0f1f6;
+    }
+
+        .profile-numbers div {
+            padding: 12px 4px;
+            text-align: center;
+        }
+
+            .profile-numbers div + div {
+                border-left: 1px solid #f0f1f6;
+            }
+
+        .profile-numbers strong {
+            display: block;
+            font-size: 18px;
+            font-weight: 850;
+        }
+
+        .profile-numbers span {
+            font-size: 11.5px;
+            color: var(--sw-muted);
+            font-weight: 600;
+        }
+
+    .strength {
+        padding: 16px 20px 18px;
+    }
+
+    .strength-top {
+        display: flex;
+        justify-content: space-between;
+        font-size: 13px;
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+        .strength-top span:last-child {
+            color: var(--sw-brand);
+        }
+
+    .strength-bar {
+        height: 8px;
+        border-radius: 999px;
+        background: #eef0f6;
+        overflow: hidden;
+    }
+
+    .strength-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--sw-brand), var(--sw-accent));
+    }
+
+    .strength-next {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        margin-top: 12px;
+        padding: 10px 12px;
+        border-radius: 12px;
+        background: var(--sw-brand-soft);
+        color: var(--sw-brand-dark);
+        font-size: 13px;
+        font-weight: 650;
+        text-decoration: none;
+    }
+
+        .strength-next:hover {
+            color: var(--sw-accent);
+        }
+
+    .strength-done {
+        margin-top: 12px;
+        font-size: 13px;
+        font-weight: 650;
+        color: var(--sw-green);
+    }
+
+    .profile-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding: 0 20px 20px;
     }
 
     .side-link {
-        display: block;
-        text-decoration: none;
-        color: #6674ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        height: 40px;
+        border-radius: 11px;
+        border: 1px solid var(--sw-line);
+        color: var(--sw-text);
         font-size: 13px;
-        font-weight: 800;
-        margin-top: 10px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .18s;
     }
 
         .side-link:hover {
-            color: #4f5bea;
+            border-color: #cdd2ff;
+            color: var(--sw-brand);
+            background: #fafbff;
         }
 
-    /* ================= SKILLS ================= */
+    /* Skill chips */
+
+    .chip-group + .chip-group {
+        margin-top: 14px;
+    }
+
+    .chip-label {
+        font-size: 11.5px;
+        font-weight: 800;
+        letter-spacing: .8px;
+        text-transform: uppercase;
+        color: var(--sw-faint);
+        margin-bottom: 8px;
+    }
+
+    .chip-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+    }
+
+    .chip {
+        padding: 6px 11px;
+        border-radius: 999px;
+        font-size: 12.5px;
+        font-weight: 650;
+    }
+
+    .chip-teach {
+        background: var(--sw-brand-soft);
+        color: var(--sw-brand-dark);
+    }
+
+    .chip-learn {
+        background: var(--sw-accent-soft);
+        color: #b94328;
+    }
+
+    .chip-more {
+        background: #f3f4f6;
+        color: var(--sw-muted);
+    }
+
+    .chip-empty {
+        font-size: 13px;
+        color: var(--sw-faint);
+    }
+
+        .chip-empty a {
+            color: var(--sw-brand);
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+    /* Activity */
+
+    .activity-list {
+        display: grid;
+        gap: 4px;
+    }
+
+    .activity-item {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        padding: 9px 0;
+    }
+
+        .activity-item + .activity-item {
+            border-top: 1px solid #f3f4f8;
+        }
+
+        .activity-item .avatar-sm {
+            width: 36px;
+            height: 36px;
+            font-size: 14px;
+        }
+
+    .activity-text {
+        flex: 1;
+        min-width: 0;
+    }
+
+        .activity-text strong {
+            display: block;
+            font-size: 13.5px;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .activity-text span {
+            font-size: 12px;
+            color: var(--sw-faint);
+        }
+
+    .status-pill {
+        padding: 4px 9px;
+        border-radius: 999px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+        .status-pill.pending {
+            background: var(--sw-amber-soft);
+            color: #b45309;
+        }
+
+        .status-pill.active {
+            background: var(--sw-brand-soft);
+            color: var(--sw-brand-dark);
+        }
+
+        .status-pill.done {
+            background: var(--sw-green-soft);
+            color: #047857;
+        }
+
+        .status-pill.rejected {
+            background: #fef2f2;
+            color: #b91c1c;
+        }
+
+    .activity-empty {
+        font-size: 13px;
+        color: var(--sw-faint);
+        padding: 4px 0;
+    }
 
     /* ================= RECOMMENDED SKILLS ================= */
 
     .skills-section {
-        margin-top: 10px;
+        margin-top: 32px;
+        scroll-margin-top: 24px;
     }
 
+    .section-header {
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 16px;
+    }
+
+        .section-header h3 {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 850;
+            letter-spacing: -0.3px;
+        }
+
+        .section-header p {
+            margin: 4px 0 0;
+            font-size: 14px;
+            color: var(--sw-muted);
+        }
+
+    .view-all {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 9px 14px;
+        border-radius: 11px;
+        border: 1px solid var(--sw-line);
+        background: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--sw-brand);
+        text-decoration: none;
+        white-space: nowrap;
+    }
+
+        .view-all:hover {
+            color: var(--sw-accent);
+            border-color: #cdd2ff;
+        }
+
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+    }
+
+    .skill-item.hidden,
     .hidden {
         display: none !important;
     }
 
+    .skill-card {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        background: var(--sw-card);
+        border: 1px solid var(--sw-line);
+        border-radius: var(--sw-radius);
+        box-shadow: var(--sw-shadow);
+        transition: transform .18s, box-shadow .18s, border-color .18s;
+    }
+
+        .skill-card:hover {
+            transform: translateY(-3px);
+            border-color: #d7dbff;
+            box-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 18px 36px rgba(102,116,255,0.12);
+        }
+
+    .skill-card-top {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 10px;
+        margin-bottom: 14px;
+    }
+
+    .skill-card-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--sw-brand), var(--sw-accent));
+        color: #fff;
+        font-size: 18px;
+        font-weight: 850;
+    }
+
+    .match-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: var(--sw-green-soft);
+        color: #047857;
+        font-size: 11.5px;
+        font-weight: 800;
+    }
+
+    .skill-title {
+        font-size: 16.5px;
+        font-weight: 800;
+        color: var(--sw-ink);
+        margin-bottom: 6px;
+    }
+
+    .skill-level {
+        display: inline-flex;
+        align-self: flex-start;
+        padding: 4px 10px;
+        border-radius: 8px;
+        background: var(--sw-brand-soft);
+        color: var(--sw-brand-dark);
+        font-size: 12px;
+        font-weight: 700;
+        margin-bottom: 12px;
+    }
+
+    .skill-description {
+        flex: 1;
+        margin: 0 0 16px;
+        font-size: 13.5px;
+        line-height: 1.6;
+        color: var(--sw-muted);
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .owner {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding-top: 14px;
+        border-top: 1px solid #f0f1f6;
+        margin-bottom: 14px;
+    }
+
+        .owner .avatar-sm {
+            width: 32px;
+            height: 32px;
+            font-size: 13px;
+        }
+
+    .owner-name {
+        font-size: 13.5px;
+        font-weight: 700;
+        color: var(--sw-ink);
+    }
+
+    .owner-role {
+        font-size: 11.5px;
+        color: var(--sw-faint);
+    }
+
+    .skill-actions {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 8px;
+    }
+
+        .skill-actions form {
+            margin: 0;
+        }
+
+    .request-btn {
+        width: 100%;
+        height: 40px;
+        border: none;
+        border-radius: 11px;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 750;
+        cursor: pointer;
+        transition: background .18s;
+    }
+
+        .request-btn:hover {
+            background: var(--sw-brand-dark);
+        }
+
+    .message-btn {
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 11px;
+        border: 1px solid var(--sw-line);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--sw-text);
+        font-size: 13px;
+        font-weight: 700;
+        text-decoration: none;
+        transition: .18s;
+    }
+
+        .message-btn:hover {
+            color: var(--sw-brand);
+            border-color: #cdd2ff;
+        }
+
+    .skills-grid > .empty-state {
+        grid-column: 1 / -1;
+        background: #fff;
+        border: 1px dashed #d6daea;
+        border-radius: var(--sw-radius);
+    }
+
     .search-no-results {
         display: none;
-        margin-top: 16px;
-        padding: 18px;
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        color: #6b7280;
-        font-size: 13px;
+        padding: 20px;
         text-align: center;
+        color: var(--sw-muted);
+        font-size: 14px;
     }
 
         .search-no-results.show {
             display: block;
         }
 
-    .section-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: flex-end;
-        gap: 15px;
-        margin-bottom: 18px;
-    }
-
-        .section-header h3 {
-            margin: 0;
-            font-size: 21px;
-            font-weight: 900;
-        }
-
-        .section-header p {
-            margin: 4px 0 0;
-            color: #6b7280;
-            font-size: 12px;
-        }
-
-    .view-all {
-        text-decoration: none;
-        color: #6674ff;
-        font-size: 13px;
-        font-weight: 800;
-    }
-
-        .view-all:hover {
-            color: #ff64aa;
-        }
-
-    .skills-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 20px;
-    }
-
-    .skill-item {
-        min-width: 0;
-    }
-
-    .skill-card {
-        height: 100%;
-        background: white;
-        border: 1px solid #eef0f7;
-        border-radius: 28px;
-        padding: 24px;
-        box-shadow: 0 16px 35px rgba(35, 45, 90, 0.08);
-        transition: 0.3s;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        overflow: hidden;
-    }
-
-        .skill-card:hover {
-            transform: translateY(-7px);
-            box-shadow: 0 22px 45px rgba(102, 116, 255, 0.15);
-        }
-
-    .match-badge {
-        position: absolute;
-        top: 18px;
-        right: 18px;
-        background: #eef2ff;
-        color: #4f46e5;
-        padding: 6px 11px;
-        border-radius: 20px;
-        font-size: 11px;
-        font-weight: 800;
-        border: 1px solid #e0e7ff;
-    }
-
-    .skill-card-icon {
-        font-size: 30px;
-        margin-bottom: 11px;
-    }
-
-    .skill-title {
-        font-size: 20px;
-        font-weight: 900;
-        color: #111827;
-        margin-bottom: 7px;
-        padding-right: 95px;
-    }
-
-    .skill-level {
-        width: fit-content;
-        margin-bottom: 12px;
-        padding: 6px 10px;
-        background: #eef2ff;
-        color: #4f46e5;
-        border-radius: 14px;
-        font-size: 11px;
-        font-weight: 700;
-    }
-
-    .skill-description {
-        color: #6b7280;
-        line-height: 1.6;
-        margin: 0 0 13px;
-        flex: 1;
-        font-size: 13px;
-    }
-
-    .owner {
-        font-size: 12px;
-        color: #8a93a3;
-        font-weight: 650;
-        margin-bottom: 15px;
-    }
-
-    .skill-actions {
-        margin-top: auto;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        flex-wrap: wrap;
-    }
-
-    .request-btn,
-    .message-btn {
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        text-decoration: none;
-        border-radius: 24px;
-        padding: 9px 15px;
-        font-size: 12px;
-        font-weight: 800;
-        transition: 0.2s;
-    }
-
-    .request-btn {
-        border: none;
-        cursor: pointer;
-        background: #111827;
-        color: white;
-    }
-
-    .message-btn {
-        background: #eef2ff;
-        color: #4f46e5;
-    }
-
-    .request-btn:hover {
-        background: #1f2937;
-        color: white;
-        transform: translateY(-1px);
-    }
-
-    .message-btn:hover {
-        background: #e0e7ff;
-        color: #4338ca;
-        transform: translateY(-1px);
-    }
-
-
-    /* ================= SHARE TO CHAT ================= */
+    /* ================= SHARE MODAL ================= */
 
     .share-modal {
         position: fixed;
         inset: 0;
-        z-index: 12000;
+        z-index: 3000;
         display: none;
         align-items: center;
         justify-content: center;
         padding: 20px;
-        background: rgba(17, 24, 39, 0.48);
+        background: rgba(15,23,42,0.55);
         backdrop-filter: blur(3px);
     }
 
@@ -1123,55 +1762,53 @@
         }
 
     .share-dialog {
-        width: min(460px, 100%);
-        max-height: 75vh;
-        overflow: hidden;
-        background: white;
-        border-radius: 20px;
-        box-shadow: 0 24px 70px rgba(17, 24, 39, 0.25);
+        width: 100%;
+        max-width: 420px;
+        max-height: 80vh;
         display: flex;
         flex-direction: column;
+        background: #fff;
+        border-radius: 20px;
+        box-shadow: 0 30px 70px rgba(15,23,42,0.30);
+        overflow: hidden;
     }
 
     .share-dialog-header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        padding: 18px 20px;
-        border-bottom: 1px solid #e5e7eb;
+        padding: 18px 20px 4px;
     }
 
         .share-dialog-header h3 {
             margin: 0;
-            font-size: 18px;
-            font-weight: 900;
-            color: #111827;
+            font-size: 17px;
+            font-weight: 800;
         }
 
     .share-close-btn {
         width: 34px;
         height: 34px;
+        border-radius: 10px;
         border: none;
-        border-radius: 50%;
-        background: #f3f4f6;
-        color: #374151;
+        background: #f4f5fb;
         font-size: 20px;
         line-height: 1;
         cursor: pointer;
+        color: var(--sw-muted);
     }
 
     .share-dialog-subtitle {
         margin: 0;
-        padding: 13px 20px;
-        color: #6b7280;
-        font-size: 12px;
-        border-bottom: 1px solid #f1f5f9;
+        padding: 0 20px 12px;
+        font-size: 13px;
+        color: var(--sw-muted);
     }
 
     .share-recipient-list {
         overflow-y: auto;
-        padding: 8px 12px 14px;
+        padding: 6px 12px 14px;
+        border-top: 1px solid #f0f1f6;
     }
 
     .share-recipient {
@@ -1183,75 +1820,62 @@
     }
 
         .share-recipient:hover {
-            background: #f8fafc;
+            background: #f8f9fd;
         }
 
     .share-recipient-avatar {
-        width: 42px;
-        height: 42px;
-        flex: 0 0 42px;
+        width: 40px;
+        height: 40px;
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        font-size: 14px;
-        font-weight: 900;
+        color: #fff;
+        font-weight: 800;
+        background: linear-gradient(135deg, var(--sw-brand), var(--sw-accent));
+        flex-shrink: 0;
     }
 
     .share-recipient-name {
         flex: 1;
-        min-width: 0;
-        color: #111827;
         font-size: 14px;
-        font-weight: 800;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        white-space: nowrap;
+        font-weight: 700;
     }
 
     .share-send-btn {
+        height: 34px;
+        padding: 0 14px;
+        border-radius: 10px;
         border: none;
-        border-radius: 20px;
-        padding: 8px 15px;
-        background: #6674ff;
-        color: white;
-        font-size: 12px;
-        font-weight: 800;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 12.5px;
+        font-weight: 750;
         cursor: pointer;
-        transition: 0.2s;
     }
 
-        .share-send-btn:hover:not(:disabled) {
-            background: #5664ef;
-            transform: translateY(-1px);
-        }
-
         .share-send-btn:disabled {
-            background: #d1d5db;
-            color: #6b7280;
+            background: #c7cbe8;
             cursor: default;
         }
 
-    .share-empty,
     .share-loading,
+    .share-empty,
     .share-error {
-        padding: 28px 18px;
+        padding: 24px 10px;
         text-align: center;
-        color: #6b7280;
-        font-size: 13px;
-        line-height: 1.6;
+        font-size: 13.5px;
+        color: var(--sw-muted);
     }
 
     .share-error {
-        color: #b91c1c;
+        color: #be123c;
     }
 
     .share-open-messages {
         display: inline-block;
-        margin-top: 10px;
-        color: #6674ff;
-        font-weight: 800;
+        margin-top: 8px;
+        color: var(--sw-brand);
+        font-weight: 700;
         text-decoration: none;
     }
 
@@ -1259,180 +1883,255 @@
 
     #chatButton {
         position: fixed;
-        bottom: 22px;
-        right: 22px;
-        width: 62px;
-        height: 62px;
+        right: 26px;
+        bottom: 26px;
+        width: 58px;
+        height: 58px;
         border-radius: 50%;
+        background: linear-gradient(135deg, var(--sw-brand), var(--sw-accent));
+        color: #fff;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        font-size: 26px;
+        font-size: 24px;
         cursor: pointer;
-        z-index: 9999;
-        box-shadow: 0 12px 28px rgba(102, 116, 255, 0.35);
+        z-index: 2000;
+        box-shadow: 0 14px 30px rgba(102,116,255,0.40);
+        transition: transform .18s;
     }
+
+        #chatButton:hover {
+            transform: scale(1.06);
+        }
 
     #chatBox {
         position: fixed;
-        bottom: 95px;
-        right: 22px;
-        width: 350px;
-        height: 480px;
-        background: white;
-        border-radius: 22px;
-        box-shadow: 0 18px 45px rgba(0,0,0,0.22);
+        right: 26px;
+        bottom: 98px;
+        width: 370px;
+        height: 520px;
+        max-height: calc(100vh - 130px);
         display: none;
         flex-direction: column;
+        background: #fff;
+        border-radius: 20px;
+        border: 1px solid var(--sw-line);
+        box-shadow: 0 30px 70px rgba(15,23,42,0.22);
         overflow: hidden;
-        z-index: 9999;
+        z-index: 2000;
     }
 
     #chatHeader {
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
-        color: white;
-        padding: 15px;
-        font-weight: 900;
-        font-size: 17px;
+        padding: 16px 18px;
+        background: linear-gradient(120deg, var(--sw-brand) 0%, #7580f2 60%, var(--sw-accent) 140%);
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
     }
 
     #chatMessages {
         flex: 1;
-        padding: 13px;
         overflow-y: auto;
-        font-size: 14px;
-        background: #f6f8ff;
+        padding: 16px;
+        background: #f8f9fd;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
     }
 
     .user-msg {
-        background: #6674ff;
-        color: white;
-        padding: 10px;
-        border-radius: 14px 14px 4px 14px;
-        margin-bottom: 10px;
-        max-width: 85%;
-        margin-left: auto;
-        word-wrap: break-word;
+        align-self: flex-end;
+        max-width: 82%;
+        padding: 10px 14px;
+        border-radius: 16px 16px 4px 16px;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 13.5px;
+        line-height: 1.5;
+        word-break: break-word;
     }
 
     .bot-msg {
-        background: white;
-        color: #333;
-        padding: 10px;
-        border-radius: 14px 14px 14px 4px;
-        margin-bottom: 10px;
-        max-width: 95%;
-        box-shadow: 0 4px 12px rgba(0,0,0,0.07);
-        word-wrap: break-word;
+        align-self: flex-start;
+        max-width: 88%;
+        padding: 10px 14px;
+        border-radius: 16px 16px 16px 4px;
+        background: #fff;
+        border: 1px solid var(--sw-line);
+        color: var(--sw-text);
+        font-size: 13.5px;
+        line-height: 1.55;
+        word-break: break-word;
     }
 
     .bot-detail {
         margin-top: 6px;
-        font-size: 13px;
     }
 
         .bot-detail ol,
         .bot-detail ul {
-            margin-top: 6px;
-            padding-left: 20px;
+            margin: 6px 0 0;
+            padding-left: 18px;
         }
 
     .thinking-text {
+        color: var(--sw-faint);
         font-style: italic;
-        color: #666;
     }
 
     #chatInputBox {
         display: flex;
-        border-top: 1px solid #e5e7eb;
+        gap: 8px;
+        padding: 12px;
+        border-top: 1px solid var(--sw-line);
+        background: #fff;
     }
 
     #chatInput {
         flex: 1;
-        padding: 12px;
-        border: none;
+        height: 42px;
+        padding: 0 14px;
+        border-radius: 12px;
+        border: 1px solid var(--sw-line);
+        font-size: 13.5px;
         outline: none;
     }
 
+        #chatInput:focus {
+            border-color: var(--sw-brand);
+        }
+
     #chatInputBox button {
-        background: #111827;
-        color: white;
+        height: 42px;
+        padding: 0 16px;
         border: none;
-        padding: 10px 15px;
+        border-radius: 12px;
+        background: var(--sw-brand);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 750;
         cursor: pointer;
-        font-weight: 800;
     }
 
     /* ================= RESPONSIVE ================= */
 
+    @@media (max-width: 1280px) {
+        .skills-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .search-wrapper {
+            width: 260px;
+        }
+    }
+
     @@media (max-width: 1100px) {
+        .stats-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
 
         .social-layout {
             grid-template-columns: 1fr;
         }
 
         .right-column {
-            position: static;
-        }
-
-        .skills-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 
-    @@media (max-width: 768px) {
-
-        .dashboard-layout {
-            display: block;
+    @@media (max-width: 900px) {
+        .sidebar {
+            transform: translateX(-100%);
         }
 
-        .sidebar {
-            position: relative;
-            width: 100%;
-            min-height: auto;
+            .sidebar.open {
+                transform: translateX(0);
+                box-shadow: 20px 0 50px rgba(15,23,42,0.30);
+            }
+
+        .sidebar-backdrop.open {
+            display: block;
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(15,23,42,0.45);
         }
 
         .main {
-            width: 100%;
             margin-left: 0;
-            padding: 16px;
+            width: 100%;
+            padding: 18px 16px 90px;
+        }
+
+        .menu-toggle {
+            display: grid;
         }
 
         .topbar {
-            flex-direction: column;
-            align-items: stretch;
+            flex-wrap: wrap;
         }
 
         .topbar-actions {
-            flex-direction: column;
-            align-items: stretch;
-        }
-
-        .search-wrapper {
-            max-width: 100%;
-        }
-
-        .message-top-btn {
             width: 100%;
         }
 
-        .dashboard-intro {
-            flex-direction: column;
-            align-items: flex-start;
+        .search-wrapper {
+            flex: 1;
+            width: auto;
+        }
+
+        .primary-btn span {
+            display: none;
+        }
+
+        .primary-btn {
+            padding: 0 13px;
+        }
+    }
+
+    @@media (max-width: 640px) {
+        .greeting h1 {
+            font-size: 21px;
+        }
+
+        .stats-grid {
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 14px;
+        }
+
+        .stat-value {
+            font-size: 25px;
+        }
+
+        .right-column {
+            grid-template-columns: 1fr;
         }
 
         .skills-grid {
             grid-template-columns: 1fr;
         }
 
-        .composer-footer {
-            align-items: flex-end;
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .feed-action span {
+            display: none;
         }
 
         #chatBox {
-            width: calc(100% - 30px);
-            right: 15px;
+            right: 12px;
+            left: 12px;
+            width: auto;
+            bottom: 92px;
+        }
+
+        #chatButton {
+            right: 16px;
+            bottom: 16px;
         }
     }
 </style>
@@ -1441,346 +2140,536 @@
 
     <!-- ================= SIDEBAR ================= -->
 
-    <aside class="sidebar">
+    <aside class="sidebar" id="dbSidebar">
 
         <a asp-controller="Home"
            asp-action="Dashboard"
            class="sidebar-brand">
-
-            <span class="brand-swap">Swap</span>
-            <span class="brand-ster">ster</span>
-
+            <span class="brand-mark">S</span>
+            <span><span class="brand-swap">Swap</span><span class="brand-ster">ster</span></span>
         </a>
 
-        <div class="sidebar-menu">
+        <div class="menu-label">Menu</div>
+
+        <nav class="sidebar-menu">
 
             <a asp-controller="Home"
                asp-action="Dashboard"
                class="menu-link active">
-                Home
+                @Icon("home") Home
             </a>
 
             <a asp-controller="Skill"
                asp-action="Index"
                class="menu-link">
-                Explore Skills
+                @Icon("explore") Explore Skills
             </a>
 
             <a asp-controller="SkillRequest"
                asp-action="MyExchanges"
                class="menu-link">
-                My Exchanges
+                @Icon("swap") My Exchanges
+                @if ((Model?.IncomingRequests ?? 0) > 0)
+                {
+                    <span class="menu-badge">@Model!.IncomingRequests</span>
+                }
+            </a>
+
+            <a asp-controller="Chat"
+               asp-action="Index"
+               class="menu-link">
+                @Icon("message") Messages
             </a>
 
             <a href="#recommended"
                class="menu-link">
-                Recommended Skills
+                @Icon("star") Recommended
+            </a>
+
+        </nav>
+
+        <div class="menu-label">Account</div>
+
+        <nav class="sidebar-menu">
+
+            <a asp-controller="Account"
+               asp-action="MyAccount"
+               class="menu-link">
+                @Icon("user") My Profile
             </a>
 
             <a asp-controller="Home"
                asp-action="Settings"
                class="menu-link">
-                Settings
+                @Icon("settings") Settings
             </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+
+            <a asp-controller="Account"
+               asp-action="MyAccount"
+               class="sidebar-user">
+
+                <div class="avatar-sm">@userInitial</div>
+
+                <div>
+                    <div class="sidebar-user-name">@userName</div>
+                    <div class="sidebar-user-role">Swapster Member</div>
+                </div>
+
+            </a>
+
+            <form asp-controller="Account"
+                  asp-action="Logout"
+                  method="post"
+                  class="logout-form">
+
+                <button type="submit"
+                        class="logout-btn">
+                    @Icon("logout") Logout
+                </button>
+
+            </form>
 
         </div>
 
-        <form asp-controller="Account"
-              asp-action="Logout"
-              method="post"
-              class="logout-form">
-
-            <button type="submit"
-                    class="logout-btn">
-                Logout
-            </button>
-
-        </form>
-
     </aside>
+
+    <div class="sidebar-backdrop"
+         id="dbSidebarBackdrop"
+         onclick="toggleSidebar(false)"></div>
 
 
     <!-- ================= MAIN ================= -->
 
     <main class="main">
+        <div class="main-inner">
 
-        <!-- TOPBAR -->
+            <!-- TOPBAR -->
 
-        <div class="topbar">
+            <header class="topbar">
 
-            <div class="topbar-title">
-                <h2>Swapster</h2>
-            </div>
+                <div class="topbar-left">
 
-            <div class="topbar-actions">
-
-                <form asp-controller="Skill"
-                      asp-action="Search"
-                      method="get"
-                      class="search-wrapper">
-
-                    <button type="submit"
-                            class="search-icon"
-                            aria-label="Search">
-                        ⌕
+                    <button type="button"
+                            class="menu-toggle"
+                            aria-label="Open menu"
+                            onclick="toggleSidebar(true)">
+                        @Icon("menu")
                     </button>
 
-                    <input type="text"
-                           name="searchTerm"
-                           class="search-bar"
-                           placeholder="Search skills, descriptions or users..."
-                           autocomplete="off"
-                           aria-label="Search skills" />
+                    <div class="greeting">
+                        <h1>
+                            <span id="dbGreeting">Welcome back</span>,
+                            @userName 👋
+                        </h1>
+                        <p id="dbToday">Here's what's happening on Swapster today.</p>
+                    </div>
 
-                </form>
+                </div>
 
-                <a asp-controller="Chat"
-                   asp-action="Index"
-                   class="message-top-btn">
-                    Messages
+                <div class="topbar-actions">
+
+                    <form asp-controller="Skill"
+                          asp-action="Search"
+                          method="get"
+                          class="search-wrapper">
+
+                        <button type="submit"
+                                class="search-icon"
+                                aria-label="Search">
+                            @Icon("search")
+                        </button>
+
+                        <input type="text"
+                               name="searchTerm"
+                               class="search-bar"
+                               placeholder="Search skills or people..."
+                               autocomplete="off"
+                               aria-label="Search skills" />
+
+                    </form>
+
+                    <a asp-controller="Chat"
+                       asp-action="Index"
+                       class="icon-btn"
+                       title="Messages"
+                       aria-label="Messages">
+                        @Icon("message")
+                    </a>
+
+                    <a asp-controller="Skill"
+                       asp-action="Create"
+                       class="primary-btn">
+                        @Icon("plus") <span>Add Skill</span>
+                    </a>
+
+                </div>
+
+            </header>
+
+            @if (TempData["Success"] != null)
+            {
+                <div class="dashboard-alert dashboard-alert-success">
+                    @Icon("check") @TempData["Success"]
+                </div>
+            }
+
+            @if (TempData["Error"] != null)
+            {
+                <div class="dashboard-alert dashboard-alert-error">
+                    @TempData["Error"]
+                </div>
+            }
+
+
+            <!-- ================= STATS ================= -->
+
+            <section class="stats-grid">
+
+                <a asp-controller="SkillRequest"
+                   asp-action="MyExchanges"
+                   class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Pending Requests</span>
+                        <span class="stat-icon tone-amber">@Icon("inbox")</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">@(Model?.IncomingRequests ?? 0)</div>
+                        <div class="stat-sub">@(Model?.OutgoingRequests ?? 0) sent by you, awaiting reply</div>
+                    </div>
                 </a>
 
-            </div>
+                <a asp-controller="SkillRequest"
+                   asp-action="MyExchanges"
+                   class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Active Swaps</span>
+                        <span class="stat-icon tone-brand">@Icon("swap")</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">@(Model?.ActiveSwaps ?? 0)</div>
+                        <div class="stat-sub">Exchanges in progress</div>
+                    </div>
+                </a>
 
-        </div>
+                <a asp-controller="SkillRequest"
+                   asp-action="MyExchanges"
+                   class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Completed Swaps</span>
+                        <span class="stat-icon tone-green">@Icon("check")</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">@(Model?.CompletedSwaps ?? 0)</div>
+                        <div class="stat-sub">Skills successfully exchanged</div>
+                    </div>
+                </a>
 
-        @if (TempData["Success"] != null)
-        {
-            <div class="dashboard-alert dashboard-alert-success">
-                @TempData["Success"]
-            </div>
-        }
+                <a asp-controller="Account"
+                   asp-action="MyAccount"
+                   class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Skills You Teach</span>
+                        <span class="stat-icon tone-accent">@Icon("book")</span>
+                    </div>
+                    <div>
+                        <div class="stat-value">@(Model?.SkillsOffered ?? 0)</div>
+                        <div class="stat-sub">Learning @(Model?.SkillsWanted ?? 0) @((Model?.SkillsWanted ?? 0) == 1 ? "skill" : "skills")</div>
+                    </div>
+                </a>
 
-        @if (TempData["Error"] != null)
-        {
-            <div class="dashboard-alert dashboard-alert-error">
-                @TempData["Error"]
-            </div>
-        }
+            </section>
 
 
-        <!-- SMALL INTRO -->
-        <!-- SOCIAL AREA -->
+            <!-- ================= SOCIAL AREA ================= -->
 
-        <section class="social-layout">
+            <section class="social-layout">
 
-            <!-- LEFT FEED -->
+                <!-- LEFT FEED -->
 
-            <div class="feed-column">
+                <div class="feed-column">
 
-                <!-- CREATE POST -->
+                    <!-- CREATE POST -->
 
-                <div class="post-composer">
+                    <div class="panel post-composer">
 
-                    <div class="composer-top">
+                        <div class="composer-top">
 
-                        <div class="avatar">
-                            @((Model?.UserName ?? "U").Substring(0, 1).ToUpper())
+                            <div class="avatar">@userInitial</div>
+
+                            <div class="composer-user">
+                                <strong>@userName</strong>
+                                <span>Share an update with your learning network</span>
+                            </div>
+
                         </div>
 
-                        <div class="composer-user">
+                        <form asp-controller="Community"
+                              asp-action="Create"
+                              method="post"
+                              enctype="multipart/form-data"
+                              onsubmit="return validateCommunityPost(this);">
 
-                            <strong>
-                                @(Model?.UserName ?? "User")
-                            </strong>
+                            @Html.AntiForgeryToken()
 
-                            <span>
-                                Share an update with your learning network
-                            </span>
+                            <textarea name="content"
+                                      class="composer-input"
+                                      maxlength="2000"
+                                      placeholder="What are you learning or teaching today?"></textarea>
 
-                        </div>
+                            <div class="image-preview-wrap"
+                                 id="postImagePreviewWrap">
+
+                                <img id="postImagePreview"
+                                     class="image-preview"
+                                     alt="Selected post image preview" />
+
+                                <button type="button"
+                                        class="remove-preview-btn"
+                                        onclick="clearPostImage()">
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <div class="video-preview-wrap"
+                                 id="postVideoPreviewWrap">
+
+                                <video id="postVideoPreview"
+                                       class="video-preview"
+                                       controls
+                                       preload="metadata"></video>
+
+                                <button type="button"
+                                        class="remove-preview-btn"
+                                        onclick="clearPostVideo()">
+                                    ×
+                                </button>
+
+                            </div>
+
+                            <div class="composer-footer">
+
+                                <div class="composer-media">
+
+                                    <label class="image-picker photo">
+                                        @Icon("image") Photo
+
+                                        <input type="file"
+                                               id="postImageInput"
+                                               name="image"
+                                               accept="image/jpeg,image/png,image/webp"
+                                               onchange="previewPostImage(this)" />
+                                    </label>
+
+                                    <label class="image-picker video">
+                                        @Icon("video") Video
+
+                                        <input type="file"
+                                               id="postVideoInput"
+                                               name="video"
+                                               accept="video/mp4,video/webm,video/ogg"
+                                               onchange="previewPostVideo(this)" />
+                                    </label>
+
+                                </div>
+
+                                <button type="submit"
+                                        class="post-btn">
+                                    Post
+                                </button>
+
+                            </div>
+
+                        </form>
 
                     </div>
 
 
-                    <form asp-controller="Community"
-                          asp-action="Create"
-                          method="post"
-                          enctype="multipart/form-data"
-                          onsubmit="return validateCommunityPost(this);">
+                    <!-- POSTS -->
 
-                        @Html.AntiForgeryToken()
-
-                        <textarea name="content"
-                                  class="composer-input"
-                                  maxlength="2000"
-                                  placeholder="Start a post..."></textarea>
-
-                        <div class="image-preview-wrap"
-                             id="postImagePreviewWrap">
-
-                            <img id="postImagePreview"
-                                 class="image-preview"
-                                 alt="Selected post image preview" />
-
-                            <button type="button"
-                                    class="remove-preview-btn"
-                                    onclick="clearPostImage()">
-                                ×
-                            </button>
-
-                        </div>
-
-                        <div class="video-preview-wrap"
-                             id="postVideoPreviewWrap">
-
-                            <video id="postVideoPreview"
-                                   class="video-preview"
-                                   controls
-                                   preload="metadata"></video>
-
-                            <button type="button"
-                                    class="remove-preview-btn"
-                                    onclick="clearPostVideo()">
-                                ×
-                            </button>
-
-                        </div>
-
-                        <div class="composer-footer">
-
-                            <div class="composer-media">
-
-                                <label class="image-picker">
-                                    Add Picture
-
-                                    <input type="file"
-                                           id="postImageInput"
-                                           name="image"
-                                           accept="image/jpeg,image/png,image/webp"
-                                           onchange="previewPostImage(this)" />
-                                </label>
-
-                                <label class="image-picker">
-                                    Add Video
-
-                                    <input type="file"
-                                           id="postVideoInput"
-                                           name="video"
-                                           accept="video/mp4,video/webm,video/ogg"
-                                           onchange="previewPostVideo(this)" />
-                                </label>
+                    <div class="feed-heading">
+                        <h3>Community Feed</h3>
+                        <span>@(Model?.CommunityPosts?.Count ?? 0) recent posts</span>
+                    </div>
 
 
-                            </div>
-
-                            <button type="submit"
-                                    class="post-btn">
-                                Post
-                            </button>
-
-                        </div>
-
-                    </form>
-
-                </div>
-
-
-                <!-- POSTS -->
-
-                <div class="feed-heading">
-                    <h3>Latest Posts</h3>
-                </div>
-
-
-                @if (Model?.CommunityPosts != null &&
-                                Model.CommunityPosts.Any())
-                {
-                    foreach (var post in Model.CommunityPosts)
+                    @if (Model?.CommunityPosts != null &&
+                                        Model.CommunityPosts.Any())
                     {
-                        bool hasLiked =
-                        post.Likes.Any(like =>
-                        like.UserId == currentUserId);
+                        foreach (var post in Model.CommunityPosts)
+                        {
+                            bool hasLiked =
+                            post.Likes.Any(like =>
+                            like.UserId == currentUserId);
 
-                        var visibleComments =
-                        post.Comments
-                        .Where(comment =>
-                        comment.User != null &&
-                        !comment.User.IsBlocked &&
-                        !comment.User.IsDeactivated)
-                        .OrderBy(comment =>
-                        comment.CreatedAt)
-                        .ToList();
+                            var visibleComments =
+                            post.Comments
+                            .Where(comment =>
+                            comment.User != null &&
+                            !comment.User.IsBlocked &&
+                            !comment.User.IsDeactivated)
+                            .OrderBy(comment =>
+                            comment.CreatedAt)
+                            .ToList();
 
-                        <article class="feed-post"
-                                 id="post-@post.PostId">
+                            <article class="panel feed-post"
+                                     id="post-@post.PostId">
 
-                            <div class="feed-user-row">
+                                <div class="feed-user-row">
 
-                                <div class="feed-user-main">
+                                    <div class="feed-user-main">
 
-                                    <div class="feed-avatar">
-                                        @((post.User?.Username ?? "U").Substring(0, 1).ToUpper())
-                                    </div>
-
-                                    <div>
-
-                                        <div class="feed-user-name">
-                                            @(post.User?.Username ?? "Unknown User")
+                                        <div class="feed-avatar">
+                                            @Initial(post.User?.Username)
                                         </div>
 
-                                        <div class="feed-time">
-                                            @(post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt"))
+                                        <div>
+                                            <div class="feed-user-name">
+                                                @(post.User?.Username ?? "Unknown User")
+                                            </div>
+
+                                            <div class="feed-time"
+                                                 title="@(post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt"))">
+                                                @TimeAgo(post.CreatedAt)
+                                            </div>
                                         </div>
 
                                     </div>
+
+                                    @if (post.UserId == currentUserId)
+                                    {
+                                        <div class="post-options">
+
+                                            <button type="button"
+                                                    class="post-options-btn"
+                                                    aria-label="Post options"
+                                                    onclick="togglePostOptions(@post.PostId, event)">
+                                                &#8942;
+                                            </button>
+
+                                            <div class="post-options-menu"
+                                                 id="post-options-@post.PostId">
+
+                                                <button type="button"
+                                                        class="post-option-item"
+                                                        onclick="openPostEditor(@post.PostId, event)">
+                                                    Edit post
+                                                </button>
+
+                                                <form asp-controller="Community"
+                                                      asp-action="DeletePost"
+                                                      method="post"
+                                                      class="post-option-form"
+                                                      onsubmit="return confirm('Are you sure you want to delete this post?');">
+
+                                                    @Html.AntiForgeryToken()
+
+                                                    <input type="hidden"
+                                                           name="postId"
+                                                           value="@post.PostId" />
+
+                                                    <button type="submit"
+                                                            class="post-option-item delete">
+                                                        Delete post
+                                                    </button>
+
+                                                </form>
+
+                                            </div>
+
+                                        </div>
+                                    }
 
                                 </div>
 
                                 @if (post.UserId == currentUserId)
                                 {
-                                    <div class="post-options">
+                                    <div class="post-edit-box"
+                                         id="post-edit-@post.PostId">
 
-                                        <button type="button"
-                                                class="post-options-btn"
-                                                aria-label="Post options"
-                                                onclick="togglePostOptions(@post.PostId, event)">
-                                            &#8942;
-                                        </button>
+                                        <form asp-controller="Community"
+                                              asp-action="EditPost"
+                                              method="post">
 
-                                        <div class="post-options-menu"
-                                             id="post-options-@post.PostId">
+                                            @Html.AntiForgeryToken()
 
-                                            <button type="button"
-                                                    class="post-option-item"
-                                                    onclick="openPostEditor(@post.PostId, event)">
-                                                Edit
-                                            </button>
+                                            <input type="hidden"
+                                                   name="postId"
+                                                   value="@post.PostId" />
 
-                                            <form asp-controller="Community"
-                                                  asp-action="DeletePost"
-                                                  method="post"
-                                                  class="post-option-form"
-                                                  onsubmit="return confirm('Are you sure you want to delete this post?');">
+                                            <textarea name="content"
+                                          maxlength="2000"
+                                          class="post-edit-input"
+                                          placeholder="Edit your post...">@post.Content</textarea>
 
-                                                @Html.AntiForgeryToken()
+                                            @if (!string.IsNullOrWhiteSpace(post.ImagePath) ||
+                                                                            !string.IsNullOrWhiteSpace(post.VideoPath))
+                                            {
+                                                <div class="post-edit-note">
+                                                    Your current picture/video will remain attached.
+                                                </div>
+                                            }
 
-                                                <input type="hidden"
-                                                       name="postId"
-                                                       value="@post.PostId" />
+                                            <div class="post-edit-actions">
 
-                                                <button type="submit"
-                                                        class="post-option-item delete">
-                                                    Delete
+                                                <button type="button"
+                                                        class="post-edit-cancel"
+                                                        onclick="closePostEditor(@post.PostId)">
+                                                    Cancel
                                                 </button>
 
-                                            </form>
+                                                <button type="submit"
+                                                        class="post-edit-save">
+                                                    Save Changes
+                                                </button>
 
-                                        </div>
+                                            </div>
+
+                                        </form>
 
                                     </div>
                                 }
 
-                            </div>
+                                @if (!string.IsNullOrWhiteSpace(post.Content))
+                                {
+                                    <div class="feed-content">@post.Content</div>
+                                }
 
-                            @if (post.UserId == currentUserId)
-                            {
-                                <div class="post-edit-box"
-                                     id="post-edit-@post.PostId">
+                                @if (!string.IsNullOrWhiteSpace(post.ImagePath))
+                                {
+                                    <img src="@post.ImagePath"
+                                         class="feed-post-image"
+                                         loading="lazy"
+                                         alt="Community post image" />
+                                }
+
+                                @if (!string.IsNullOrWhiteSpace(post.VideoPath))
+                                {
+                                    <video class="feed-post-video"
+                                           controls
+                                           preload="metadata">
+                                        <source src="@post.VideoPath" />
+                                        Your browser does not support video playback.
+                                    </video>
+                                }
+
+                                <div class="feed-stats">
+                                    <span>@post.Likes.Count @(post.Likes.Count == 1 ? "like" : "likes")</span>
+                                    <span>@visibleComments.Count @(visibleComments.Count == 1 ? "comment" : "comments")</span>
+                                    <span id="share-count-@post.PostId">↗ @(post.Shares?.Count ?? 0)</span>
+                                    <span class="share-status" id="share-status-@post.PostId"></span>
+                                </div>
+
+                                <div class="feed-actions">
 
                                     <form asp-controller="Community"
-                                          asp-action="EditPost"
-                                          method="post">
+                                          asp-action="ToggleLike"
+                                          method="post"
+                                          class="feed-action-form">
 
                                         @Html.AntiForgeryToken()
 
@@ -1788,369 +2677,479 @@
                                                name="postId"
                                                value="@post.PostId" />
 
-                                        <textarea name="content"
-                                      maxlength="2000"
-                                      class="post-edit-input"
-                                      placeholder="Edit your post...">@post.Content</textarea>
-
-                                        @if (!string.IsNullOrWhiteSpace(post.ImagePath) ||
-                                                                    !string.IsNullOrWhiteSpace(post.VideoPath))
-                                        {
-                                            <div class="post-edit-note">
-                                                Your current picture/video will remain attached.
-                                            </div>
-                                        }
-
-                                        <div class="post-edit-actions">
-
-                                            <button type="button"
-                                                    class="post-edit-cancel"
-                                                    onclick="closePostEditor(@post.PostId)">
-                                                Cancel
-                                            </button>
-
-                                            <button type="submit"
-                                                    class="post-edit-save">
-                                                Save Changes
-                                            </button>
-
-                                        </div>
-
-                                    </form>
-
-                                </div>
-                            }
-
-                            @if (!string.IsNullOrWhiteSpace(post.Content))
-                            {
-                                <div class="feed-content">@post.Content</div>
-                            }
-
-                            @if (!string.IsNullOrWhiteSpace(post.ImagePath))
-                            {
-                                <img src="@post.ImagePath"
-                                     class="feed-post-image"
-                                     alt="Community post image" />
-                            }
-
-                            @if (!string.IsNullOrWhiteSpace(post.VideoPath))
-                            {
-                                <video class="feed-post-video"
-                                       controls
-                                       preload="metadata">
-                                    <source src="@post.VideoPath" />
-                                    Your browser does not support video playback.
-                                </video>
-                            }
-
-
-
-                            <div class="feed-actions">
-
-                                <form asp-controller="Community"
-                                      asp-action="ToggleLike"
-                                      method="post"
-                                      class="feed-action-form">
-
-                                    @Html.AntiForgeryToken()
-
-                                    <input type="hidden"
-                                           name="postId"
-                                           value="@post.PostId" />
-
-                                    <button type="submit"
-                                            class="feed-action @(hasLiked ? "liked" : "")">
-                                        @(hasLiked ? " Liked" : " Like")
-                                    </button>
-
-                                </form>
-
-                                <button type="button"
-                                        class="feed-action"
-                                        onclick="toggleComments(@post.PostId)">
-                                    Comment
-                                </button>
-
-                                <form id="share-form-@post.PostId"
-                                      class="feed-action-form">
-
-                                    @Html.AntiForgeryToken()
-
-                                    <button type="button"
-                                            class="feed-action"
-                                            onclick="openShareModal(@post.PostId)">
-                                        ↗ Share
-                                    </button>
-
-                                </form>
-
-                            </div>
-
-                            <div class="comments-panel"
-                                 id="comments-@post.PostId">
-
-                                <form asp-controller="Community"
-                                      asp-action="AddComment"
-                                      method="post"
-                                      class="comment-form">
-
-                                    @Html.AntiForgeryToken()
-
-                                    <input type="hidden"
-                                           name="postId"
-                                           value="@post.PostId" />
-
-                                    <input type="text"
-                                           name="comment"
-                                           maxlength="1000"
-                                           class="comment-input"
-                                           placeholder="Write a comment..."
-                                           required />
-
-                                    <button type="submit"
-                                            class="comment-submit">
-                                        Comment
-                                    </button>
-
-                                </form>
-
-                                @if (visibleComments.Any())
-                                {
-                                    foreach (var comment in visibleComments)
-                                    {
-                                        <div class="comment-item">
-
-                                            <div class="comment-meta">
-
-                                                <span class="comment-user">
-                                                    @(comment.User?.Username ?? "User")
-                                                </span>
-
-                                                <span class="comment-time">
-                                                    @(comment.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt"))
-                                                </span>
-
-                                            </div>
-
-                                            <div class="comment-text">@comment.Content</div>
-
-                                        </div>
-                                    }
-                                }
-                                else
-                                {
-                                    <div class="comment-text">
-                                        No comments yet.
-                                    </div>
-                                }
-
-                            </div>
-
-                        </article>
-                    }
-                }
-                else
-                {
-                    <div class="feed-empty">
-
-                        <h4>No posts yet</h4>
-
-                        <p>
-                            Be the first person to share something with the Swapster community.
-                        </p>
-
-                    </div>
-                }
-
-            </div>
-
-
-            <!-- RIGHT SIDE -->
-
-            <aside class="right-column">
-
-                <!-- PROFILE CARD -->
-
-                <div class="side-card">
-
-                    <div class="profile-summary">
-
-                        <div class="profile-large-avatar">
-                            @((Model?.UserName ?? "U").Substring(0, 1).ToUpper())
-                        </div>
-
-                        <h3>
-                            @(Model?.UserName ?? "User")
-                        </h3>
-
-                        <p>
-                            Swapster Member
-                        </p>
-
-                    </div>
-
-
-                    <div class="side-divider"></div>
-
-
-                    <a asp-controller="Account"
-                       asp-action="MyAccount"
-                       class="side-link">
-                        View Profile
-                    </a>
-
-                    <a asp-controller="Chat"
-                       asp-action="Index"
-                       class="side-link">
-                        Open Messages
-                    </a>
-
-                </div>
-
-
-            </aside>
-
-        </section>
-
-
-        <!-- ================= RECOMMENDED SKILLS ================= -->
-
-        <section class="skills-section"
-                 id="recommended">
-
-            <div class="section-header">
-
-                <div>
-                    <h3>Recommended Skills</h3>
-
-                    <p>
-                        Personalized skill matches based on what you want to learn.
-                    </p>
-                </div>
-
-                <a asp-controller="Skill"
-                   asp-action="Index"
-                   class="view-all">
-                    View All →
-                </a>
-
-            </div>
-
-
-            <div class="skills-grid"
-                 id="skillsContainer">
-
-                @if (Model?.RecommendedSkills != null &&
-                                Model.RecommendedSkills.Any())
-                {
-                    foreach (var r in Model.RecommendedSkills.Take(6))
-                    {
-                        var levelName = r.ProficiencyLevel switch
-                        {
-                            1 => "Beginner",
-                            2 => "Elementary",
-                            3 => "Intermediate",
-                            4 => "Advanced",
-                            5 => "Expert",
-                            _ => "Not Specified"
-                        };
-
-                        <div class="skill-item">
-
-                            <div class="skill-card">
-
-                                <div class="match-badge">
-                                    Recommended
-                                </div>
-
-                                <div class="skill-card-icon">
-                                </div>
-
-                                <div class="skill-title skill-name">
-                                    @r.SkillName
-                                </div>
-
-
-                                <div class="skill-level">
-                                    Level: @levelName
-                                </div>
-
-
-                                <p class="skill-description">
-
-                                    @(string.IsNullOrWhiteSpace(r.Description)
-                                                                ? "No description available."
-                                                                : r.Description)
-
-                        </p>
-
-
-                                <div class="owner">
-                                    Instructor:
-                                    @(r.User?.Username ?? "Swapster User")
-                                </div>
-
-
-                                <div class="skill-actions">
-
-                                    <form asp-controller="SkillRequest"
-                                          asp-action="Send"
-                                          method="post">
-
-                                        @Html.AntiForgeryToken()
-
-                                        <input type="hidden"
-                                               name="skillId"
-                                               value="@r.SkillId" />
-
-                                        <input type="hidden"
-                                               name="receiverId"
-                                               value="@r.UserId" />
-
                                         <button type="submit"
-                                                class="request-btn">
-                                            Send Swap Request
+                                                class="feed-action @(hasLiked ? "liked" : "")">
+                                            @Icon("heart") <span>@(hasLiked ? "Liked" : "Like")</span>
                                         </button>
 
                                     </form>
 
+                                    <button type="button"
+                                            class="feed-action"
+                                            onclick="toggleComments(@post.PostId)">
+                                        @Icon("message") <span>Comment</span>
+                                    </button>
 
-                                    <a asp-controller="Chat"
-                                       asp-action="Conversation"
-                                       asp-route-userId="@r.UserId"
-                                       class="message-btn">
-                                        Message
-                                    </a>
+                                    <form id="share-form-@post.PostId"
+                                          class="feed-action-form">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <button type="button"
+                                                class="feed-action"
+                                                onclick="openShareModal(@post.PostId)">
+                                            @Icon("share") <span>Share</span>
+                                        </button>
+
+                                    </form>
+
+                                </div>
+
+                                <div class="comments-panel"
+                                     id="comments-@post.PostId">
+
+                                    <form asp-controller="Community"
+                                          asp-action="AddComment"
+                                          method="post"
+                                          class="comment-form">
+
+                                        @Html.AntiForgeryToken()
+
+                                        <input type="hidden"
+                                               name="postId"
+                                               value="@post.PostId" />
+
+                                        <input type="text"
+                                               name="comment"
+                                               maxlength="1000"
+                                               class="comment-input"
+                                               placeholder="Write a comment..."
+                                               required />
+
+                                        <button type="submit"
+                                                class="comment-submit">
+                                            Reply
+                                        </button>
+
+                                    </form>
+
+                                    @if (visibleComments.Any())
+                                    {
+                                        foreach (var comment in visibleComments)
+                                        {
+                                            <div class="comment-item">
+
+                                                <div class="comment-meta">
+                                                    <span class="comment-user">
+                                                        @(comment.User?.Username ?? "User")
+                                                    </span>
+                                                    <span class="comment-time">
+                                                        @TimeAgo(comment.CreatedAt)
+                                                    </span>
+                                                </div>
+
+                                                <div class="comment-text">@comment.Content</div>
+
+                                            </div>
+                                        }
+                                    }
+                                    else
+                                    {
+                                        <div class="comments-empty">
+                                            No comments yet. Start the conversation!
+                                        </div>
+                                    }
+
+                                </div>
+
+                            </article>
+                        }
+                    }
+                    else
+                    {
+                        <div class="panel feed-empty">
+
+                            <div class="empty-icon">@Icon("message")</div>
+
+                            <h4>No posts yet</h4>
+
+                            <p>
+                                Be the first person to share something with the Swapster community.
+                            </p>
+
+                        </div>
+                    }
+
+                </div>
+
+
+                <!-- RIGHT SIDE -->
+
+                <aside class="right-column">
+
+                    <!-- PROFILE CARD -->
+
+                    <div class="panel profile-card">
+
+                        <div class="profile-cover"></div>
+
+                        <div class="profile-summary">
+
+                            <div class="profile-large-avatar">@userInitial</div>
+
+                            <h3>@userName</h3>
+
+                            <div class="profile-meta">
+                                @if (!string.IsNullOrWhiteSpace(Model?.Location))
+                                {
+                                    <span>@Icon("pin") @Model!.Location</span>
+                                }
+
+                                @if (Model?.MemberSince != null)
+                                {
+                                    <span>@Icon("calendar") Joined @Model.MemberSince.Value.ToString("MMM yyyy")</span>
+                                }
+                                else
+                                {
+                                    <span>Swapster Member</span>
+                                }
+                            </div>
+
+                        </div>
+
+                        <div class="profile-numbers">
+                            <div>
+                                <strong>@(Model?.SkillsOffered ?? 0)</strong>
+                                <span>Teaching</span>
+                            </div>
+                            <div>
+                                <strong>@(Model?.SkillsWanted ?? 0)</strong>
+                                <span>Learning</span>
+                            </div>
+                            <div>
+                                <strong>@(Model?.CompletedSwaps ?? 0)</strong>
+                                <span>Swaps</span>
+                            </div>
+                        </div>
+
+                        <div class="strength">
+
+                            <div class="strength-top">
+                                <span>Profile strength</span>
+                                <span>@profilePercent%</span>
+                            </div>
+
+                            <div class="strength-bar">
+                                <div class="strength-fill"
+                                     style="width: @(profilePercent)%"></div>
+                            </div>
+
+                            @if (nextStep.Label != null)
+                            {
+                                <a asp-controller="@nextStep.Controller"
+                                   asp-action="@nextStep.Action"
+                                   class="strength-next">
+                                    <span>Next: @nextStep.Label</span>
+                                    @Icon("arrow")
+                                </a>
+                            }
+                            else
+                            {
+                                <div class="strength-done">
+                                    Your profile is complete. Great job!
+                                </div>
+                            }
+
+                        </div>
+
+                        <div class="profile-links">
+
+                            <a asp-controller="Account"
+                               asp-action="MyAccount"
+                               class="side-link">
+                                @Icon("user") Profile
+                            </a>
+
+                            <a asp-controller="Chat"
+                               asp-action="Index"
+                               class="side-link">
+                                @Icon("message") Messages
+                            </a>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- YOUR SKILLS -->
+
+                    <div class="panel">
+
+                        <div class="panel-head">
+                            <h3>Your Skills</h3>
+                            <a asp-controller="Skill"
+                               asp-action="Create"
+                               class="panel-link">+ Add</a>
+                        </div>
+
+                        <div class="panel-body">
+
+                            <div class="chip-group">
+                                <div class="chip-label">Teaching</div>
+
+                                @if (Model?.PostedSkills != null && Model.PostedSkills.Any())
+                                {
+                                    <div class="chip-list">
+                                        @foreach (var skill in Model.PostedSkills.Take(6))
+                                        {
+                                            <span class="chip chip-teach">@skill.SkillName</span>
+                                        }
+
+                                        @if (Model.PostedSkills.Count > 6)
+                                        {
+                                            <span class="chip chip-more">+@(Model.PostedSkills.Count - 6)</span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="chip-empty">
+                                        Nothing yet. <a asp-controller="Skill" asp-action="Create">Add a skill you can teach</a>
+                                    </div>
+                                }
+                            </div>
+
+                            <div class="chip-group">
+                                <div class="chip-label">Learning</div>
+
+                                @if (Model?.WantedSkills != null && Model.WantedSkills.Any())
+                                {
+                                    <div class="chip-list">
+                                        @foreach (var wanted in Model.WantedSkills.Take(6))
+                                        {
+                                            <span class="chip chip-learn">@wanted.SkillName</span>
+                                        }
+
+                                        @if (Model.WantedSkills.Count > 6)
+                                        {
+                                            <span class="chip chip-more">+@(Model.WantedSkills.Count - 6)</span>
+                                        }
+                                    </div>
+                                }
+                                else
+                                {
+                                    <div class="chip-empty">
+                                        Nothing yet. <a asp-controller="Skill" asp-action="Create">Add what you want to learn</a>
+                                    </div>
+                                }
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- RECENT EXCHANGES -->
+
+                    <div class="panel">
+
+                        <div class="panel-head">
+                            <h3>Recent Exchanges</h3>
+                            <a asp-controller="SkillRequest"
+                               asp-action="MyExchanges"
+                               class="panel-link">View all</a>
+                        </div>
+
+                        <div class="panel-body">
+
+                            @if (Model?.SkillRequests != null && Model.SkillRequests.Any())
+                            {
+                                <div class="activity-list">
+                                    @foreach (var request in Model.SkillRequests)
+                                    {
+                                        bool sentByMe = request.SenderId == currentUserId;
+
+                                        string otherName =
+                                        (sentByMe
+                                        ? request.Receiver?.Username
+                                        : request.Sender?.Username)
+                                        ?? "User";
+
+                                        <div class="activity-item">
+
+                                            <div class="avatar-sm">
+                                                @Initial(otherName)
+                                            </div>
+
+                                            <div class="activity-text">
+                                                <strong>@(request.Skill?.SkillName ?? "Skill exchange")</strong>
+                                                <span>
+                                                    @(sentByMe ? "You → " + otherName : otherName + " → You")
+                                                    · @TimeAgo(request.CreatedAt)
+                                                </span>
+                                            </div>
+
+                                            <span class="status-pill @StatusClass(request.Status)">
+                                                @request.Status
+                                            </span>
+
+                                        </div>
+                                    }
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="activity-empty">
+                                    No exchanges yet. Send a swap request from the recommendations below.
+                                </div>
+                            }
+
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </section>
+
+
+            <!-- ================= RECOMMENDED SKILLS ================= -->
+
+            <section class="skills-section"
+                     id="recommended">
+
+                <div class="section-header">
+
+                    <div>
+                        <h3>Recommended for You</h3>
+                        <p>Personalized skill matches based on what you want to learn.</p>
+                    </div>
+
+                    <a asp-controller="Skill"
+                       asp-action="Index"
+                       class="view-all">
+                        Explore all skills @Icon("arrow")
+                    </a>
+
+                </div>
+
+                <div class="skills-grid"
+                     id="skillsContainer">
+
+                    @if (Model?.RecommendedSkills != null &&
+                                        Model.RecommendedSkills.Any())
+                    {
+                        foreach (var r in Model.RecommendedSkills.Take(6))
+                        {
+                            string instructor =
+                            r.User?.Username ?? "Swapster User";
+
+                            <div class="skill-item">
+
+                                <div class="skill-card">
+
+                                    <div class="skill-card-top">
+
+                                        <div class="skill-card-icon">
+                                            @Initial(r.SkillName)
+                                        </div>
+
+                                        <span class="match-badge">
+                                            ★ Recommended
+                                        </span>
+
+                                    </div>
+
+                                    <div class="skill-title skill-name">
+                                        @r.SkillName
+                                    </div>
+
+                                    <div class="skill-level">
+                                        @LevelName(r.ProficiencyLevel)
+                                    </div>
+
+                                    <p class="skill-description">
+                                        @(string.IsNullOrWhiteSpace(r.Description)
+                                                                        ? "No description available."
+                                                                        : r.Description)
+                            </p>
+
+                                    <div class="owner">
+
+                                        <div class="avatar-sm">
+                                            @Initial(instructor)
+                                        </div>
+
+                                        <div>
+                                            <div class="owner-name">@instructor</div>
+                                            <div class="owner-role">Instructor</div>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="skill-actions">
+
+                                        <form asp-controller="SkillRequest"
+                                              asp-action="Send"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="skillId"
+                                                   value="@r.SkillId" />
+
+                                            <input type="hidden"
+                                                   name="receiverId"
+                                                   value="@r.UserId" />
+
+                                            <button type="submit"
+                                                    class="request-btn">
+                                                Send Swap Request
+                                            </button>
+
+                                        </form>
+
+                                        <a asp-controller="Chat"
+                                           asp-action="Conversation"
+                                           asp-route-userId="@r.UserId"
+                                           class="message-btn"
+                                           title="Message @instructor">
+                                            @Icon("message")
+                                        </a>
+
+                                    </div>
 
                                 </div>
 
                             </div>
+                                        }
+                    }
+                    else
+                    {
+                        <div class="empty-state">
+
+                            <div class="empty-icon">@Icon("star")</div>
+
+                            <h4>No recommendations yet</h4>
+
+                            <p>
+                                Add skills you want to learn to receive better recommendations.
+                            </p>
 
                         </div>
-                                }
-                }
-                else
-                {
-                    <div class="empty-state">
+                    }
 
-                        <h4>No recommended skills yet</h4>
+                </div>
 
-                        <p>
-                            Add skills you want to learn to receive better recommendations.
-                        </p>
+                <div id="searchNoResults"
+                     class="search-no-results">
+                    No recommended skill matches your search.
+                </div>
 
-                    </div>
-                }
+            </section>
 
-            </div>
-
-            <div id="searchNoResults"
-                 class="search-no-results">
-                No recommended skill matches your search.
-            </div>
-
-        </section>
-
+        </div>
     </main>
 
 </div>
@@ -2202,14 +3201,15 @@
 <!-- ================= CHATBOT ================= -->
 
 <div id="chatButton"
-     onclick="toggleChat()">
+     onclick="toggleChat()"
+     title="Ask the Swapster assistant">
     💬
 </div>
 
 <div id="chatBox">
 
     <div id="chatHeader">
-        Swapster 💡
+        Swapster Assistant 💡
     </div>
 
     <div id="chatMessages"></div>
@@ -2228,6 +3228,46 @@
     </div>
 
 </div>
+
+<!-- ================= DASHBOARD UI HELPERS ================= -->
+
+<script>
+    function toggleSidebar(open) {
+        const sidebar = document.getElementById("dbSidebar");
+        const backdrop = document.getElementById("dbSidebarBackdrop");
+
+        if (!sidebar || !backdrop)
+            return;
+
+        sidebar.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+    }
+
+    (function () {
+        const hour = new Date().getHours();
+        const greeting =
+            hour < 12 ? "Good morning"
+                : hour < 17 ? "Good afternoon"
+                    : "Good evening";
+
+        const greetingEl = document.getElementById("dbGreeting");
+        if (greetingEl) greetingEl.textContent = greeting;
+
+        const todayEl = document.getElementById("dbToday");
+        if (todayEl) {
+            todayEl.textContent =
+                new Date().toLocaleDateString(undefined, {
+                    weekday: "long",
+                    day: "numeric",
+                    month: "long",
+                    year: "numeric"
+                }) + " · Here's what's happening on Swapster.";
+        }
+
+        document.querySelectorAll('#dbSidebar a[href^="#"]').forEach(link =>
+            link.addEventListener("click", () => toggleSidebar(false)));
+    })();
+</script>
 
 <!-- ================= SCRIPTS ================= -->
 

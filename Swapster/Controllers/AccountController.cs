@@ -125,64 +125,83 @@ namespace Swapster.Controllers
             }
 
             string subject =
-                "Reset Your Swapster Password";
+                "Reset your Swapster password 🔐";
 
-            string body = $@"
-                <h2>Reset Your Password</h2>
-
-                <p>Hello {user.Username},</p>
-
-                <p>
-                    A password reset was requested for your
-                    Swapster account.
-                </p>
-
-                <p>
-                    Click the button below to set a new password:
-                </p>
-
-                <p>
-                    <a href='{resetLink}'
-                       style='background:#6674ff;
-                              color:white;
-                              padding:12px 18px;
-                              text-decoration:none;
-                              border-radius:6px;
-                              display:inline-block;
-                              font-weight:bold;'>
-                        Reset Password
-                    </a>
-                </p>
-
-                <p>
-                    Or copy and open this link:
-                </p>
-
-                <p>{resetLink}</p>
-
-                <p>
-                    This link will expire in 15 minutes.
-                </p>
-
-                <p>
-                    If you did not request this change,
-                    you can ignore this email.
-                </p>
-
-                <br />
-
-                <p>
-                    Regards,
-                    <br />
-                    Swapster Team
-                </p>
-            ";
+            string body =
+                EmailTemplates.PasswordReset(
+                    user.Username,
+                    resetLink,
+                    15
+                );
 
             return _emailService.SendEmail(
                 user.Email,
                 subject,
                 body
             );
+        }
+
+        // =====================================================
+        // WELCOME + VERIFICATION EMAIL HELPER
+        // Used by Signup, Login (unverified) and Resend.
+        // =====================================================
+
+        private const int VerificationExpiryHours = 24;
+
+        private async Task<bool> CreateAndSendVerificationEmailAsync(
+            User user)
+        {
+            user.EmailVerificationToken =
+                Guid.NewGuid().ToString("N");
+
+            user.EmailVerificationTokenExpiry =
+                DateTime.UtcNow.AddHours(
+                    VerificationExpiryHours);
+
+            await _context.SaveChangesAsync();
+
+            string? verificationLink =
+                Url.Action(
+                    "VerifyEmail",
+                    "Account",
+                    new
+                    {
+                        token =
+                            user.EmailVerificationToken
+                    },
+                    Request.Scheme
+                );
+
+            if (string.IsNullOrWhiteSpace(
+                    verificationLink))
+            {
+                return false;
+            }
+
+            string body =
+                EmailTemplates.WelcomeVerification(
+                    user.Username,
+                    verificationLink,
+                    VerificationExpiryHours
+                );
+
+            return _emailService.SendEmail(
+                user.Email,
+                "Welcome to Swapster! Please verify your email 🎉",
+                body
+            );
+        }
+
+        // A fresh link was sent less than a minute ago.
+        // Stops the resend button from spamming the inbox.
+        private static bool VerificationSentRecently(
+            User user)
+        {
+            return user.EmailVerificationTokenExpiry.HasValue &&
+                   user.EmailVerificationTokenExpiry.Value >
+                       DateTime.UtcNow
+                           .AddHours(VerificationExpiryHours)
+                           .AddSeconds(-60);
         }
 
         // =====================================================
@@ -231,6 +250,33 @@ namespace Swapster.Controllers
                 return View();
             }
 
+            // Blocked / deactivated accounts get a clear
+            // message even if the password is wrong, so the
+            // user knows why they cannot sign in.
+            if (user.IsBlocked)
+            {
+                ViewBag.AccountStatus =
+                    "blocked";
+
+                ViewBag.Email =
+                    user.Email;
+
+                return View();
+            }
+
+            // Self-deactivated account stays disabled until
+            // an administrator reactivates it.
+            if (user.IsDeactivated)
+            {
+                ViewBag.AccountStatus =
+                    "deactivated";
+
+                ViewBag.Email =
+                    user.Email;
+
+                return View();
+            }
+
             var passwordResult =
                 _passwordHasher
                     .VerifyHashedPassword(
@@ -248,22 +294,20 @@ namespace Swapster.Controllers
                 return View();
             }
 
-            // Self-deactivated account stays disabled until
-            // an administrator reactivates it.
-            if (user.IsDeactivated)
+            // New users must confirm their email before
+            // they can sign in. Admins are not affected.
+            if (!user.IsEmailVerified &&
+                user.AccessLevel != 1)
             {
-                ViewBag.Error =
-                    "Your account is deactivated. Please contact an administrator to reactivate it.";
-
-                return View();
-            }
-
-            if (user.IsBlocked)
-            {
-                ViewBag.Error =
-                    "Your account has been blocked by the administrator.";
-
-                return View();
+                return RedirectToAction(
+                    "CheckEmail",
+                    "Account",
+                    new
+                    {
+                        email = user.Email,
+                        reason = "unverified"
+                    }
+                );
             }
 
             SetUserSession(user);
@@ -422,14 +466,38 @@ namespace Swapster.Controllers
                 return View(user);
             }
 
-            bool emailExists =
+            var existingUser =
                 await _context.Users
-                    .AnyAsync(item =>
+                    .FirstOrDefaultAsync(item =>
                         item.Email ==
                         user.Email);
 
-            if (emailExists)
+            if (existingUser != null)
             {
+                // Registered before but never verified:
+                // send a fresh welcome/verification email
+                // instead of a dead-end error.
+                if (!existingUser.IsEmailVerified &&
+                    existingUser.AccessLevel != 1)
+                {
+                    if (!VerificationSentRecently(
+                            existingUser))
+                    {
+                        await CreateAndSendVerificationEmailAsync(
+                            existingUser);
+                    }
+
+                    return RedirectToAction(
+                        "CheckEmail",
+                        "Account",
+                        new
+                        {
+                            email = existingUser.Email,
+                            reason = "pending"
+                        }
+                    );
+                }
+
                 ViewBag.Error =
                     "Email already exists.";
 
@@ -460,98 +528,25 @@ namespace Swapster.Controllers
             user.CreatedAt =
                 DateTime.UtcNow;
 
-            user.EmailVerificationToken =
-                Guid.NewGuid().ToString("N");
-
-            user.EmailVerificationTokenExpiry =
-                DateTime.UtcNow.AddHours(24);
-
             _context.Users.Add(user);
 
             await _context.SaveChangesAsync();
 
-            string? verificationLink =
-                Url.Action(
-                    "VerifyEmail",
-                    "Account",
-                    new
-                    {
-                        token =
-                            user.EmailVerificationToken
-                    },
-                    Request.Scheme
-                );
-
-            string subject =
-                "Verify Your Swapster Email";
-
-            string body = $@"
-                <h2>Verify Your Email</h2>
-
-                <p>Hello {user.Username},</p>
-
-                <p>
-                    Your Swapster account has been created.
-                    Please verify your email before adding skills.
-                </p>
-
-                <p>
-                    <a href='{verificationLink}'
-                       style='background:#6674ff;
-                              color:white;
-                              padding:12px 18px;
-                              text-decoration:none;
-                              border-radius:6px;
-                              display:inline-block;
-                              font-weight:bold;'>
-                        Verify Email
-                    </a>
-                </p>
-
-                <p>
-                    Or copy and open this link:
-                </p>
-
-                <p>{verificationLink}</p>
-
-                <p>
-                    This verification link will expire
-                    in 24 hours.
-                </p>
-
-                <br />
-
-                <p>
-                    Regards,
-                    <br />
-                    Swapster Team
-                </p>
-            ";
-
+            // Send the welcome + verification email right away.
             bool emailSent =
-                !string.IsNullOrWhiteSpace(
-                    verificationLink
-                ) &&
-                _emailService.SendEmail(
-                    user.Email,
-                    subject,
-                    body
-                );
-
-            if (emailSent)
-            {
-                TempData["Success"] =
-                    "Account created. A verification link has been sent to your email.";
-            }
-            else
-            {
-                TempData["Error"] =
-                    "Account created, but verification email could not be sent. Log in and resend the verification email.";
-            }
+                await CreateAndSendVerificationEmailAsync(
+                    user);
 
             return RedirectToAction(
-                "Login",
-                "Account"
+                "CheckEmail",
+                "Account",
+                new
+                {
+                    email = user.Email,
+                    reason = emailSent
+                        ? "sent"
+                        : "failed"
+                }
             );
         }
 
@@ -605,12 +600,27 @@ namespace Swapster.Controllers
 
             await _context.SaveChangesAsync();
 
+            if (user.IsBlocked ||
+                user.IsDeactivated)
+            {
+                TempData["Success"] =
+                    "Email verified successfully.";
+
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            // Verified -> sign the user straight in.
+            SetUserSession(user);
+
             TempData["Success"] =
-                "Email verified successfully. You can now publish skills.";
+                "Your email is verified. Welcome to Swapster!";
 
             return RedirectToAction(
-                "Login",
-                "Account"
+                "Dashboard",
+                "Home"
             );
         }
 
@@ -645,81 +655,9 @@ namespace Swapster.Controllers
                 );
             }
 
-            user.EmailVerificationToken =
-                Guid.NewGuid().ToString("N");
-
-            user.EmailVerificationTokenExpiry =
-                DateTime.UtcNow.AddHours(24);
-
-            await _context.SaveChangesAsync();
-
-            string? verificationLink =
-                Url.Action(
-                    "VerifyEmail",
-                    "Account",
-                    new
-                    {
-                        token =
-                            user.EmailVerificationToken
-                    },
-                    Request.Scheme
-                );
-
-            if (string.IsNullOrWhiteSpace(
-                    verificationLink))
-            {
-                TempData["Error"] =
-                    "Verification link could not be generated.";
-
-                return RedirectToAction(
-                    "MyAccount",
-                    "Account"
-                );
-            }
-
-            string subject =
-                "Verify Your Swapster Email";
-
-            string body = $@"
-                <h2>Verify Your Email</h2>
-
-                <p>Hello {user.Username},</p>
-
-                <p>
-                    Please verify your Swapster email
-                    before publishing skills.
-                </p>
-
-                <p>
-                    <a href='{verificationLink}'
-                       style='background:#6674ff;
-                              color:white;
-                              padding:12px 18px;
-                              text-decoration:none;
-                              border-radius:6px;
-                              display:inline-block;
-                              font-weight:bold;'>
-                        Verify Email
-                    </a>
-                </p>
-
-                <p>
-                    This link will expire in 24 hours.
-                </p>
-
-                <p>
-                    Regards,
-                    <br />
-                    Swapster Team
-                </p>
-            ";
-
             bool emailSent =
-                _emailService.SendEmail(
-                    user.Email,
-                    subject,
-                    body
-                );
+                await CreateAndSendVerificationEmailAsync(
+                    user);
 
             if (!emailSent)
             {
@@ -738,6 +676,98 @@ namespace Swapster.Controllers
             return RedirectToAction(
                 "MyAccount",
                 "Account"
+            );
+        }
+
+        // =====================================================
+        // CHECK YOUR EMAIL (shown after signup)
+        // =====================================================
+
+        [HttpGet]
+        public IActionResult CheckEmail(
+            string? email,
+            string? reason)
+        {
+            ViewData["HideNavbar"] = true;
+            ViewData["BodyClass"] = "auth-page";
+
+            ViewBag.Email =
+                email?.Trim() ?? string.Empty;
+
+            ViewBag.Reason =
+                reason ?? "sent";
+
+            return View();
+        }
+
+        // =====================================================
+        // RESEND VERIFICATION (no login needed)
+        // =====================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult>
+            ResendVerificationEmail(
+                string email)
+        {
+            email =
+                email?.Trim() ?? string.Empty;
+
+            if (string.IsNullOrWhiteSpace(
+                    email))
+            {
+                return RedirectToAction(
+                    "Signup",
+                    "Account"
+                );
+            }
+
+            var user =
+                await _context.Users
+                    .FirstOrDefaultAsync(item =>
+                        item.Email == email);
+
+            if (user != null &&
+                user.IsEmailVerified)
+            {
+                TempData["Success"] =
+                    "Your email is already verified. Please log in.";
+
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            string reason =
+                "resent";
+
+            if (user != null)
+            {
+                if (VerificationSentRecently(user))
+                {
+                    reason = "wait";
+                }
+                else
+                {
+                    bool sent =
+                        await CreateAndSendVerificationEmailAsync(
+                            user);
+
+                    reason = sent
+                        ? "resent"
+                        : "failed";
+                }
+            }
+
+            return RedirectToAction(
+                "CheckEmail",
+                "Account",
+                new
+                {
+                    email,
+                    reason
+                }
             );
         }
 
@@ -865,9 +895,9 @@ namespace Swapster.Controllers
             if (string.IsNullOrWhiteSpace(
                     token))
             {
-                return Content(
-                    "Invalid or expired token."
-                );
+                ViewBag.Invalid = true;
+
+                return View();
             }
 
             var user =
@@ -881,9 +911,9 @@ namespace Swapster.Controllers
 
             if (user == null)
             {
-                return Content(
-                    "Invalid or expired token."
-                );
+                ViewBag.Invalid = true;
+
+                return View();
             }
 
             ViewBag.Token =
@@ -897,21 +927,21 @@ namespace Swapster.Controllers
         // =====================================================
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ResetPassword(
             string token,
-            string newPassword)
+            string newPassword,
+            string confirmPassword)
         {
             ViewData["HideNavbar"] = true;
             ViewData["BodyClass"] = "auth-page";
 
             if (string.IsNullOrWhiteSpace(
-                    token) ||
-                string.IsNullOrWhiteSpace(
-                    newPassword))
+                    token))
             {
-                return Content(
-                    "Invalid password reset request."
-                );
+                ViewBag.Invalid = true;
+
+                return View();
             }
 
             var user =
@@ -924,9 +954,31 @@ namespace Swapster.Controllers
 
             if (user == null)
             {
-                return Content(
-                    "Invalid or expired token."
-                );
+                ViewBag.Invalid = true;
+
+                return View();
+            }
+
+            ViewBag.Token =
+                token;
+
+            if (string.IsNullOrWhiteSpace(
+                    newPassword) ||
+                newPassword.Length < 6)
+            {
+                ViewBag.Error =
+                    "Your new password must be at least 6 characters long.";
+
+                return View();
+            }
+
+            if (newPassword !=
+                confirmPassword)
+            {
+                ViewBag.Error =
+                    "Passwords do not match. Please try again.";
+
+                return View();
             }
 
             user.PasswordHash =
@@ -940,6 +992,20 @@ namespace Swapster.Controllers
 
             user.TokenExpiry =
                 null;
+
+            // The reset link reached their inbox,
+            // so the email is confirmed as well.
+            if (!user.IsEmailVerified)
+            {
+                user.IsEmailVerified =
+                    true;
+
+                user.EmailVerificationToken =
+                    null;
+
+                user.EmailVerificationTokenExpiry =
+                    null;
+            }
 
             await _context.SaveChangesAsync();
 
@@ -974,7 +1040,7 @@ namespace Swapster.Controllers
             SetUserSession(user);
 
             TempData["Success"] =
-                "Password reset successfully.";
+                "Your password has been reset. Welcome back!";
 
             if (user.AccessLevel == 1)
             {

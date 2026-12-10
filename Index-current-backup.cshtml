@@ -1,0 +1,67 @@
+﻿// ============================================================================
+//  Swapster — replacement for HomeController.Index()
+//  File: Controllers/HomeController.cs
+//
+//  The landing view declares @model Swapster.Models.DashboardViewModel, but the
+//  old action only did "return View();" — so Model was always null and the
+//  skills section never showed real data. This version passes real skills and
+//  real platform counts. No new usings are required.
+//
+//  Replace the whole existing Index() method with the one below.
+// ============================================================================
+
+// =====================================================
+// LANDING PAGE
+// =====================================================
+
+[HttpGet]
+public async Task<IActionResult> Index()
+{
+    // Public page — no sign-in required. Blocked and deactivated
+    // members are excluded, exactly as they are on the dashboard.
+
+    var featuredSkills =
+        await _context.UserSkills
+            .AsNoTracking()
+            .Include(skill => skill.User)
+            .Where(skill =>
+                skill.IsActive &&
+                !skill.IsDeleted &&
+                skill.User != null &&
+                !skill.User.IsBlocked &&
+                !skill.User.IsDeactivated)
+            .OrderByDescending(skill => skill.SkillId)
+            .Take(6)
+            .ToListAsync();
+
+    // Real counts for the stats band. The view hides the whole band
+    // if these are not set, so it never shows invented numbers.
+
+    ViewData["TotalMembers"] =
+        await _context.Users
+            .CountAsync(user =>
+                !user.IsBlocked &&
+                !user.IsDeactivated);
+
+    ViewData["TotalSkills"] =
+        await _context.UserSkills
+            .CountAsync(skill =>
+                skill.IsActive &&
+                !skill.IsDeleted);
+
+    ViewData["CompletedSwaps"] =
+        await _context.SkillRequests
+            .CountAsync(request =>
+                request.Status == "Completed");
+
+    var model =
+        new DashboardViewModel
+        {
+            RecommendedSkills = featuredSkills
+        };
+
+    return View(model);
+}
+
+// OPTIONAL — to hide the counts, delete the three ViewData lines above.
+// The stats band disappears and nothing else changes.

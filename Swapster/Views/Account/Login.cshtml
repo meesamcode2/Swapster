@@ -325,6 +325,67 @@
         font-weight: 700;
     }
 
+    .account-status {
+        display: flex;
+        gap: 12px;
+        margin-bottom: 16px;
+        padding: 14px;
+        border-radius: 16px;
+        text-align: left;
+    }
+
+        .account-status.is-blocked {
+            background: #fff1f2;
+            border: 1px solid #fecdd3;
+            color: #9f1239;
+        }
+
+        .account-status.is-deactivated {
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            color: #92400e;
+        }
+
+        .account-status strong {
+            display: block;
+            margin-bottom: 3px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .account-status p {
+            margin: 0;
+            font-size: 12.5px;
+            line-height: 1.55;
+            opacity: .9;
+        }
+
+    .account-status-icon {
+        flex-shrink: 0;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+        display: grid;
+        place-items: center;
+        background: rgba(255,255,255,0.75);
+    }
+
+        .account-status-icon svg {
+            width: 20px;
+            height: 20px;
+        }
+
+    .auth-success {
+        margin-bottom: 16px;
+        padding: 12px 14px;
+        border-radius: 14px;
+        background: #ecfdf5;
+        border: 1px solid #a7f3d0;
+        color: #047857;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
     .auth-btn-primary {
         width: 100%;
         height: 50px;
@@ -553,6 +614,7 @@
                            class="form-control"
                            placeholder="you@example.com"
                            autocomplete="email"
+                           value="@ViewBag.Email"
                            required />
                 </div>
 
@@ -583,10 +645,70 @@
                     </a>
                 </div>
 
+                @if (!string.IsNullOrEmpty(TempData["Success"]?.ToString()))
+                {
+                    <div class="auth-success">
+                        @TempData["Success"]
+                    </div>
+                }
+
+                @if (!string.IsNullOrEmpty(TempData["Error"]?.ToString()))
+                {
+                    <div class="auth-error">
+                        @TempData["Error"]
+                    </div>
+                }
+
                 @if (!string.IsNullOrEmpty(ViewBag.Error?.ToString()))
                 {
                     <div class="auth-error">
                         @ViewBag.Error
+                    </div>
+                }
+
+                @if (ViewBag.AccountStatus is string accountStatus)
+                {
+                    bool isBlockedAccount = accountStatus == "blocked";
+
+                    <div class="account-status @(isBlockedAccount ? "is-blocked" : "is-deactivated")"
+                         role="alert">
+
+                        <div class="account-status-icon">
+                            @if (isBlockedAccount)
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M5.6 5.6l12.8 12.8" />
+                                </svg>
+                            }
+                            else
+                            {
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 3v9" />
+                                    <path d="M6.3 7.3a8 8 0 1 0 11.4 0" />
+                                </svg>
+                            }
+                        </div>
+
+                        <div>
+                            <strong>
+                                @(isBlockedAccount ? "Your account is blocked" : "Your account is deactivated")
+                            </strong>
+
+                            <p>
+                                @if (isBlockedAccount)
+                                {
+                                    <text>The Swapster administrator has blocked this account, so you can't log in right now. If you think this is a mistake, please contact the administrator.</text>
+                                }
+                                else
+                                {
+                                    <text>This account was deactivated. Please contact the administrator to reactivate it before logging in.</text>
+                                }
+                            </p>
+                        </div>
+
                     </div>
                 }
 

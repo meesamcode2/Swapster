@@ -158,7 +158,6 @@
         stroke-linejoin: round;
     }
 
-    /* ================= SIDEBAR ================= */
 
     .sidebar {
         width: var(--sw-sidebar);
@@ -338,8 +337,6 @@
         display: none;
     }
 
-    /* ================= MAIN ================= */
-
     .main {
         margin-left: var(--sw-sidebar);
         width: calc(100% - var(--sw-sidebar));
@@ -350,8 +347,6 @@
         max-width: 1320px;
         margin: 0 auto;
     }
-
-    /* ================= TOPBAR ================= */
 
     .topbar {
         display: flex;
@@ -499,7 +494,6 @@
             box-shadow: 0 12px 24px rgba(102,116,255,0.32);
         }
 
-    /* ================= ALERTS ================= */
 
     .dashboard-alert {
         display: flex;
@@ -524,7 +518,6 @@
         color: #be123c;
     }
 
-    /* ================= STATS ================= */
 
     .stats-grid {
         display: grid;
@@ -613,7 +606,6 @@
         font-weight: 600;
     }
 
-    /* ================= CONTENT GRID ================= */
 
     .social-layout {
         display: grid;
@@ -670,7 +662,6 @@
         padding: 14px 20px 20px;
     }
 
-    /* ================= AVATARS ================= */
 
     .avatar,
     .avatar-sm,
@@ -691,7 +682,6 @@
         font-size: 17px;
     }
 
-    /* ================= COMPOSER ================= */
 
     .post-composer {
         padding: 18px 20px;
@@ -835,7 +825,6 @@
             background: var(--sw-brand-dark);
         }
 
-    /* ================= FEED ================= */
 
     .feed-heading {
         display: flex;
@@ -968,7 +957,6 @@
                 fill: currentColor;
             }
 
-    /* Post options */
 
     .post-options {
         position: relative;
@@ -1380,8 +1368,6 @@
             background: #fafbff;
         }
 
-    /* Skill chips */
-
     .chip-group + .chip-group {
         margin-top: 14px;
     }
@@ -1433,8 +1419,6 @@
             font-weight: 700;
             text-decoration: none;
         }
-
-    /* Activity */
 
     .activity-list {
         display: grid;
@@ -1510,8 +1494,6 @@
         color: var(--sw-faint);
         padding: 4px 0;
     }
-
-    /* ================= RECOMMENDED SKILLS ================= */
 
     .skills-section {
         margin-top: 32px;
@@ -1743,7 +1725,6 @@
             display: block;
         }
 
-    /* ================= SHARE MODAL ================= */
 
     .share-modal {
         position: fixed;
@@ -1879,7 +1860,6 @@
         text-decoration: none;
     }
 
-    /* ================= CHATBOT ================= */
 
     #chatButton {
         position: fixed;
@@ -2012,7 +1992,6 @@
         cursor: pointer;
     }
 
-    /* ================= RESPONSIVE ================= */
 
     @@media (max-width: 1280px) {
         .skills-grid {
@@ -2138,8 +2117,6 @@
 
 <div class="dashboard-layout">
 
-    <!-- ================= SIDEBAR ================= -->
-
     <aside class="sidebar" id="dbSidebar">
 
         <a asp-controller="Home"
@@ -2242,17 +2219,11 @@
          onclick="toggleSidebar(false)"></div>
 
 
-    <!-- ================= MAIN ================= -->
 
     <main class="main">
         <div class="main-inner">
-
-            <!-- TOPBAR -->
-
             <header class="topbar">
-
                 <div class="topbar-left">
-
                     <button type="button"
                             class="menu-toggle"
                             aria-label="Open menu"
@@ -2263,7 +2234,7 @@
                     <div class="greeting">
                         <h1>
                             <span id="dbGreeting">Welcome back</span>,
-                            @userName 👋
+                            @userName 
                         </h1>
                         <p id="dbToday">Here's what's happening on Swapster today.</p>
                     </div>
@@ -2325,8 +2296,6 @@
             }
 
 
-            <!-- ================= STATS ================= -->
-
             <section class="stats-grid">
 
                 <a asp-controller="SkillRequest"
@@ -2384,15 +2353,12 @@
             </section>
 
 
-            <!-- ================= SOCIAL AREA ================= -->
 
             <section class="social-layout">
 
-                <!-- LEFT FEED -->
 
                 <div class="feed-column">
 
-                    <!-- CREATE POST -->
 
                     <div class="panel post-composer">
 
@@ -2489,7 +2455,6 @@
                     </div>
 
 
-                    <!-- POSTS -->
 
                     <div class="feed-heading">
                         <h3>Community Feed</h3>
@@ -2783,11 +2748,9 @@
                 </div>
 
 
-                <!-- RIGHT SIDE -->
 
                 <aside class="right-column">
 
-                    <!-- PROFILE CARD -->
 
                     <div class="panel profile-card">
 
@@ -2881,7 +2844,6 @@
                     </div>
 
 
-                    <!-- YOUR SKILLS -->
 
                     <div class="panel">
 
@@ -2949,7 +2911,6 @@
                     </div>
 
 
-                    <!-- RECENT EXCHANGES -->
 
                     <div class="panel">
 
@@ -3013,7 +2974,6 @@
             </section>
 
 
-            <!-- ================= RECOMMENDED SKILLS ================= -->
 
             <section class="skills-section"
                      id="recommended">
@@ -3155,8 +3115,6 @@
 </div>
 
 
-<!-- ================= SHARE TO CHAT MODAL ================= -->
-
 <div id="shareModal"
      class="share-modal"
      onclick="handleShareBackdrop(event)">
@@ -3198,7 +3156,6 @@
 
 </div>
 
-<!-- ================= CHATBOT ================= -->
 
 <div id="chatButton"
      onclick="toggleChat()"
@@ -3209,7 +3166,7 @@
 <div id="chatBox">
 
     <div id="chatHeader">
-        Swapster Assistant 💡
+        Swapster Assistant 
     </div>
 
     <div id="chatMessages"></div>
@@ -3229,7 +3186,6 @@
 
 </div>
 
-<!-- ================= DASHBOARD UI HELPERS ================= -->
 
 <script>
     function toggleSidebar(open) {
@@ -3269,7 +3225,6 @@
     })();
 </script>
 
-<!-- ================= SCRIPTS ================= -->
 
 <script>
 
@@ -4218,7 +4173,6 @@
         );
 
 
-    // ================= POST OWNER OPTIONS =================
 
     function closePostOptionMenus() {
 

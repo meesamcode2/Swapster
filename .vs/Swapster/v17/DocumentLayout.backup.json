@@ -49,8 +49,8 @@
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Account\\Login.cshtml",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\Login.cshtml*",
-              "RelativeToolTip": "Swapster\\Views\\Account\\Login.cshtml*",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\Login.cshtml",
+              "RelativeToolTip": "Swapster\\Views\\Account\\Login.cshtml",
               "ViewState": "AgIAANwCAAAAAAAAAADwv/MCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-12-10T19:28:58.271Z",
@@ -66,8 +66,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa20576.6374.rartemp\\Login.cshtml",
               "ViewState": "AgIAANoCAAAAAAAAAAAowPMCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-10T19:28:47.441Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-10T19:28:47.441Z"
             },
             {
               "$type": "Document",
@@ -75,12 +74,11 @@
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\AccountController.cs",
               "RelativeDocumentMoniker": "Swapster\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\AccountController.cs*",
-              "RelativeToolTip": "Swapster\\Controllers\\AccountController.cs*",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\AccountController.cs",
+              "RelativeToolTip": "Swapster\\Controllers\\AccountController.cs",
               "ViewState": "AgIAAGoGAAAAAAAAAAAAAHYGAAASAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T18:24:49.646Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-10T18:24:49.646Z"
             },
             {
               "$type": "Document",
@@ -92,8 +90,7 @@
               "RelativeToolTip": "Swapster\\Controllers\\HomeController.cs",
               "ViewState": "AgIAAKUCAAAAAAAAAAAAAKoCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-08-25T16:48:15.909Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-08-25T16:48:15.909Z"
             },
             {
               "$type": "Document",
@@ -105,8 +102,7 @@
               "RelativeToolTip": "Swapster\\Services\\EmailTemplates.cs",
               "ViewState": "AgIAAHEAAAAAAAAAAAAAAIgAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-10T06:09:19.497Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-10T06:09:19.497Z"
             },
             {
               "$type": "Document",
@@ -118,8 +114,7 @@
               "RelativeToolTip": "Swapster\\Views\\Home\\Index.cshtml",
               "ViewState": "AgIAABgAAAAAAAAAAAAAACUAAAAFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-05T15:56:48.206Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-11-05T15:56:48.206Z"
             }
           ]
         }

@@ -1,28 +1,40 @@
 ﻿@model Swapster.Models.AddSkillViewModel
 
 @{
-    ViewData["Title"] = "Setup Your Skill Swap";
-    ViewData["ActiveNav"] = "";
+    ViewData["Title"] = "Add Your Skill";
+    ViewData["HideNavbar"] = true;
+    ViewData["FullWidth"] = true;
+    ViewData["ActiveNav"] = "explore";
 }
 
 <style>
+    body {
+        background: #f4f6fb;
+    }
+
+    .create-page {
+        min-height: 100vh;
+        padding: 30px 30px 60px;
+    }
+
     .swap-card {
         background: white;
         border-radius: 28px;
-        padding: 40px;
+        padding: 36px;
         box-shadow: 0 20px 45px rgba(35, 45, 90, 0.08);
-        max-width: 750px;
-        margin: 40px auto;
+        max-width: 780px;
         border: 1px solid #eef0f7;
     }
 
-    .main-title {
-        font-weight: 950;
-        text-align: center;
-        background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        margin-bottom: 30px;
+    @@media (max-width: 650px) {
+        .create-page {
+            padding: 20px 16px 50px;
+        }
+
+        .swap-card {
+            padding: 22px;
+            border-radius: 22px;
+        }
     }
 
     .section-divider {
@@ -88,9 +100,24 @@
     }
 </style>
 
-<div class="container">
+<div class="create-page">
+
+    <div class="sw-page-head">
+        <div>
+            <h1>Add Your Skill</h1>
+            <p>Tell others what you can teach and what you want to learn in return.</p>
+        </div>
+
+        <div class="sw-page-actions">
+            <a asp-controller="Skill"
+               asp-action="Index"
+               class="sw-btn sw-btn-light">
+                ← Back to Explore
+            </a>
+        </div>
+    </div>
+
     <div class="swap-card">
-        <h2 class="main-title">Create a Skill Swap Entry</h2>
 
         <form asp-controller="Skill"
               asp-action="Create"

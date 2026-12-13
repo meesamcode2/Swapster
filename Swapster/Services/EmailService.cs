@@ -5,21 +5,38 @@ namespace Swapster.Services
 {
     public class EmailService
     {
+        private readonly string _fromEmail;
+        private readonly string _appPassword;
+        public EmailService(IConfiguration configuration)
+        {
+            _fromEmail =
+                configuration["EmailSettings:FromEmail"] ?? string.Empty;
+
+            _appPassword =
+                configuration["EmailSettings:AppPassword"] ?? string.Empty;
+        }
+
         public bool SendEmail(string toEmail, string subject, string body)
         {
+            if (string.IsNullOrWhiteSpace(_fromEmail) ||
+                string.IsNullOrWhiteSpace(_appPassword))
+            {
+                Console.WriteLine(
+                    "EMAIL ERROR: EmailSettings:FromEmail or EmailSettings:AppPassword is not set.");
+
+                return false;
+            }
+
             try
             {
-                var fromEmail = "swapstersupport@gmail.com";
-                var appPassword = "zuou voaw uzzy otlb";
-
                 using (var smtp = new SmtpClient("smtp.gmail.com", 587))
                 {
                     smtp.EnableSsl = true;
-                    smtp.Credentials = new NetworkCredential(fromEmail, appPassword);
+                    smtp.Credentials = new NetworkCredential(_fromEmail, _appPassword);
 
                     using (var message = new MailMessage())
                     {
-                        message.From = new MailAddress(fromEmail);
+                        message.From = new MailAddress(_fromEmail, "Swapster");
                         message.To.Add(toEmail);
                         message.Subject = subject;
                         message.Body = body;

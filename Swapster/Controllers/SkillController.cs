@@ -665,6 +665,225 @@ namespace Swapster.Controllers
         }
 
         // =====================================================
+        // USER EDIT OFFERED SKILL
+        // Name, description and level can be changed from
+        // My Account instead of deleting and adding again.
+        // =====================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> Edit(
+            int id,
+            string skillName,
+            string? description,
+            int proficiencyLevel)
+        {
+            var user =
+                await GetAuthenticatedUserAsync();
+
+            if (user == null)
+            {
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            var skill =
+                await _context.UserSkills
+                    .FirstOrDefaultAsync(item =>
+                        item.SkillId == id &&
+                        item.UserId == user.UserId &&
+                        !item.IsDeleted);
+
+            if (skill == null)
+            {
+                TempData["Error"] =
+                    "Teaching skill was not found.";
+
+                return RedirectToAction(
+                    "MyAccount",
+                    "Account"
+                );
+            }
+
+            skillName =
+                skillName?.Trim() ?? string.Empty;
+
+            description =
+                description?.Trim() ?? string.Empty;
+
+            string? error = null;
+
+            if (skillName.Length < 2 ||
+                skillName.Length > 50)
+            {
+                error = "Skill name must be between 2 and 50 characters.";
+            }
+            else if (description.Length > 500)
+            {
+                error = "Description cannot exceed 500 characters.";
+            }
+            else if (proficiencyLevel < 1 ||
+                     proficiencyLevel > 5)
+            {
+                error = "Please choose a valid level.";
+            }
+            else
+            {
+                string nameLower =
+                    skillName.ToLower();
+
+                bool duplicate =
+                    await _context.UserSkills
+                        .AnyAsync(item =>
+                            item.UserId == user.UserId &&
+                            item.SkillId != id &&
+                            item.IsActive &&
+                            !item.IsDeleted &&
+                            item.SkillName.ToLower() == nameLower);
+
+                if (duplicate)
+                {
+                    error = "You already teach a skill with this name.";
+                }
+            }
+
+            if (error != null)
+            {
+                TempData["Error"] =
+                    error;
+
+                return RedirectToAction(
+                    "MyAccount",
+                    "Account"
+                );
+            }
+
+            skill.SkillName =
+                skillName;
+
+            skill.Description =
+                description;
+
+            skill.ProficiencyLevel =
+                proficiencyLevel;
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Teaching skill updated successfully.";
+
+            return RedirectToAction(
+                "MyAccount",
+                "Account"
+            );
+        }
+
+        // =====================================================
+        // USER EDIT WANTED SKILL
+        // =====================================================
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> EditWantedSkill(
+            int id,
+            string skillName,
+            int desiredLevel)
+        {
+            var user =
+                await GetAuthenticatedUserAsync();
+
+            if (user == null)
+            {
+                return RedirectToAction(
+                    "Login",
+                    "Account"
+                );
+            }
+
+            var wantedSkill =
+                await _context.UserWantedSkills
+                    .FirstOrDefaultAsync(item =>
+                        item.WantedSkillId == id &&
+                        item.UserId == user.UserId &&
+                        !item.IsDeleted);
+
+            if (wantedSkill == null)
+            {
+                TempData["Error"] =
+                    "Learning goal was not found.";
+
+                return RedirectToAction(
+                    "MyAccount",
+                    "Account"
+                );
+            }
+
+            skillName =
+                skillName?.Trim() ?? string.Empty;
+
+            string? error = null;
+
+            if (skillName.Length < 2 ||
+                skillName.Length > 50)
+            {
+                error = "Skill name must be between 2 and 50 characters.";
+            }
+            else if (desiredLevel < 1 ||
+                     desiredLevel > 5)
+            {
+                error = "Please choose a valid target level.";
+            }
+            else
+            {
+                string nameLower =
+                    skillName.ToLower();
+
+                bool duplicate =
+                    await _context.UserWantedSkills
+                        .AnyAsync(item =>
+                            item.UserId == user.UserId &&
+                            item.WantedSkillId != id &&
+                            item.IsActive &&
+                            !item.IsDeleted &&
+                            item.SkillName.ToLower() == nameLower);
+
+                if (duplicate)
+                {
+                    error = "You already have a learning goal with this name.";
+                }
+            }
+
+            if (error != null)
+            {
+                TempData["Error"] =
+                    error;
+
+                return RedirectToAction(
+                    "MyAccount",
+                    "Account"
+                );
+            }
+
+            wantedSkill.SkillName =
+                skillName;
+
+            wantedSkill.DesiredLevel =
+                desiredLevel;
+
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] =
+                "Learning goal updated successfully.";
+
+            return RedirectToAction(
+                "MyAccount",
+                "Account"
+            );
+        }
+
+        // =====================================================
         // INVALID CREATE MODEL HELPER
         // =====================================================
 

@@ -693,57 +693,11 @@ namespace Swapster.Controllers
                 );
             }
 
-            try
-            {
-                using var client =
-                    new HttpClient();
+            string? result =
+                await _aiRecommendationService
+                    .AskChatbotAsync(message.Trim());
 
-                var payload =
-                    new
-                    {
-                        message =
-                            message.Trim()
-                    };
-
-                string json =
-                    JsonSerializer.Serialize(
-                        payload
-                    );
-
-                using var content =
-                    new StringContent(
-                        json,
-                        Encoding.UTF8,
-                        "application/json"
-                    );
-
-                var response =
-                    await client.PostAsync(
-                        "https://swapster-ai-fyp-2026.azurewebsites.net/chat",
-                        content
-                    );
-
-                if (!response.IsSuccessStatusCode)
-                {
-                    return Json(
-                        new
-                        {
-                            answer =
-                                "Swapster is having a connection issue."
-                        }
-                    );
-                }
-
-                string result =
-                    await response.Content
-                        .ReadAsStringAsync();
-
-                return Content(
-                    result,
-                    "application/json"
-                );
-            }
-            catch
+            if (result == null)
             {
                 return Json(
                     new
@@ -753,6 +707,11 @@ namespace Swapster.Controllers
                     }
                 );
             }
+
+            return Content(
+                result,
+                "application/json"
+            );
         }
     }
 }

@@ -90,45 +90,18 @@ namespace Swapster.Controllers
 
         // =====================================================
         // COMMUNITY PAGE
+        // The community feed is shown on the Dashboard,
+        // so this address just sends the user there
+        // (there is no separate Community page).
         // =====================================================
 
         [HttpGet]
-        public async Task<IActionResult> Index()
+        public IActionResult Index()
         {
-            var currentUser =
-                await GetAuthenticatedUserAsync();
-
-            if (currentUser == null)
-            {
-                return RedirectToAction(
-                    "Login",
-                    "Account"
-                );
-            }
-
-            var posts =
-                await _context.Posts
-                    .AsNoTracking()
-                    .AsSplitQuery()
-                    .Include(post =>
-                        post.User)
-                    .Include(post =>
-                        post.Likes)
-                    .Include(post =>
-                        post.Comments)
-                        .ThenInclude(comment =>
-                            comment.User)
-                    .Include(post =>
-                        post.Shares)
-                    .Where(post =>
-                        post.User != null &&
-                        !post.User.IsBlocked &&
-                        !post.User.IsDeactivated)
-                    .OrderByDescending(post =>
-                        post.CreatedAt)
-                    .ToListAsync();
-
-            return View(posts);
+            return RedirectToAction(
+                "Dashboard",
+                "Home"
+            );
         }
 
         // =====================================================

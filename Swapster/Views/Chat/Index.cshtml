@@ -1,107 +1,271 @@
-﻿@model IEnumerable<Swapster.Models.User>
+﻿@model IEnumerable<Swapster.Models.ConversationSummaryViewModel>
 
 @{
     ViewData["Title"] = "Messages";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
     ViewData["ActiveNav"] = "messages";
+
+    var conversations = Model?.ToList() ??
+        new List<Swapster.Models.ConversationSummaryViewModel>();
+
+    int totalUnread = conversations.Sum(c => c.UnreadCount);
+
+    // Today: show the time. Earlier: show the date.
+    string FormatTime(DateTime sentAtUtc)
+    {
+        DateTime local = sentAtUtc.ToLocalTime();
+
+        return local.Date == DateTime.Now.Date
+            ? local.ToString("hh:mm tt")
+            : local.ToString("dd MMM");
+    }
 }
 
 <style>
     body {
         margin: 0;
-        background: #f6f8ff;
+        background: #f4f6fb;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
     }
 
     .messages-page {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 35px;
+        max-width: 980px;
+        padding: 30px;
     }
 
-    .page-header {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 25px;
-    }
-
-        .page-header h1 {
-            margin: 0;
-            font-size: 28px;
-            font-weight: 900;
-        }
-
-    .back-btn {
-        text-decoration: none;
-        background: #111827;
-        color: white;
-        padding: 10px 16px;
-        border-radius: 12px;
-        font-weight: 700;
+    .conversation-list {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 22px;
+        overflow: hidden;
+        box-shadow: 0 16px 35px rgba(35, 45, 90, 0.06);
     }
 
     .conversation-card {
-        display: block;
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        padding: 18px;
-        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 20px;
         text-decoration: none;
         color: #111827;
-        transition: 0.2s;
+        border-bottom: 1px solid #f1f3f8;
+        transition: background 0.15s;
     }
 
-        .conversation-card:hover {
-            transform: translateY(-2px);
-            border-color: #6674ff;
-            box-shadow: 0 10px 24px rgba(102,116,255,.08);
+        .conversation-card:last-child {
+            border-bottom: none;
         }
 
-    .conversation-name {
+        .conversation-card:hover {
+            background: #f8f9ff;
+        }
+
+        .conversation-card.unread {
+            background: #f7f8ff;
+        }
+
+    .conversation-avatar {
+        width: 44px;
+        height: 44px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 900;
         font-size: 17px;
+        color: white;
+        background: linear-gradient(135deg, #6674ff, #7580f2 62%, #d9573b 135%);
+    }
+
+        .conversation-avatar.inactive {
+            background: #cbd5e1;
+        }
+
+    .conversation-body {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .conversation-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .conversation-name {
+        font-size: 16px;
         font-weight: 800;
     }
 
-    .conversation-text {
+    .conversation-time {
+        flex-shrink: 0;
+        color: #9ca3af;
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+    .conversation-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
         margin-top: 4px;
+    }
+
+    .conversation-text {
         color: #6b7280;
         font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .conversation-card.unread .conversation-text {
+        color: #111827;
+        font-weight: 700;
+    }
+
+    .unread-badge {
+        flex-shrink: 0;
+        min-width: 22px;
+        height: 22px;
+        padding: 0 7px;
+        border-radius: 999px;
+        background: #d9573b;
+        color: white;
+        font-size: 11px;
+        font-weight: 800;
+        display: grid;
+        place-items: center;
+    }
+
+    .inactive-tag {
+        margin-left: 6px;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #64748b;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 22px;
+        padding: 40px 20px;
+        text-align: center;
+        color: #6b7280;
+        box-shadow: 0 16px 35px rgba(35, 45, 90, 0.06);
+    }
+
+        .empty-state h3 {
+            margin: 0 0 8px;
+            color: #111827;
+            font-size: 18px;
+            font-weight: 900;
+        }
+
+        .empty-state p {
+            margin: 0 0 18px;
+        }
+
+    @@media (max-width: 650px) {
+        .messages-page {
+            padding: 16px;
+        }
+
+        .conversation-card {
+            padding: 14px;
+        }
     }
 </style>
 
 <div class="messages-page">
 
-    <div class="page-header">
-        <h1>Messages</h1>
-
+    <div class="sw-page-head">
+        <div>
+            <h1>Messages</h1>
+            <p>
+                @if (totalUnread > 0)
+                {
+                    @:You have @totalUnread unread @(totalUnread == 1 ? "message" : "messages").
+                }
+                else
+                {
+                    @:Chat with your swap partners and plan your sessions.
+                }
+            </p>
+        </div>
     </div>
 
-    @if (Model != null && Model.Any())
+    @if (conversations.Any())
     {
-        foreach (var user in Model)
-        {
-            <a asp-controller="Chat"
-               asp-action="Conversation"
-               asp-route-userId="@user.UserId"
-               class="conversation-card">
+        <div class="conversation-list">
 
-                <div class="conversation-name">
-                    @user.Username
-                </div>
+            @foreach (var conversation in conversations)
+            {
+                string initial = string.IsNullOrWhiteSpace(conversation.OtherUsername)
+                ? "?"
+                : conversation.OtherUsername.Trim().Substring(0, 1).ToUpper();
 
-                <div class="conversation-text">
-                    Open conversation
-                </div>
+                <a asp-controller="Chat"
+                   asp-action="Conversation"
+                   asp-route-userId="@conversation.OtherUserId"
+                   class="conversation-card @(conversation.UnreadCount > 0 ? "unread" : "")">
 
-            </a>
-        }
+                    <div class="conversation-avatar @(conversation.IsActive ? "" : "inactive")">
+                        @initial
+                    </div>
+
+                    <div class="conversation-body">
+
+                        <div class="conversation-top">
+                            <div class="conversation-name">
+                                @conversation.OtherUsername
+
+                                @if (!conversation.IsActive)
+                                {
+                                    <span class="inactive-tag">Inactive</span>
+                                }
+                            </div>
+
+                            <div class="conversation-time">
+                                @FormatTime(conversation.LastSentAt)
+                            </div>
+                        </div>
+
+                        <div class="conversation-bottom">
+                            <div class="conversation-text">
+                                @(conversation.LastMessageIsMine ? "You: " : "")@conversation.LastMessage
+                            </div>
+
+                            @if (conversation.UnreadCount > 0)
+                            {
+                                <span class="unread-badge">@conversation.UnreadCount</span>
+                            }
+                        </div>
+
+                    </div>
+
+                </a>
+            }
+
+        </div>
     }
     else
     {
-        <p>No conversations yet.</p>
+        <div class="empty-state">
+            <h3>No conversations yet</h3>
+            <p>Find someone on Explore Skills and send them a message to start.</p>
+            <a asp-controller="Skill"
+               asp-action="Index"
+               class="sw-btn">
+                Explore Skills
+            </a>
+        </div>
     }
 
 </div>

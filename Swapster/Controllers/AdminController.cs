@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using Microsoft.AspNetCore.Hosting;
+using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Swapster.Data;
@@ -12,10 +13,14 @@ namespace Swapster.Controllers
     public class AdminController : Controller
     {
         private readonly ApplicationDbContext _context;
+        private readonly IWebHostEnvironment _environment;
 
-        public AdminController(ApplicationDbContext context)
+        public AdminController(
+            ApplicationDbContext context,
+            IWebHostEnvironment environment)
         {
             _context = context;
+            _environment = environment;
         }
 
         // =====================================================
@@ -1080,6 +1085,170 @@ namespace Swapster.Controllers
                     .ToListAsync();
 
             return View(exchanges);
+        }
+
+        // =====================================================
+        // COMMUNITY POST MODERATION
+        // Admin can see every community post with its comments
+        // and remove a post or a single comment.
+        // =====================================================
+
+        [HttpGet]
+        public async Task<IActionResult> Posts(string? search)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(
+                    "AdminLogin",
+                    "Account"
+                );
+            }
+
+            var query = _context.Posts
+                .AsNoTracking()
+                .Include(post => post.User)
+                .Include(post => post.Likes)
+                .Include(post => post.Shares)
+                .Include(post => post.Comments)
+                    .ThenInclude(comment => comment.User)
+                .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(search))
+            {
+                string term = search.Trim();
+
+                query = query.Where(post =>
+                    (post.Content != null && post.Content.Contains(term)) ||
+                    post.User.Username.Contains(term));
+            }
+
+            var posts = await query
+                .OrderByDescending(post => post.CreatedAt)
+                .ToListAsync();
+
+            ViewBag.Search = search?.Trim();
+
+            return View(posts);
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeletePost(
+            int postId,
+            string? search)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(
+                    "AdminLogin",
+                    "Account"
+                );
+            }
+
+            var post = await _context.Posts
+                .Include(item => item.Likes)
+                .Include(item => item.Comments)
+                .Include(item => item.Shares)
+                .FirstOrDefaultAsync(item => item.PostId == postId);
+
+            if (post == null)
+            {
+                TempData["Error"] = "Post not found. It may already be deleted.";
+                return RedirectToAction(nameof(Posts), new { search });
+            }
+
+            string? imagePath = post.ImagePath;
+            string? videoPath = post.VideoPath;
+
+            // Remove the post's likes, comments and shares first,
+            // the same way the owner's delete does.
+            _context.PostLikes.RemoveRange(post.Likes);
+            _context.PostComments.RemoveRange(post.Comments);
+            _context.PostShares.RemoveRange(post.Shares);
+            _context.Posts.Remove(post);
+
+            await _context.SaveChangesAsync();
+
+            DeleteUploadedPostFile(imagePath);
+            DeleteUploadedPostFile(videoPath);
+
+            TempData["Success"] = "Post deleted.";
+
+            return RedirectToAction(nameof(Posts), new { search });
+        }
+
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeleteComment(
+            int commentId,
+            string? search)
+        {
+            if (!IsAdmin())
+            {
+                return RedirectToAction(
+                    "AdminLogin",
+                    "Account"
+                );
+            }
+
+            var comment = await _context.PostComments
+                .FirstOrDefaultAsync(item => item.PostCommentId == commentId);
+
+            if (comment == null)
+            {
+                TempData["Error"] = "Comment not found. It may already be deleted.";
+                return RedirectToAction(nameof(Posts), new { search });
+            }
+
+            _context.PostComments.Remove(comment);
+            await _context.SaveChangesAsync();
+
+            TempData["Success"] = "Comment deleted.";
+
+            return RedirectToAction(nameof(Posts), new { search });
+        }
+
+        // Deletes an uploaded image or video of a removed post.
+        // Only files under wwwroot/uploads/posts are touched.
+        private void DeleteUploadedPostFile(string? relativePath)
+        {
+            if (string.IsNullOrWhiteSpace(relativePath))
+            {
+                return;
+            }
+
+            string normalizedPath = relativePath.Trim().Replace('\\', '/');
+
+            if (!normalizedPath.StartsWith(
+                    "/uploads/posts/",
+                    StringComparison.OrdinalIgnoreCase) ||
+                normalizedPath.Contains(".."))
+            {
+                return;
+            }
+
+            string webRoot = _environment.WebRootPath
+                ?? Path.Combine(Directory.GetCurrentDirectory(), "wwwroot");
+
+            string physicalPath = Path.Combine(
+                webRoot,
+                normalizedPath.TrimStart('/').Replace('/', Path.DirectorySeparatorChar));
+
+            try
+            {
+                if (System.IO.File.Exists(physicalPath))
+                {
+                    System.IO.File.Delete(physicalPath);
+                }
+            }
+            catch (IOException)
+            {
+                // The post is already deleted; a file that cannot be
+                // removed right now is not worth failing the request.
+            }
+            catch (UnauthorizedAccessException)
+            {
+            }
         }
 
         // =====================================================

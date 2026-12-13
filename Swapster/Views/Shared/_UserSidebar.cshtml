@@ -38,6 +38,7 @@
     }
 
     int incomingRequests = 0;
+    int unreadMessages = 0;
     if (sidebarUserId > 0)
     {
         // Read the name from the database so a renamed user sees the new name straight away.
@@ -56,6 +57,11 @@
             .AsNoTracking()
             .Count(request => request.ReceiverId == sidebarUserId &&
                               request.Status == "Pending");
+
+        unreadMessages = SidebarDb.Messages
+            .AsNoTracking()
+            .Count(message => message.ReceiverId == sidebarUserId &&
+                              !message.IsRead);
     }
 
     string sidebarInitial = sidebarUserName.Trim().Substring(0, 1).ToUpper();
@@ -105,6 +111,10 @@
            asp-action="Index"
            class="@LinkClass("messages")">
             @SideIcon("message") Messages
+            @if (unreadMessages > 0)
+            {
+                <span class="sw-side-badge">@unreadMessages</span>
+            }
         </a>
 
         <a href="@recommendedUrl"

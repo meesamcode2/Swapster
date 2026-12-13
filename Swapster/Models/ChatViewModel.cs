@@ -11,5 +11,7 @@ namespace Swapster.Models
         public string OtherUsername { get; set; } = string.Empty;
 
         public List<Message> Messages { get; set; } = new();
+
+        public bool CanReply { get; set; } = true;
     }
 }

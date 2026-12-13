@@ -1,5 +1,341 @@
-﻿@*
-    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
-*@
-@{
+﻿@{
+    ViewData["Title"] = "Contact Us";
+    ViewData["HideNavbar"] = true;
+    ViewData["FullWidth"] = true;
+    ViewData["BodyClass"] = "contact-page";
+
+    const string supportEmail = "swapstersupport@gmail.com";
 }
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        background: #f6f8ff;
+        color: #111827;
+    }
+
+    .contact-wrapper {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        background: radial-gradient(circle at top left, rgba(104, 124, 255, 0.18), transparent 35%), radial-gradient(circle at bottom right, rgba(217, 87, 59, 0.10), transparent 35%), #f6f8ff;
+    }
+
+    /* ================= NAVBAR ================= */
+
+    .contact-nav {
+        width: 100%;
+        padding: 22px 7%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .brand-name {
+        text-decoration: none;
+        font-size: 28px;
+        font-weight: 900;
+        color: #d9573b;
+        letter-spacing: -0.8px;
+    }
+
+        .brand-name span {
+            color: #6674ff;
+        }
+
+    .nav-actions {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+    }
+
+        .nav-actions a {
+            text-decoration: none;
+            font-weight: 750;
+            color: #4b5563;
+            transition: 0.25s;
+        }
+
+            .nav-actions a:hover {
+                color: #6674ff;
+            }
+
+    .nav-btn {
+        padding: 10px 18px;
+        border-radius: 35px;
+        background: linear-gradient(135deg, #6674ff, #7580f2 62%, #d9573b 135%);
+        color: white !important;
+        box-shadow: 0 10px 22px rgba(102, 116, 255, 0.25);
+    }
+
+    /* ================= HERO ================= */
+
+    .contact-hero {
+        padding: 55px 7% 30px;
+        text-align: center;
+    }
+
+        .contact-hero h1 {
+            font-size: 56px;
+            line-height: 1.05;
+            font-weight: 950;
+            margin: 0;
+            letter-spacing: -2px;
+        }
+
+            .contact-hero h1 .swap {
+                color: #d9573b;
+            }
+
+            .contact-hero h1 .ster {
+                color: #6674ff;
+            }
+
+        .contact-hero p {
+            max-width: 640px;
+            margin: 20px auto 0;
+            color: #6b7280;
+            font-size: 17px;
+            line-height: 1.8;
+        }
+
+    /* ================= CONTENT ================= */
+
+    .contact-container {
+        width: 100%;
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 20px 22px 80px;
+        flex: 1;
+    }
+
+    .email-card {
+        background: white;
+        border-radius: 28px;
+        padding: 34px;
+        box-shadow: 0 18px 45px rgba(35, 45, 90, 0.08);
+        border: 1px solid #eef0f7;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        margin-bottom: 24px;
+    }
+
+        .email-card h2 {
+            margin: 0 0 8px;
+            font-size: 22px;
+            font-weight: 900;
+        }
+
+        .email-card p {
+            margin: 0;
+            color: #6b7280;
+            line-height: 1.7;
+        }
+
+        .email-card .email-address {
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 850;
+            color: #6674ff;
+            text-decoration: none;
+        }
+
+    .email-btn {
+        flex-shrink: 0;
+        text-decoration: none;
+        padding: 14px 24px;
+        border-radius: 14px;
+        font-weight: 850;
+        font-size: 14px;
+        color: white;
+        background: linear-gradient(135deg, #6674ff, #7580f2 62%, #d9573b 135%);
+        box-shadow: 0 12px 26px rgba(102, 116, 255, 0.25);
+        transition: 0.2s;
+    }
+
+        .email-btn:hover {
+            color: white;
+            transform: translateY(-2px);
+        }
+
+    .help-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+    }
+
+    .help-card {
+        background: white;
+        border-radius: 22px;
+        padding: 24px;
+        border: 1px solid #eef0f7;
+        box-shadow: 0 12px 30px rgba(35, 45, 90, 0.06);
+    }
+
+        .help-card h3 {
+            margin: 0 0 8px;
+            font-size: 17px;
+            font-weight: 900;
+        }
+
+        .help-card p {
+            margin: 0 0 14px;
+            color: #6b7280;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .help-card a {
+            color: #6674ff;
+            font-weight: 800;
+            font-size: 14px;
+            text-decoration: none;
+            margin-right: 14px;
+        }
+
+            .help-card a:hover {
+                text-decoration: underline;
+            }
+
+    .contact-footer {
+        padding: 28px 7%;
+        text-align: center;
+        color: #8a93a3;
+        font-size: 14px;
+        border-top: 1px solid #eef0f7;
+        background: rgba(255, 255, 255, 0.45);
+    }
+
+        .contact-footer .swap {
+            color: #d9573b;
+            font-weight: 800;
+        }
+
+        .contact-footer .ster {
+            color: #6674ff;
+            font-weight: 800;
+        }
+
+    @@media (max-width: 900px) {
+        .help-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .email-card {
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .contact-hero h1 {
+            font-size: 40px;
+        }
+    }
+
+    @@media (max-width: 576px) {
+        .contact-nav {
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .nav-actions {
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .contact-hero h1 {
+            font-size: 34px;
+        }
+
+        .email-card {
+            padding: 24px;
+        }
+    }
+</style>
+
+<div class="contact-wrapper">
+
+    <nav class="contact-nav">
+        <a asp-controller="Home" asp-action="Index" class="brand-name">
+            Swap<span>ster</span>
+        </a>
+
+        <div class="nav-actions">
+            <a asp-controller="Home" asp-action="Index">Home</a>
+            <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+            <a asp-controller="Home" asp-action="Terms">Terms</a>
+            <a asp-controller="Account" asp-action="Signup" class="nav-btn">Join Swapster</a>
+        </div>
+    </nav>
+
+    <section class="contact-hero">
+        <h1>Contact <span class="swap">Swap</span><span class="ster">ster</span></h1>
+
+        <p>
+            Have a question, found a problem, or want to report a user?
+            Send us an email and the Swapster team will get back to you.
+        </p>
+    </section>
+
+    <section class="contact-container">
+
+        <div class="email-card">
+            <div>
+                <h2>Email Support</h2>
+                <p>
+                    Write to us about your account, skill exchanges or anything else on Swapster.
+                    Please use the email address registered with your account so we can find it.
+                </p>
+                <a href="mailto:@supportEmail" class="email-address">@supportEmail</a>
+            </div>
+
+            <a href="mailto:@supportEmail?subject=Swapster%20Support" class="email-btn">
+                Send an Email
+            </a>
+        </div>
+
+        <div class="help-grid">
+
+            <div class="help-card">
+                <h3>Can't log in?</h3>
+                <p>
+                    Reset your password from the login page. If your account is blocked
+                    or deactivated, email us and an administrator will review it.
+                </p>
+                <a asp-controller="Account" asp-action="ForgotPassword">Reset password</a>
+            </div>
+
+            <div class="help-card">
+                <h3>Report a user or post</h3>
+                <p>
+                    If someone behaves badly or shares something inappropriate,
+                    email us their username and a short description of what happened.
+                </p>
+                <a href="mailto:@supportEmail?subject=Report%20a%20user">Report by email</a>
+            </div>
+
+            <div class="help-card">
+                <h3>Your data and the rules</h3>
+                <p>
+                    Read how Swapster uses your information and the rules
+                    every member agrees to when joining.
+                </p>
+                <a asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+                <a asp-controller="Home" asp-action="Terms">Terms</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer class="contact-footer">
+        © 2026 <span class="swap">Swap</span><span class="ster">ster</span>. All rights reserved.
+    </footer>
+
+</div>

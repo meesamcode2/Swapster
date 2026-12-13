@@ -15,10 +15,19 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 builder.Services.AddScoped<EmailService>();
 
+// Counts wrong login attempts (one shared instance for the whole app).
+builder.Services.AddSingleton<LoginAttemptTracker>();
+
+// Address of the Flask AI service (recommendations and chatbot).
+// Set in appsettings.json under "AiService:BaseUrl".
+string aiServiceUrl =
+    builder.Configuration["AiService:BaseUrl"]
+    ?? "https://swapster-ai-fyp-2026.azurewebsites.net/";
+
 builder.Services.AddHttpClient<AiRecommendationService>(client =>
 {
     client.BaseAddress =
-        new Uri("https://swapster-ai-fyp-2026.azurewebsites.net/");
+        new Uri(aiServiceUrl);
 
     client.Timeout =
         TimeSpan.FromSeconds(120);

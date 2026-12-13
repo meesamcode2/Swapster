@@ -4,6 +4,7 @@
     <TargetFramework>net8.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>7397e78f-412a-48c3-9317-167807fac1a7</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
@@ -18,8 +19,6 @@
 
   <ItemGroup>
     <Folder Include="Migrations\" />
-    <Folder Include="Views\Review\" />
-    <Folder Include="Views\Swap\" />
   </ItemGroup>
 
 </Project>

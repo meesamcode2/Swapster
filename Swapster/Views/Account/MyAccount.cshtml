@@ -32,27 +32,6 @@
         padding: 30px;
     }
 
-    .topbar {
-        background: rgba(255, 255, 255, 0.88);
-        backdrop-filter: blur(18px);
-        border: 1px solid #eef0f7;
-        padding: 22px 24px;
-        border-radius: 26px;
-        margin-bottom: 26px;
-        box-shadow: 0 16px 35px rgba(35, 45, 90, 0.08);
-    }
-
-        .topbar h2 {
-            margin: 0;
-            font-size: 30px;
-            font-weight: 900;
-        }
-
-        .topbar p {
-            margin: 7px 0 0;
-            color: #6b7280;
-        }
-
     .account-hero {
         background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
         color: white;
@@ -291,10 +270,6 @@
     }
 
     .skill-item-box {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 14px;
         padding: 15px;
         background: #f9fafb;
         border: 1px solid #eef0f7;
@@ -323,6 +298,55 @@
         color: #4f46e5;
         font-size: 11px;
         font-weight: 800;
+    }
+
+    .skill-item-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 14px;
+    }
+
+    .skill-item-actions {
+        display: flex;
+        gap: 8px;
+        flex-shrink: 0;
+    }
+
+        .skill-item-actions form {
+            margin: 0;
+        }
+
+    .edit-btn {
+        background: white;
+        color: #374151;
+        border: 1px solid #e5e7eb;
+        padding: 8px 12px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 750;
+        font-family: inherit;
+    }
+
+        .edit-btn:hover {
+            color: #6674ff;
+            border-color: #6674ff;
+        }
+
+    .skill-edit-form {
+        margin-top: 14px;
+        padding-top: 14px;
+        border-top: 1px dashed #e5e7eb;
+    }
+
+        .skill-edit-form .form-row {
+            margin-bottom: 0;
+        }
+
+    .skill-edit-actions {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
     }
 
     .remove-btn {
@@ -483,8 +507,9 @@
             padding: 22px;
         }
 
-        .skill-item-box {
+        .skill-item-row {
             align-items: flex-start;
+            flex-direction: column;
         }
 
         .verification-alert {
@@ -514,9 +539,11 @@
 
     <main class="main">
 
-        <div class="topbar">
-            <h2>My Account</h2>
-            <p>Manage your profile and skill preferences.</p>
+        <div class="sw-page-head">
+            <div>
+                <h1>My Account</h1>
+                <p>Manage your profile and skill preferences.</p>
+            </div>
         </div>
 
         <!-- SUCCESS MESSAGE -->
@@ -913,28 +940,63 @@
 
                             <div class="skill-item-box">
 
-                                <div>
+                                <div class="skill-item-row">
 
-                                    <strong>
-                                        @skill.SkillName
-                                    </strong>
+                                    <div>
 
-                                    @if (!string.IsNullOrWhiteSpace(skill.Description))
-                                    {
-                                        <p>
-                                            @skill.Description
-                                        </p>
-                                    }
+                                        <strong>
+                                            @skill.SkillName
+                                        </strong>
 
-                                    <span class="skill-level">
-                                        Level: @offeredLevelName
-                                    </span>
+                                        @if (!string.IsNullOrWhiteSpace(skill.Description))
+                                        {
+                                            <p>
+                                                @skill.Description
+                                            </p>
+                                        }
+
+                                        <span class="skill-level">
+                                            Level: @offeredLevelName
+                                        </span>
+
+                                    </div>
+
+                                    <div class="skill-item-actions">
+
+                                        <button type="button"
+                                                class="edit-btn"
+                                                data-edit-toggle="edit-skill-@skill.SkillId">
+                                            Edit
+                                        </button>
+
+                                        <form asp-controller="Skill"
+                                              asp-action="Delete"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@skill.SkillId" />
+
+                                            <button type="submit"
+                                                    class="remove-btn"
+                                                    onclick="return confirm('Are you sure you want to remove this teaching skill?');">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    </div>
 
                                 </div>
 
                                 <form asp-controller="Skill"
-                                      asp-action="Delete"
-                                      method="post">
+                                      asp-action="Edit"
+                                      method="post"
+                                      class="skill-edit-form"
+                                      id="edit-skill-@skill.SkillId"
+                                      hidden>
 
                                     @Html.AntiForgeryToken()
 
@@ -942,11 +1004,49 @@
                                            name="id"
                                            value="@skill.SkillId" />
 
-                                    <button type="submit"
-                                            class="remove-btn"
-                                            onclick="return confirm('Are you sure you want to remove this teaching skill?');">
-                                        Remove
-                                    </button>
+                                    <div class="form-row">
+
+                                        <div class="form-group">
+                                            <label class="form-label">Skill Name</label>
+                                            <input type="text"
+                                                   name="skillName"
+                                                   class="form-control"
+                                                   value="@skill.SkillName"
+                                                   minlength="2"
+                                                   maxlength="50"
+                                                   required />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Your Level</label>
+                                            <select name="proficiencyLevel"
+                                                    class="form-select">
+                                                <option value="1" selected="@(skill.ProficiencyLevel == 1)">Beginner</option>
+                                                <option value="2" selected="@(skill.ProficiencyLevel == 2)">Elementary</option>
+                                                <option value="3" selected="@(skill.ProficiencyLevel == 3)">Intermediate</option>
+                                                <option value="4" selected="@(skill.ProficiencyLevel == 4)">Advanced</option>
+                                                <option value="5" selected="@(skill.ProficiencyLevel == 5)">Expert</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Description</label>
+                                        <textarea name="description"
+                                          class="form-control"
+                                          maxlength="500"
+                                          rows="3">@skill.Description</textarea>
+                                    </div>
+
+                                    <div class="skill-edit-actions">
+                                        <button type="submit" class="sw-btn">Save Changes</button>
+                                        <button type="button"
+                                                class="sw-btn sw-btn-light"
+                                                data-edit-toggle="edit-skill-@skill.SkillId">
+                                            Cancel
+                                        </button>
+                                    </div>
 
                                 </form>
 
@@ -993,21 +1093,56 @@
 
                             <div class="skill-item-box">
 
-                                <div>
+                                <div class="skill-item-row">
 
-                                    <strong>
-                                        @wanted.SkillName
-                                    </strong>
+                                    <div>
 
-                                    <span class="skill-level">
-                                        Target Level: @wantedLevelName
-                                    </span>
+                                        <strong>
+                                            @wanted.SkillName
+                                        </strong>
+
+                                        <span class="skill-level">
+                                            Target Level: @wantedLevelName
+                                        </span>
+
+                                    </div>
+
+                                    <div class="skill-item-actions">
+
+                                        <button type="button"
+                                                class="edit-btn"
+                                                data-edit-toggle="edit-wanted-@wanted.WantedSkillId">
+                                            Edit
+                                        </button>
+
+                                        <form asp-controller="Skill"
+                                              asp-action="DeleteWantedSkill"
+                                              method="post">
+
+                                            @Html.AntiForgeryToken()
+
+                                            <input type="hidden"
+                                                   name="id"
+                                                   value="@wanted.WantedSkillId" />
+
+                                            <button type="submit"
+                                                    class="remove-btn"
+                                                    onclick="return confirm('Are you sure you want to remove this learning goal?');">
+                                                Remove
+                                            </button>
+
+                                        </form>
+
+                                    </div>
 
                                 </div>
 
                                 <form asp-controller="Skill"
-                                      asp-action="DeleteWantedSkill"
-                                      method="post">
+                                      asp-action="EditWantedSkill"
+                                      method="post"
+                                      class="skill-edit-form"
+                                      id="edit-wanted-@wanted.WantedSkillId"
+                                      hidden>
 
                                     @Html.AntiForgeryToken()
 
@@ -1015,11 +1150,41 @@
                                            name="id"
                                            value="@wanted.WantedSkillId" />
 
-                                    <button type="submit"
-                                            class="remove-btn"
-                                            onclick="return confirm('Are you sure you want to remove this learning goal?');">
-                                        Remove
-                                    </button>
+                                    <div class="form-row">
+
+                                        <div class="form-group">
+                                            <label class="form-label">Skill Name</label>
+                                            <input type="text"
+                                                   name="skillName"
+                                                   class="form-control"
+                                                   value="@wanted.SkillName"
+                                                   minlength="2"
+                                                   maxlength="50"
+                                                   required />
+                                        </div>
+
+                                        <div class="form-group">
+                                            <label class="form-label">Target Level</label>
+                                            <select name="desiredLevel"
+                                                    class="form-select">
+                                                <option value="1" selected="@(wanted.DesiredLevel == 1)">Beginner</option>
+                                                <option value="2" selected="@(wanted.DesiredLevel == 2)">Elementary</option>
+                                                <option value="3" selected="@(wanted.DesiredLevel == 3)">Intermediate</option>
+                                                <option value="4" selected="@(wanted.DesiredLevel == 4)">Advanced</option>
+                                                <option value="5" selected="@(wanted.DesiredLevel == 5)">Expert</option>
+                                            </select>
+                                        </div>
+
+                                    </div>
+
+                                    <div class="skill-edit-actions">
+                                        <button type="submit" class="sw-btn">Save Changes</button>
+                                        <button type="button"
+                                                class="sw-btn sw-btn-light"
+                                                data-edit-toggle="edit-wanted-@wanted.WantedSkillId">
+                                            Cancel
+                                        </button>
+                                    </div>
 
                                 </form>
 
@@ -1077,6 +1242,32 @@
             end.value = "";
         }
     }
+
+    // Edit / Cancel buttons on "Skills I Can Teach" and
+    // "Skills I Want To Learn" show or hide the edit form.
+    document.addEventListener("click", function (event) {
+        const button = event.target.closest("[data-edit-toggle]");
+
+        if (!button) {
+            return;
+        }
+
+        const form = document.getElementById(button.dataset.editToggle);
+
+        if (!form) {
+            return;
+        }
+
+        form.hidden = !form.hidden;
+
+        if (!form.hidden) {
+            const firstInput = form.querySelector("input[type=text]");
+
+            if (firstInput) {
+                firstInput.focus();
+            }
+        }
+    });
 
     document.addEventListener(
         "DOMContentLoaded",

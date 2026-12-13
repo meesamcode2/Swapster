@@ -142,6 +142,30 @@ namespace Swapster.Services
             }
         }
 
+        // Sends one chatbot question to the Flask /chat endpoint and
+        // returns its JSON reply as text, or null if the service failed.
+        // Uses the same HttpClient (and base address) as recommendations.
+        public async Task<string?> AskChatbotAsync(string message)
+        {
+            try
+            {
+                var response = await _httpClient.PostAsJsonAsync(
+                    "chat",
+                    new { message });
+
+                if (!response.IsSuccessStatusCode)
+                {
+                    return null;
+                }
+
+                return await response.Content.ReadAsStringAsync();
+            }
+            catch
+            {
+                return null;
+            }
+        }
+
 
         private class AiRecommendationRequest
         {

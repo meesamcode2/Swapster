@@ -17,13 +17,16 @@ namespace Swapster.Controllers
         private readonly ApplicationDbContext _context;
         private readonly PasswordHasher<User> _passwordHasher;
         private readonly EmailService _emailService;
+        private readonly LoginAttemptTracker _loginAttempts;
 
         public AccountController(
             ApplicationDbContext context,
-            EmailService emailService)
+            EmailService emailService,
+            LoginAttemptTracker loginAttempts)
         {
             _context = context;
             _emailService = emailService;
+            _loginAttempts = loginAttempts;
             _passwordHasher = new PasswordHasher<User>();
         }
 
@@ -218,6 +221,7 @@ namespace Swapster.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Login(
             string email,
             string password)
@@ -237,6 +241,17 @@ namespace Swapster.Controllers
                 return View();
             }
 
+            int? lockedMinutes =
+                _loginAttempts.GetMinutesLeft(email);
+
+            if (lockedMinutes != null)
+            {
+                ViewBag.Error =
+                    $"Too many wrong attempts. Please try again in {lockedMinutes} minute(s) or reset your password.";
+
+                return View();
+            }
+
             var user =
                 await _context.Users
                     .FirstOrDefaultAsync(item =>
@@ -244,6 +259,8 @@ namespace Swapster.Controllers
 
             if (user == null)
             {
+                _loginAttempts.RecordFailure(email);
+
                 ViewBag.Error =
                     "Invalid email or password.";
 
@@ -288,11 +305,19 @@ namespace Swapster.Controllers
             if (passwordResult ==
                 PasswordVerificationResult.Failed)
             {
-                ViewBag.Error =
-                    "Invalid email or password.";
+                int attemptsLeft =
+                    _loginAttempts.RecordFailure(email);
+
+                ViewBag.Error = attemptsLeft == 0
+                    ? "Too many wrong attempts. Your login is locked for 10 minutes. You can reset your password meanwhile."
+                    : attemptsLeft <= 2
+                        ? $"Invalid email or password. {attemptsLeft} attempt(s) left before a 10-minute lock."
+                        : "Invalid email or password.";
 
                 return View();
             }
+
+            _loginAttempts.Reset(email);
 
             // New users must confirm their email before
             // they can sign in. Admins are not affected.
@@ -332,6 +357,7 @@ namespace Swapster.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> AdminLogin(
             string email,
             string password)
@@ -351,6 +377,17 @@ namespace Swapster.Controllers
                 return View();
             }
 
+            int? adminLockedMinutes =
+                _loginAttempts.GetMinutesLeft("admin:" + email);
+
+            if (adminLockedMinutes != null)
+            {
+                ViewBag.Error =
+                    $"Too many wrong attempts. Please try again in {adminLockedMinutes} minute(s).";
+
+                return View();
+            }
+
             var user =
                 await _context.Users
                     .FirstOrDefaultAsync(item =>
@@ -358,6 +395,8 @@ namespace Swapster.Controllers
 
             if (user == null)
             {
+                _loginAttempts.RecordFailure("admin:" + email);
+
                 ViewBag.Error =
                     "Invalid admin email or password.";
 
@@ -375,11 +414,15 @@ namespace Swapster.Controllers
             if (passwordResult ==
                 PasswordVerificationResult.Failed)
             {
+                _loginAttempts.RecordFailure("admin:" + email);
+
                 ViewBag.Error =
                     "Invalid admin email or password.";
 
                 return View();
             }
+
+            _loginAttempts.Reset("admin:" + email);
 
             if (user.IsBlocked)
             {
@@ -457,6 +500,15 @@ namespace Swapster.Controllers
                 return View(user);
             }
 
+            // Same minimum length as Reset Password.
+            if (password.Length < 6)
+            {
+                ViewBag.Error =
+                    "Your password must be at least 6 characters long.";
+
+                return View(user);
+            }
+
             if (password !=
                 confirmPassword)
             {
@@ -500,6 +552,25 @@ namespace Swapster.Controllers
 
                 ViewBag.Error =
                     "Email already exists.";
+
+                return View(user);
+            }
+
+            // Usernames are shown in chat, exchanges and posts,
+            // so two accounts cannot have the same one.
+            string usernameLower =
+                user.Username.ToLower();
+
+            bool usernameTaken =
+                await _context.Users
+                    .AnyAsync(item =>
+                        item.Username.ToLower() ==
+                        usernameLower);
+
+            if (usernameTaken)
+            {
+                ViewBag.Error =
+                    "This username is already taken. Please choose another one.";
 
                 return View(user);
             }
@@ -785,6 +856,7 @@ namespace Swapster.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> ForgotPassword(
             string email)
         {
@@ -986,6 +1058,9 @@ namespace Swapster.Controllers
                     user,
                     newPassword
                 );
+
+            // A new password ends any login lock on this email.
+            _loginAttempts.Reset(user.Email);
 
             user.VerificationToken =
                 null;
@@ -1653,6 +1728,7 @@ namespace Swapster.Controllers
         // =====================================================
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();

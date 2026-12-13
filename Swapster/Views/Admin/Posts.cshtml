@@ -1,0 +1,488 @@
+﻿@model IEnumerable<Swapster.Models.Post>
+
+@{
+    ViewData["Title"] = "Community Posts";
+    ViewData["HideNavbar"] = true;
+    ViewData["FullWidth"] = true;
+    ViewData["AdminNav"] = "posts";
+
+    var posts = Model?.ToList() ?? new List<Swapster.Models.Post>();
+    string? search = ViewBag.Search as string;
+
+    int totalComments = posts.Sum(post => post.Comments.Count);
+    int postsWithMedia = posts.Count(post =>
+        !string.IsNullOrWhiteSpace(post.ImagePath) ||
+        !string.IsNullOrWhiteSpace(post.VideoPath));
+}
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+        background: #f4f6fb;
+        color: #111827;
+    }
+
+    .admin-page {
+        min-height: 100vh;
+        padding: 35px;
+        background: #f4f6fb;
+    }
+
+    .page-inner {
+        max-width: 1100px;
+    }
+
+    .stats-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        margin-bottom: 20px;
+    }
+
+    .stat-card {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 20px;
+        padding: 18px 20px;
+        box-shadow: 0 12px 28px rgba(35, 45, 90, 0.05);
+    }
+
+        .stat-card h3 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 900;
+        }
+
+        .stat-card p {
+            margin: 4px 0 0;
+            color: #6b7280;
+            font-size: 13px;
+        }
+
+    .search-card {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 20px;
+        padding: 14px;
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+        box-shadow: 0 12px 28px rgba(35, 45, 90, 0.05);
+    }
+
+        .search-card input {
+            flex: 1;
+            min-width: 0;
+            height: 42px;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 0 14px;
+            font-family: inherit;
+            font-size: 14px;
+            background: #f9fafb;
+            outline: none;
+        }
+
+            .search-card input:focus {
+                border-color: #6674ff;
+                background: white;
+            }
+
+    .alert {
+        padding: 13px 16px;
+        border-radius: 14px;
+        margin-bottom: 18px;
+        font-size: 14px;
+        font-weight: 700;
+    }
+
+    .alert-success {
+        background: #ecfdf5;
+        color: #047857;
+        border: 1px solid #a7f3d0;
+    }
+
+    .alert-error {
+        background: #fef2f2;
+        color: #b91c1c;
+        border: 1px solid #fecaca;
+    }
+
+    .post-card {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 22px;
+        padding: 20px 22px;
+        margin-bottom: 16px;
+        box-shadow: 0 12px 28px rgba(35, 45, 90, 0.05);
+    }
+
+    .post-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .post-author {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        flex-shrink: 0;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        color: white;
+        font-weight: 900;
+        background: linear-gradient(135deg, #6674ff, #7580f2 62%, #d9573b 135%);
+    }
+
+    .author-name {
+        font-weight: 800;
+        color: #111827;
+        text-decoration: none;
+    }
+
+        .author-name:hover {
+            color: #6674ff;
+        }
+
+    .post-date {
+        color: #9ca3af;
+        font-size: 12px;
+        margin-top: 2px;
+    }
+
+    .delete-btn {
+        border: 1px solid #fecaca;
+        background: #fef2f2;
+        color: #dc2626;
+        border-radius: 10px;
+        padding: 8px 14px;
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 800;
+        cursor: pointer;
+        white-space: nowrap;
+    }
+
+        .delete-btn:hover {
+            background: #fee2e2;
+        }
+
+        .delete-btn.small {
+            padding: 5px 10px;
+            font-size: 12px;
+        }
+
+    .post-content {
+        margin: 14px 0 0;
+        color: #374151;
+        font-size: 14px;
+        line-height: 1.65;
+        white-space: pre-line;
+        overflow-wrap: anywhere;
+    }
+
+    .post-media {
+        margin-top: 12px;
+    }
+
+        .post-media img,
+        .post-media video {
+            display: block;
+            max-width: 320px;
+            max-height: 200px;
+            border-radius: 12px;
+            object-fit: cover;
+            background: #f1f5f9;
+        }
+
+    .post-stats {
+        display: flex;
+        gap: 18px;
+        margin-top: 14px;
+        color: #6b7280;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .comments {
+        margin-top: 14px;
+        border-top: 1px solid #f1f3f8;
+        padding-top: 12px;
+    }
+
+        .comments summary {
+            cursor: pointer;
+            color: #6674ff;
+            font-size: 13px;
+            font-weight: 800;
+        }
+
+    .comment {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+        padding: 10px 12px;
+        margin-top: 8px;
+        background: #f9fafb;
+        border-radius: 12px;
+    }
+
+    .comment-author {
+        font-weight: 800;
+        font-size: 13px;
+    }
+
+        .comment-author span {
+            color: #9ca3af;
+            font-weight: 600;
+            font-size: 12px;
+            margin-left: 6px;
+        }
+
+    .comment-text {
+        margin-top: 3px;
+        color: #374151;
+        font-size: 13px;
+        line-height: 1.55;
+        overflow-wrap: anywhere;
+    }
+
+    .empty-state {
+        background: white;
+        border: 1px solid #eef0f7;
+        border-radius: 22px;
+        padding: 50px 20px;
+        text-align: center;
+        color: #6b7280;
+        font-size: 14px;
+        font-weight: 650;
+    }
+
+    @@media (max-width: 700px) {
+        .admin-page {
+            padding: 20px 14px;
+        }
+
+        .stats-row {
+            gap: 10px;
+        }
+
+        .stat-card {
+            padding: 14px 12px;
+        }
+
+            .stat-card h3 {
+                font-size: 22px;
+            }
+
+            .stat-card p {
+                font-size: 11px;
+            }
+
+        .post-top {
+            flex-direction: column;
+        }
+
+        .post-media img,
+        .post-media video {
+            max-width: 100%;
+        }
+    }
+</style>
+
+<div class="admin-page">
+    <div class="page-inner">
+
+        <div class="sw-page-head">
+            <div>
+                <h1>Community Posts</h1>
+                <p>Review what members share on the community feed and remove posts or comments that break the rules.</p>
+            </div>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">@TempData["Success"]</div>
+        }
+
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-error">@TempData["Error"]</div>
+        }
+
+        <div class="stats-row">
+            <div class="stat-card">
+                <h3>@posts.Count</h3>
+                <p>@(string.IsNullOrWhiteSpace(search) ? "Total posts" : "Posts matching your search")</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>@totalComments</h3>
+                <p>Comments on these posts</p>
+            </div>
+
+            <div class="stat-card">
+                <h3>@postsWithMedia</h3>
+                <p>Posts with a photo or video</p>
+            </div>
+        </div>
+
+        <form asp-controller="Admin"
+              asp-action="Posts"
+              method="get"
+              class="search-card">
+
+            <input type="text"
+                   name="search"
+                   value="@search"
+                   placeholder="Search by post text or username..."
+                   autocomplete="off" />
+
+            <button type="submit" class="sw-btn">Search</button>
+
+            @if (!string.IsNullOrWhiteSpace(search))
+            {
+                <a asp-controller="Admin"
+                   asp-action="Posts"
+                   class="sw-btn sw-btn-light">
+                    Reset
+                </a>
+            }
+        </form>
+
+        @if (posts.Any())
+        {
+            foreach (var post in posts)
+            {
+                string authorName = post.User?.Username ?? "Unknown user";
+                string initial = authorName.Trim().Substring(0, 1).ToUpper();
+
+                <div class="post-card">
+
+                    <div class="post-top">
+
+                        <div class="post-author">
+                            <div class="avatar">@initial</div>
+
+                            <div>
+                                @if (post.User != null)
+                                {
+                                    <a asp-controller="Admin"
+                                       asp-action="UserDetails"
+                                       asp-route-id="@post.UserId"
+                                       class="author-name">
+                                        @authorName
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="author-name">@authorName</span>
+                                }
+
+                                <div class="post-date">
+                                    @post.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, hh:mm tt")
+                                </div>
+                            </div>
+                        </div>
+
+                        <form asp-controller="Admin"
+                              asp-action="DeletePost"
+                              method="post"
+                              onsubmit="return confirm('Delete this post with all its likes and comments? This cannot be undone.');">
+
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="postId" value="@post.PostId" />
+                            <input type="hidden" name="search" value="@search" />
+
+                            <button type="submit" class="delete-btn">Delete Post</button>
+                        </form>
+
+                    </div>
+
+                    @if (!string.IsNullOrWhiteSpace(post.Content))
+                    {
+                        <div class="post-content">@post.Content</div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(post.ImagePath))
+                    {
+                        <div class="post-media">
+                            <img src="@post.ImagePath" alt="Post image" loading="lazy" />
+                        </div>
+                    }
+
+                    @if (!string.IsNullOrWhiteSpace(post.VideoPath))
+                    {
+                        <div class="post-media">
+                            <video controls preload="metadata">
+                                <source src="@post.VideoPath" />
+                            </video>
+                        </div>
+                    }
+
+                    <div class="post-stats">
+                        <span>@post.Likes.Count @(post.Likes.Count == 1 ? "like" : "likes")</span>
+                        <span>@post.Comments.Count @(post.Comments.Count == 1 ? "comment" : "comments")</span>
+                        <span>@post.Shares.Count @(post.Shares.Count == 1 ? "share" : "shares")</span>
+                    </div>
+
+                    @if (post.Comments.Any())
+                    {
+                        <details class="comments">
+                            <summary>Show comments (@post.Comments.Count)</summary>
+
+                            @foreach (var comment in post.Comments.OrderBy(item => item.CreatedAt))
+                            {
+                                <div class="comment">
+                                    <div>
+                                        <div class="comment-author">
+                                            @(comment.User?.Username ?? "Unknown user")
+                                            <span>@comment.CreatedAt.ToLocalTime().ToString("dd MMM, hh:mm tt")</span>
+                                        </div>
+                                        <div class="comment-text">@comment.Content</div>
+                                    </div>
+
+                                    <form asp-controller="Admin"
+                                          asp-action="DeleteComment"
+                                          method="post"
+                                          onsubmit="return confirm('Delete this comment?');">
+
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="commentId" value="@comment.PostCommentId" />
+                                        <input type="hidden" name="search" value="@search" />
+
+                                        <button type="submit" class="delete-btn small">Delete</button>
+                                    </form>
+                                </div>
+                            }
+                        </details>
+                    }
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="empty-state">
+                @(string.IsNullOrWhiteSpace(search)
+                            ? "No community posts yet."
+                            : "No posts matched your search.")
+        </div>
+                }
+
+    </div>
+</div>

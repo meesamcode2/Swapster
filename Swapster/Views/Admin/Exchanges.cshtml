@@ -136,6 +136,11 @@
         color: #ea580c;
     }
 
+    .completed {
+        background: #eef0ff;
+        color: #4f5bd5;
+    }
+
     .empty-state {
         text-align: center;
         padding: 50px 20px;
@@ -215,7 +220,7 @@
                     }
 
 
-                    @foreach (var exchange in Model.OrderBy(exchange => exchange.Id))
+                    @foreach (var exchange in Model)
                     {
                         <tr>
 
@@ -251,6 +256,12 @@
                                 {
                                     <span class="status accepted">
                                         Accepted
+                                    </span>
+                                }
+                                else if (exchange.Status == "Completed")
+                                {
+                                    <span class="status completed">
+                                        Completed
                                     </span>
                                 }
                                 else if (exchange.Status == "Rejected")

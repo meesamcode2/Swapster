@@ -14,14 +14,36 @@ namespace Swapster.Controllers
             _context = context;
         }
 
-        private int? GetCurrentUserId()
+        // Returns the logged-in user's id, or null if there is no session
+        // or the account has been blocked or deactivated
+        // (same rule as the other controllers).
+        private async Task<int?> GetCurrentUserIdAsync()
         {
-            return HttpContext.Session.GetInt32("UserId");
+            int? userId = HttpContext.Session.GetInt32("UserId");
+
+            if (userId == null)
+            {
+                return null;
+            }
+
+            var user = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.UserId == userId.Value);
+
+            if (user == null ||
+                user.IsBlocked ||
+                user.IsDeactivated)
+            {
+                HttpContext.Session.Clear();
+                return null;
+            }
+
+            return user.UserId;
         }
 
         public async Task<IActionResult> Conversation(int userId)
         {
-            int? currentUserId = GetCurrentUserId();
+            int? currentUserId = await GetCurrentUserIdAsync();
 
             if (currentUserId == null)
             {
@@ -72,7 +94,8 @@ namespace Swapster.Controllers
                 CurrentUserId = currentUserId.Value,
                 OtherUserId = otherUser.UserId,
                 OtherUsername = otherUser.Username,
-                Messages = messages
+                Messages = messages,
+                CanReply = !otherUser.IsBlocked && !otherUser.IsDeactivated
             };
 
             return View(model);
@@ -80,7 +103,7 @@ namespace Swapster.Controllers
 
         public async Task<IActionResult> Index()
         {
-            int? currentUserId = GetCurrentUserId();
+            int? currentUserId = await GetCurrentUserIdAsync();
 
             if (currentUserId == null)
             {
@@ -96,16 +119,78 @@ namespace Swapster.Controllers
                 .OrderByDescending(m => m.SentAt)
                 .ToListAsync();
 
-            var conversationUsers = messages
-                .Select(m => m.SenderId == currentUserId.Value
-                    ? m.Receiver
-                    : m.Sender)
-                .Where(u => u != null)
-                .GroupBy(u => u!.UserId)
-                .Select(g => g.First()!)
+            const string sharedPostPrefix = "[[SHARED_POST:";
+
+            var conversations = messages
+                .Where(m => m.Sender != null && m.Receiver != null)
+                .GroupBy(m => m.SenderId == currentUserId.Value
+                    ? m.ReceiverId
+                    : m.SenderId)
+                .Select(group =>
+                {
+                    // Messages are already sorted newest first.
+                    var lastMessage = group.First();
+
+                    var otherUser =
+                        lastMessage.SenderId == currentUserId.Value
+                            ? lastMessage.Receiver
+                            : lastMessage.Sender;
+
+                    string preview = lastMessage.Content ?? string.Empty;
+
+                    if (preview.StartsWith(sharedPostPrefix))
+                    {
+                        preview = "Shared a post";
+                    }
+
+                    return new ConversationSummaryViewModel
+                    {
+                        OtherUserId = otherUser.UserId,
+                        OtherUsername = otherUser.Username,
+                        LastMessage = preview,
+                        LastSentAt = lastMessage.SentAt,
+                        LastMessageIsMine =
+                            lastMessage.SenderId == currentUserId.Value,
+                        UnreadCount = group.Count(m =>
+                            m.ReceiverId == currentUserId.Value &&
+                            !m.IsRead),
+                        IsActive =
+                            !otherUser.IsBlocked &&
+                            !otherUser.IsDeactivated
+                    };
+                })
+                .OrderByDescending(c => c.LastSentAt)
                 .ToList();
 
-            return View(conversationUsers);
+            return View(conversations);
+        }
+
+        // Called every few seconds by the open conversation page.
+        // Returns the id of the newest message between the two users,
+        // so the page only reloads its messages when something new arrived.
+        [HttpGet]
+        public async Task<IActionResult> LatestMessageId(int userId)
+        {
+            int? currentUserId = await GetCurrentUserIdAsync();
+
+            if (currentUserId == null)
+            {
+                return Unauthorized();
+            }
+
+            int latestId = await _context.Messages
+                .AsNoTracking()
+                .Where(m =>
+                    (m.SenderId == currentUserId.Value &&
+                     m.ReceiverId == userId)
+                    ||
+                    (m.SenderId == userId &&
+                     m.ReceiverId == currentUserId.Value))
+                .Select(m => m.MessageId)
+                .OrderByDescending(id => id)
+                .FirstOrDefaultAsync();
+
+            return Json(new { latestId });
         }
 
         [HttpPost]
@@ -115,7 +200,7 @@ namespace Swapster.Controllers
             int receiverId,
             string content)
         {
-            int? senderId = GetCurrentUserId();
+            int? senderId = await GetCurrentUserIdAsync();
 
             if (senderId == null)
             {
@@ -134,12 +219,22 @@ namespace Swapster.Controllers
                 return RedirectToAction("Dashboard", "Home");
             }
 
-            var receiverExists = await _context.Users
-                .AnyAsync(u => u.UserId == receiverId);
+            var receiver = await _context.Users
+                .AsNoTracking()
+                .FirstOrDefaultAsync(u => u.UserId == receiverId);
 
-            if (!receiverExists)
+            if (receiver == null)
             {
                 return NotFound();
+            }
+
+            // Blocked or deactivated users cannot receive new messages.
+            if (receiver.IsBlocked ||
+                receiver.IsDeactivated)
+            {
+                return RedirectToAction(
+                    "Conversation",
+                    new { userId = receiverId });
             }
 
             var message = new Message

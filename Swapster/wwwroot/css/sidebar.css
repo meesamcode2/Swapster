@@ -280,3 +280,90 @@
     text-transform: uppercase;
     align-self: center;
 }
+
+/* =====================================================
+   Shared page header and buttons
+   Used by every page that shows the user or admin sidebar,
+   so all pages start with the same kind of heading.
+   ===================================================== */
+
+.sw-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin: 0 0 24px;
+}
+
+    .sw-page-head h1 {
+        margin: 0;
+        font-size: 30px;
+        line-height: 1.15;
+        font-weight: 900;
+        letter-spacing: -0.8px;
+        color: #111827;
+    }
+
+    .sw-page-head p {
+        margin: 6px 0 0;
+        max-width: 680px;
+        color: #6b7280;
+        font-size: 15px;
+        line-height: 1.6;
+    }
+
+.sw-page-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.sw-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 20px;
+    border: 0;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: #fff;
+    text-decoration: none;
+    cursor: pointer;
+    background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
+    box-shadow: 0 10px 22px rgba(102, 116, 255, 0.22);
+    transition: transform .15s ease, box-shadow .15s ease;
+}
+
+    .sw-btn:hover {
+        color: #fff;
+        transform: translateY(-1px);
+        box-shadow: 0 14px 26px rgba(102, 116, 255, 0.30);
+    }
+
+.sw-btn-light {
+    background: #fff;
+    color: #374151;
+    border: 1px solid #e5e7eb;
+    box-shadow: none;
+}
+
+    .sw-btn-light:hover {
+        color: #6674ff;
+        border-color: #6674ff;
+        box-shadow: none;
+    }
+
+@media (max-width: 640px) {
+    .sw-page-head h1 {
+        font-size: 25px;
+    }
+
+    .sw-page-head p {
+        font-size: 14px;
+    }
+}

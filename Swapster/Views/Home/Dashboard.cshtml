@@ -8,6 +8,8 @@
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
     ViewData["BodyClass"] = "dashboard-page";
+    ViewData["ActiveNav"] = "home";
+    ViewData["SidebarOwnToggle"] = true;
 
     int currentUserId =
         Context.Session.GetInt32("UserId") ?? 0;
@@ -130,7 +132,6 @@
         --sw-amber-soft: #fef5e4;
         --sw-radius: 18px;
         --sw-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px rgba(17,24,39,0.05);
-        --sw-sidebar: 264px;
     }
 
     body {
@@ -159,187 +160,7 @@
     }
 
 
-    .sidebar {
-        width: var(--sw-sidebar);
-        height: 100vh;
-        background: linear-gradient(180deg, #111827 0%, #1a2233 100%);
-        color: #fff;
-        padding: 26px 18px 20px;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1000;
-        display: flex;
-        flex-direction: column;
-        overflow-y: auto;
-        transition: transform .25s ease;
-    }
-
-    .sidebar-brand {
-        display: inline-flex;
-        align-items: center;
-        gap: 10px;
-        padding: 0 10px;
-        margin-bottom: 30px;
-        text-decoration: none;
-        font-size: 27px;
-        font-weight: 900;
-        letter-spacing: -1px;
-    }
-
-    .brand-mark {
-        width: 34px;
-        height: 34px;
-        border-radius: 11px;
-        background: linear-gradient(135deg, var(--sw-brand), var(--sw-accent));
-        display: grid;
-        place-items: center;
-        color: #fff;
-        font-size: 17px;
-        font-weight: 900;
-        letter-spacing: 0;
-        box-shadow: 0 6px 16px rgba(102,116,255,0.35);
-    }
-
-    .brand-swap {
-        color: var(--sw-accent);
-    }
-
-    .brand-ster {
-        color: var(--sw-brand);
-    }
-
-    .menu-label {
-        padding: 0 12px;
-        margin: 6px 0 8px;
-        font-size: 11px;
-        font-weight: 800;
-        letter-spacing: 1.2px;
-        text-transform: uppercase;
-        color: #64748b;
-    }
-
-    .sidebar-menu {
-        display: grid;
-        gap: 4px;
-        margin-bottom: 18px;
-    }
-
-    .sidebar a.menu-link {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        color: #cbd5e1;
-        padding: 11px 12px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-size: 14px;
-        font-weight: 600;
-        position: relative;
-        transition: background .18s, color .18s;
-    }
-
-        .sidebar a.menu-link:hover {
-            background: rgba(255,255,255,0.07);
-            color: #fff;
-        }
-
-        .sidebar a.menu-link.active {
-            background: linear-gradient(110deg, rgba(102,116,255,0.95), rgba(117,128,242,0.85));
-            color: #fff;
-            box-shadow: 0 8px 20px rgba(102,116,255,0.30);
-        }
-
-    .menu-badge {
-        margin-left: auto;
-        min-width: 22px;
-        height: 22px;
-        padding: 0 7px;
-        border-radius: 999px;
-        background: var(--sw-accent);
-        color: #fff;
-        font-size: 11px;
-        font-weight: 800;
-        display: grid;
-        place-items: center;
-    }
-
-    .sidebar-footer {
-        margin-top: auto;
-        padding-top: 16px;
-        border-top: 1px solid rgba(255,255,255,0.08);
-    }
-
-    .sidebar-user {
-        display: flex;
-        align-items: center;
-        gap: 11px;
-        padding: 10px;
-        border-radius: 14px;
-        background: rgba(255,255,255,0.05);
-        text-decoration: none;
-        margin-bottom: 10px;
-    }
-
-        .sidebar-user:hover {
-            background: rgba(255,255,255,0.09);
-        }
-
-        .sidebar-user .avatar-sm {
-            width: 38px;
-            height: 38px;
-            font-size: 15px;
-        }
-
-    .sidebar-user-name {
-        color: #fff;
-        font-size: 14px;
-        font-weight: 700;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-        max-width: 150px;
-    }
-
-    .sidebar-user-role {
-        color: #94a3b8;
-        font-size: 12px;
-    }
-
-    .logout-form {
-        margin: 0;
-    }
-
-    .logout-btn {
-        width: 100%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 9px;
-        border: 1px solid rgba(255,255,255,0.10);
-        background: transparent;
-        color: #cbd5e1;
-        padding: 10px 14px;
-        border-radius: 12px;
-        font-size: 13px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: .18s;
-    }
-
-        .logout-btn:hover {
-            background: rgba(239,68,68,0.14);
-            border-color: rgba(239,68,68,0.35);
-            color: #fecaca;
-        }
-
-    .sidebar-backdrop {
-        display: none;
-    }
-
     .main {
-        margin-left: var(--sw-sidebar);
-        width: calc(100% - var(--sw-sidebar));
         padding: 26px 32px 60px;
     }
 
@@ -2018,23 +1839,6 @@
     }
 
     @@media (max-width: 900px) {
-        .sidebar {
-            transform: translateX(-100%);
-        }
-
-            .sidebar.open {
-                transform: translateX(0);
-                box-shadow: 20px 0 50px rgba(15,23,42,0.30);
-            }
-
-        .sidebar-backdrop.open {
-            display: block;
-            position: fixed;
-            inset: 0;
-            z-index: 999;
-            background: rgba(15,23,42,0.45);
-        }
-
         .main {
             margin-left: 0;
             width: 100%;
@@ -2117,106 +1921,6 @@
 
 <div class="dashboard-layout">
 
-    <aside class="sidebar" id="dbSidebar">
-
-        <a asp-controller="Home"
-           asp-action="Dashboard"
-           class="sidebar-brand">
-            <span class="brand-mark">S</span>
-            <span><span class="brand-swap">Swap</span><span class="brand-ster">ster</span></span>
-        </a>
-
-        <div class="menu-label">Menu</div>
-
-        <nav class="sidebar-menu">
-
-            <a asp-controller="Home"
-               asp-action="Dashboard"
-               class="menu-link active">
-                @Icon("home") Home
-            </a>
-
-            <a asp-controller="Skill"
-               asp-action="Index"
-               class="menu-link">
-                @Icon("explore") Explore Skills
-            </a>
-
-            <a asp-controller="SkillRequest"
-               asp-action="MyExchanges"
-               class="menu-link">
-                @Icon("swap") My Exchanges
-                @if ((Model?.IncomingRequests ?? 0) > 0)
-                {
-                    <span class="menu-badge">@Model!.IncomingRequests</span>
-                }
-            </a>
-
-            <a asp-controller="Chat"
-               asp-action="Index"
-               class="menu-link">
-                @Icon("message") Messages
-            </a>
-
-            <a href="#recommended"
-               class="menu-link">
-                @Icon("star") Recommended
-            </a>
-
-        </nav>
-
-        <div class="menu-label">Account</div>
-
-        <nav class="sidebar-menu">
-
-            <a asp-controller="Account"
-               asp-action="MyAccount"
-               class="menu-link">
-                @Icon("user") My Profile
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Settings"
-               class="menu-link">
-                @Icon("settings") Settings
-            </a>
-
-        </nav>
-
-        <div class="sidebar-footer">
-
-            <a asp-controller="Account"
-               asp-action="MyAccount"
-               class="sidebar-user">
-
-                <div class="avatar-sm">@userInitial</div>
-
-                <div>
-                    <div class="sidebar-user-name">@userName</div>
-                    <div class="sidebar-user-role">Swapster Member</div>
-                </div>
-
-            </a>
-
-            <form asp-controller="Account"
-                  asp-action="Logout"
-                  method="post"
-                  class="logout-form">
-
-                <button type="submit"
-                        class="logout-btn">
-                    @Icon("logout") Logout
-                </button>
-
-            </form>
-
-        </div>
-
-    </aside>
-
-    <div class="sidebar-backdrop"
-         id="dbSidebarBackdrop"
-         onclick="toggleSidebar(false)"></div>
 
 
 
@@ -2234,7 +1938,7 @@
                     <div class="greeting">
                         <h1>
                             <span id="dbGreeting">Welcome back</span>,
-                            @userName 
+                            @userName
                         </h1>
                         <p id="dbToday">Here's what's happening on Swapster today.</p>
                     </div>
@@ -3166,7 +2870,7 @@
 <div id="chatBox">
 
     <div id="chatHeader">
-        Swapster Assistant 
+        Swapster Assistant
     </div>
 
     <div id="chatMessages"></div>
@@ -3188,17 +2892,6 @@
 
 
 <script>
-    function toggleSidebar(open) {
-        const sidebar = document.getElementById("dbSidebar");
-        const backdrop = document.getElementById("dbSidebarBackdrop");
-
-        if (!sidebar || !backdrop)
-            return;
-
-        sidebar.classList.toggle("open", open);
-        backdrop.classList.toggle("open", open);
-    }
-
     (function () {
         const hour = new Date().getHours();
         const greeting =
@@ -3219,9 +2912,6 @@
                     year: "numeric"
                 }) + " · Here's what's happening on Swapster.";
         }
-
-        document.querySelectorAll('#dbSidebar a[href^="#"]').forEach(link =>
-            link.addEventListener("click", () => toggleSidebar(false)));
     })();
 </script>
 

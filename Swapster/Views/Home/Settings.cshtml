@@ -3,6 +3,7 @@
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
     ViewData["BodyClass"] = "dashboard-page";
+    ViewData["ActiveNav"] = "settings";
 
     bool isEmailVerified =
         ViewBag.IsEmailVerified is bool verified &&
@@ -17,109 +18,24 @@
     body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f6f8ff;
+        background: #f4f6fb;
         color: #111827;
     }
 
     .dashboard-layout {
         min-height: 100vh;
         display: flex;
-        background: radial-gradient( circle at top left, rgba(104, 124, 255, 0.16), transparent 35% ), radial-gradient( circle at bottom right, rgba(255, 100, 170, 0.14), transparent 35% ), #f6f8ff;
+        background: #f4f6fb;
     }
-
-    /* ================= SIDEBAR ================= */
-
-    .sidebar {
-        width: 260px;
-        min-height: 100vh;
-        background: linear-gradient(180deg, #111827, #1f1f3a);
-        color: white;
-        padding: 26px 20px;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1000;
-        overflow-y: auto;
-        box-shadow: 18px 0 45px rgba(17, 24, 39, 0.18);
-    }
-
-    .sidebar-brand {
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        font-size: 30px;
-        font-weight: 900;
-        margin-bottom: 34px;
-        letter-spacing: -1px;
-        transition: 0.25s;
-    }
-
-        .sidebar-brand:hover {
-            transform: translateY(-2px);
-        }
-
-    .brand-swap {
-        color: #d9573b;
-    }
-
-    .brand-ster {
-        color: #6674ff;
-    }
-
-    .sidebar-menu {
-        display: grid;
-        gap: 8px;
-    }
-
-    .menu-link {
-        display: flex;
-        align-items: center;
-        color: #d1d5db;
-        padding: 13px 14px;
-        border-radius: 16px;
-        text-decoration: none;
-        font-weight: 650;
-        transition: 0.25s;
-    }
-
-        .menu-link:hover,
-        .menu-link.active {
-            background: linear-gradient(135deg, #6674ff, #ff64aa);
-            color: white;
-            transform: translateX(4px);
-            box-shadow: 0 12px 25px rgba(102, 116, 255, 0.22);
-        }
-
-    .sidebar-logout-form {
-        margin-top: 20px;
-    }
-
-    .sidebar-logout-btn {
-        width: 100%;
-        border: 1px solid rgba(255, 255, 255, 0.15);
-        background: rgba(255, 255, 255, 0.08);
-        color: white;
-        padding: 12px 14px;
-        border-radius: 16px;
-        font-weight: 750;
-        transition: 0.25s;
-        cursor: pointer;
-    }
-
-        .sidebar-logout-btn:hover {
-            background: rgba(255, 100, 170, 0.22);
-        }
 
     /* ================= MAIN ================= */
 
     .main {
-        margin-left: 260px;
-        width: calc(100% - 260px);
         padding: 30px;
     }
 
     .settings-hero {
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
+        background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
         color: white;
         border-radius: 32px;
         padding: 32px;
@@ -284,7 +200,7 @@
     .setting-btn {
         border: none;
         outline: none;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
+        background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
         color: white;
         padding: 10px 15px;
         border-radius: 30px;
@@ -309,7 +225,7 @@
     }
 
         .outline-btn:hover {
-            background: #f6f8ff;
+            background: #f4f6fb;
             color: #6674ff;
         }
 
@@ -367,16 +283,7 @@
             display: block;
         }
 
-        .sidebar {
-            position: relative;
-            width: 100%;
-            min-height: auto;
-            border-radius: 0 0 28px 28px;
-        }
-
         .main {
-            width: 100%;
-            margin-left: 0;
             padding: 22px;
         }
 
@@ -401,66 +308,6 @@
 
 <div class="dashboard-layout">
 
-    <!-- ================= SIDEBAR ================= -->
-
-    <aside class="sidebar">
-
-        <a asp-controller="Home"
-           asp-action="Dashboard"
-           class="sidebar-brand">
-
-            <span class="brand-swap">Swap</span><span class="brand-ster">ster</span>
-        </a>
-
-        <div class="sidebar-menu">
-
-            <a asp-controller="Home"
-               asp-action="Dashboard"
-               class="menu-link">
-                Dashboard
-            </a>
-
-            <a asp-controller="Skill"
-               asp-action="Index"
-               class="menu-link">
-                Explore Skills
-            </a>
-
-            <a asp-controller="SkillRequest"
-               asp-action="MyExchanges"
-               class="menu-link">
-                My Exchanges
-            </a>
-
-            <a asp-controller="Account"
-               asp-action="MyAccount"
-               class="menu-link">
-                My Account
-            </a>
-
-            <a asp-controller="Home"
-               asp-action="Settings"
-               class="menu-link active">
-                Settings
-            </a>
-
-        </div>
-
-        <form asp-controller="Account"
-              asp-action="Logout"
-              method="post"
-              class="sidebar-logout-form">
-
-            @Html.AntiForgeryToken()
-
-            <button type="submit"
-                    class="sidebar-logout-btn">
-                Logout
-            </button>
-
-        </form>
-
-    </aside>
 
     <!-- ================= MAIN ================= -->
 

@@ -5,6 +5,26 @@
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
     ViewData["BodyClass"] = "admin-dashboard-page";
+    ViewData["AdminNav"] = "dashboard";
+
+    int totalExchanges =
+        (Model?.PendingRequests ?? 0) +
+        (Model?.ActiveSwaps ?? 0) +
+        (Model?.CompletedSwaps ?? 0) +
+        (Model?.RejectedRequests ?? 0);
+
+    int completionRate = totalExchanges == 0
+        ? 0
+        : (int)Math.Round((Model?.CompletedSwaps ?? 0) * 100.0 / totalExchanges);
+
+    string StatusClass(string? status) => status switch
+    {
+        "Pending" => "badge badge-amber",
+        "Accepted" => "badge badge-blue",
+        "Completed" => "badge badge-green",
+        "Rejected" => "badge badge-red",
+        _ => "badge"
+    };
 }
 
 <style>
@@ -19,126 +39,25 @@
         color: #111827;
     }
 
-    .dashboard-layout {
-        min-height: 100vh;
-        display: flex;
-        background: #f4f6fb;
+    .admin-main {
+        padding: 28px 32px 60px;
     }
 
-    /* ================= SIDEBAR ================= */
-
-    .sidebar {
-        width: 250px;
-        min-height: 100vh;
-        background: linear-gradient(180deg, #0f172a, #1e293b);
-        color: white;
-        padding: 28px 20px;
-        position: fixed;
-        top: 0;
-        left: 0;
-        z-index: 1000;
-        overflow-y: auto;
-        box-shadow: 12px 0 30px rgba(15, 23, 42, 0.14);
-    }
-
-    .sidebar-brand {
-        text-decoration: none;
-        display: inline-flex;
-        align-items: center;
-        font-size: 26px;
-        font-weight: 900;
-        margin-bottom: 36px;
-        letter-spacing: -1px;
-    }
-
-        .sidebar-brand .brand-swap {
-            color: #ff64aa;
-        }
-
-        .sidebar-brand .brand-ster {
-            color: #6674ff;
-        }
-
-    .sidebar-badge {
-        font-size: 10px;
-        background: #475569;
-        color: white;
-        padding: 4px 8px;
-        border-radius: 8px;
-        margin-left: 8px;
-        text-transform: uppercase;
-        font-weight: 800;
-        letter-spacing: .5px;
-    }
-
-    .sidebar-menu {
-        display: grid;
-        gap: 8px;
-    }
-
-    .sidebar a.menu-link {
-        display: flex;
-        align-items: center;
-        color: #cbd5e1;
-        padding: 13px 14px;
-        border-radius: 12px;
-        text-decoration: none;
-        font-weight: 650;
-        transition: 0.2s;
-    }
-
-        .sidebar a.menu-link:hover,
-        .sidebar a.active {
-            background: rgba(255,255,255,0.10);
-            color: white;
-            transform: translateX(3px);
-        }
-
-    .logout-form {
-        margin-top: 32px;
-    }
-
-    .logout-btn {
-        width: 100%;
-        border: 1px solid rgba(255,255,255,0.12);
-        background: rgba(255,255,255,0.05);
-        color: white;
-        padding: 12px 14px;
-        border-radius: 12px;
-        font-weight: 700;
-        cursor: pointer;
-        transition: 0.2s;
-    }
-
-        .logout-btn:hover {
-            background: rgba(239,68,68,0.18);
-            border-color: rgba(239,68,68,0.45);
-        }
-
-    /* ================= MAIN ================= */
-
-    .main {
-        margin-left: 250px;
-        width: calc(100% - 250px);
-        padding: 32px;
-    }
+    /* ================= TOP BAR ================= */
 
     .topbar {
-        background: white;
-        border: 1px solid #e5e7eb;
-        border-radius: 20px;
-        padding: 20px 24px;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        box-shadow: 0 10px 28px rgba(15,23,42,0.05);
-        margin-bottom: 28px;
+        gap: 16px;
+        margin-bottom: 24px;
     }
 
     .topbar-title h2 {
         margin: 0;
         font-size: 26px;
         font-weight: 900;
+        letter-spacing: -0.5px;
     }
 
     .topbar-title p {
@@ -157,6 +76,7 @@
         color: #047857;
         padding: 9px 14px;
         border-radius: 20px;
+        white-space: nowrap;
     }
 
     .status-pulse {
@@ -168,160 +88,210 @@
 
     /* ================= STATS ================= */
 
-    .stats-grid {
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
-        margin-bottom: 28px;
-    }
-
-    .stat-card {
-        background: white;
-        padding: 22px;
-        border-radius: 18px;
-        border: 1px solid #e5e7eb;
-        box-shadow: 0 10px 28px rgba(15,23,42,0.05);
-        min-height: 145px;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-    }
-
-    .stat-label {
+    .section-title {
+        margin: 0 0 12px;
         font-size: 12px;
         font-weight: 800;
         color: #64748b;
         text-transform: uppercase;
-        letter-spacing: .5px;
+        letter-spacing: .8px;
+    }
+
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        margin-bottom: 26px;
+    }
+
+    .stat-card {
+        background: #fff;
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid #e8eaf2;
+        box-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px rgba(17,24,39,0.05);
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        transition: transform .18s, box-shadow .18s;
+    }
+
+    a.stat-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 28px rgba(102,116,255,0.14);
+        color: inherit;
+    }
+
+    .stat-label {
+        font-size: 13px;
+        font-weight: 700;
+        color: #6b7280;
         margin-bottom: 10px;
     }
 
     .stat-card h3 {
         margin: 0;
-        font-size: 31px;
+        font-size: 30px;
         font-weight: 900;
         color: #111827;
     }
 
     .stat-card p {
-        margin: 7px 0 0;
-        color: #6b7280;
+        margin: 6px 0 0;
+        color: #9ca3af;
         font-size: 12px;
         font-weight: 600;
-        line-height: 1.5;
     }
 
-    /* ================= ACTIONS ================= */
+    .stat-card.warn h3 {
+        color: #d9573b;
+    }
 
-    .quick-actions-panel {
-        background: white;
-        border-radius: 20px;
-        border: 1px solid #e5e7eb;
-        padding: 24px;
-        box-shadow: 0 10px 28px rgba(15,23,42,0.05);
+    .progress {
+        height: 6px;
+        border-radius: 999px;
+        background: #eef0ff;
+        margin-top: 12px;
+        overflow: hidden;
+    }
+
+        .progress span {
+            display: block;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
+        }
+
+    /* ================= ACTIVITY ================= */
+
+    .activity-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .panel {
+        background: #fff;
+        border-radius: 18px;
+        border: 1px solid #e8eaf2;
+        box-shadow: 0 1px 2px rgba(17,24,39,0.04), 0 8px 24px rgba(17,24,39,0.05);
+        padding: 20px 22px;
     }
 
     .panel-header {
-        margin-bottom: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 12px;
     }
 
         .panel-header h3 {
-            margin: 0 0 6px;
-            font-size: 20px;
-            font-weight: 900;
-        }
-
-        .panel-header p {
             margin: 0;
-            font-size: 14px;
-            color: #6b7280;
+            font-size: 17px;
+            font-weight: 850;
         }
 
-    .actions-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-    }
+        .panel-header a {
+            font-size: 13px;
+            font-weight: 700;
+            color: #6674ff;
+            text-decoration: none;
+        }
 
-    .action-route-card {
+    .row-item {
         display: flex;
-        flex-direction: column;
+        align-items: center;
         justify-content: space-between;
-        min-height: 170px;
-        padding: 20px;
-        border: 1px solid #e5e7eb;
-        background: #f8fafc;
-        border-radius: 16px;
-        text-decoration: none;
-        color: inherit;
-        transition: 0.2s;
+        gap: 12px;
+        padding: 12px 0;
+        border-top: 1px solid #f0f1f6;
     }
 
-        .action-route-card:hover {
-            transform: translateY(-3px);
-            background: white;
-            border-color: #6674ff;
-            box-shadow: 0 10px 24px rgba(102,116,255,0.10);
+        .row-item:first-of-type {
+            border-top: none;
         }
 
-    .card-meta h4 {
-        margin: 0 0 8px;
-        font-size: 17px;
-        font-weight: 850;
-        color: #111827;
+    .row-main {
+        min-width: 0;
     }
 
-    .card-meta p {
-        margin: 0;
-        font-size: 13px;
-        color: #6b7280;
-        line-height: 1.6;
-    }
+        .row-main a,
+        .row-main strong {
+            font-size: 14px;
+            font-weight: 750;
+            color: #111827;
+            text-decoration: none;
+        }
 
-    .card-arrow {
-        margin-top: 16px;
+            .row-main a:hover {
+                color: #6674ff;
+            }
+
+        .row-main div {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 3px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+    .badge {
+        flex-shrink: 0;
+        font-size: 11px;
         font-weight: 800;
-        color: #6674ff;
+        padding: 5px 10px;
+        border-radius: 999px;
+        background: #f1f5f9;
+        color: #475569;
+    }
+
+    .badge-green {
+        background: #e8f8f1;
+        color: #047857;
+    }
+
+    .badge-amber {
+        background: #fef5e4;
+        color: #b45309;
+    }
+
+    .badge-blue {
+        background: #eef0ff;
+        color: #4f5bd5;
+    }
+
+    .badge-red {
+        background: #fdecec;
+        color: #b91c1c;
+    }
+
+    .empty {
+        color: #9ca3af;
         font-size: 13px;
+        padding: 14px 0 4px;
     }
 
     @@media (max-width: 1200px) {
         .stats-grid {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(2, 1fr);
         }
     }
 
     @@media (max-width: 900px) {
-        .stats-grid {
-            grid-template-columns: repeat(2, 1fr);
-        }
-
-        .actions-grid {
+        .activity-grid {
             grid-template-columns: 1fr;
         }
     }
 
-    @@media (max-width: 768px) {
-        .dashboard-layout {
-            display: block;
-        }
-
-        .sidebar {
-            position: relative;
-            width: 100%;
-            min-height: auto;
-        }
-
-        .main {
-            width: 100%;
-            margin-left: 0;
-            padding: 18px;
+    @@media (max-width: 640px) {
+        .admin-main {
+            padding: 20px 16px 40px;
         }
 
         .topbar {
             flex-direction: column;
             align-items: flex-start;
-            gap: 14px;
         }
 
         .stats-grid {
@@ -330,274 +300,178 @@
     }
 </style>
 
-<div class="dashboard-layout">
+<div class="admin-main">
 
-    <aside class="sidebar">
+    <div class="topbar">
 
-        <a asp-controller="Home"
-           asp-action="Index"
-           class="sidebar-brand">
+        <div class="topbar-title">
 
-            <span class="brand-swap">Swap</span>
-            <span class="brand-ster">ster</span>
+            <h2>Admin Dashboard</h2>
 
-            <span class="sidebar-badge">
-                Admin
-            </span>
+            <p>
+                Welcome back,
+                @(Model?.AdminName ?? "Administrator").
+                Here is what is happening on Swapster.
+            </p>
 
+        </div>
+
+        <div class="system-status">
+            <div class="status-pulse"></div>
+            System Operational
+        </div>
+
+    </div>
+
+
+    <h4 class="section-title">Users and Content</h4>
+
+    <section class="stats-grid">
+
+        <a asp-controller="Admin" asp-action="Users" class="stat-card">
+            <div class="stat-label">Total Users</div>
+            <h3>@Model?.TotalUsers</h3>
+            <p>@Model?.NewUsersThisWeek joined in the last 7 days</p>
         </a>
 
-        <div class="sidebar-menu">
+        <a asp-controller="Admin" asp-action="Users" class="stat-card @((Model?.BlockedUsers ?? 0) > 0 ? "warn" : "")">
+            <div class="stat-label">Blocked Users</div>
+            <h3>@Model?.BlockedUsers</h3>
+            <p>Accounts blocked by an administrator</p>
+        </a>
 
-            <a asp-controller="Home"
-               asp-action="AdminDashboard"
-               class="menu-link active">
-                Dashboard
-            </a>
+        <a asp-controller="Admin" asp-action="Users" class="stat-card">
+            <div class="stat-label">Unverified Emails</div>
+            <h3>@Model?.UnverifiedUsers</h3>
+            <p>Users who have not verified their email</p>
+        </a>
 
-            <a asp-controller="Admin"
-               asp-action="Users"
-               class="menu-link">
-                User Management
-            </a>
+        <a asp-controller="Admin" asp-action="Skills" class="stat-card">
+            <div class="stat-label">Skills and Posts</div>
+            <h3>@Model?.TotalSkills</h3>
+            <p>Offered skills · @Model?.TotalPosts community posts</p>
+        </a>
 
-            <a asp-controller="Admin"
-               asp-action="Skills"
-               class="menu-link">
-                Skill Management
-            </a>
-
-            <a asp-controller="Admin"
-               asp-action="Exchanges"
-               class="menu-link">
-                Exchange Management
-            </a>
-
-        </div>
-
-        <form asp-controller="Account"
-              asp-action="Logout"
-              method="post"
-              class="logout-form">
-
-            <button type="submit"
-                    class="logout-btn">
-                Sign Out
-            </button>
-
-        </form>
-
-    </aside>
+    </section>
 
 
-    <main class="main">
+    <h4 class="section-title">Exchanges</h4>
 
-        <div class="topbar">
+    <section class="stats-grid">
 
-            <div class="topbar-title">
+        <a asp-controller="Admin" asp-action="Exchanges" class="stat-card @((Model?.PendingRequests ?? 0) > 0 ? "warn" : "")">
+            <div class="stat-label">Pending Requests</div>
+            <h3>@Model?.PendingRequests</h3>
+            <p>Waiting for the receiver to respond</p>
+        </a>
 
-                <h2>Admin Dashboard</h2>
+        <a asp-controller="Admin" asp-action="Exchanges" class="stat-card">
+            <div class="stat-label">Active Exchanges</div>
+            <h3>@Model?.ActiveSwaps</h3>
+            <p>Accepted and in progress</p>
+        </a>
 
-                <p>
-                    Welcome back,
-                    @(Model?.AdminName ?? "Administrator").
-                    Monitor Swapster platform activity.
-                </p>
+        <a asp-controller="Admin" asp-action="Exchanges" class="stat-card">
+            <div class="stat-label">Rejected Requests</div>
+            <h3>@Model?.RejectedRequests</h3>
+            <p>Declined by the receiver</p>
+        </a>
 
-            </div>
+        <a asp-controller="Admin" asp-action="Exchanges" class="stat-card">
+            <div class="stat-label">Completed Exchanges</div>
+            <h3>@Model?.CompletedSwaps</h3>
+            <p>@completionRate% of all @totalExchanges requests</p>
+            <div class="progress"><span style="width:@(completionRate)%"></span></div>
+        </a>
 
-            <div class="system-status">
-
-                <div class="status-pulse"></div>
-
-                System Operational
-
-            </div>
-
-        </div>
-
-
-        <section class="stats-grid">
-
-            <div class="stat-card">
-
-                <div class="stat-label">
-                    Users
-                </div>
-
-                <h3>
-                    @Model?.TotalUsers
-                </h3>
-
-                <p>
-                    Total registered accounts
-                </p>
-
-            </div>
+    </section>
 
 
-            <div class="stat-card">
+    <section class="activity-grid">
 
-                <div class="stat-label">
-                    Skills
-                </div>
-
-                <h3>
-                    @Model?.TotalSkills
-                </h3>
-
-                <p>
-                    Total offered skills
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-label">
-                    Active Exchanges
-                </div>
-
-                <h3>
-                    @Model?.ActiveSwaps
-                </h3>
-
-                <p>
-                    Accepted exchanges currently in progress
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-label">
-                    Completed Exchanges
-                </div>
-
-                <h3>
-                    @Model?.CompletedSwaps
-                </h3>
-
-                <p>
-                    Exchanges confirmed complete by both users
-                </p>
-
-            </div>
-
-
-            <div class="stat-card">
-
-                <div class="stat-label">
-                    Pending Requests
-                </div>
-
-                <h3>
-                    @Model?.PendingRequests
-                </h3>
-
-                <p>
-                    Exchange requests awaiting response
-                </p>
-
-            </div>
-
-        </section>
-
-
-        <section class="quick-actions-panel">
+        <div class="panel">
 
             <div class="panel-header">
-
-                <h3>
-                    Management Sections
-                </h3>
-
-                <p>
-                    Access the main administrative areas of the Swapster platform.
-                </p>
-
+                <h3>Recent Registrations</h3>
+                <a asp-controller="Admin" asp-action="Users">View all users →</a>
             </div>
 
+            @if (Model?.RecentUsers != null && Model.RecentUsers.Any())
+            {
+                foreach (var user in Model.RecentUsers)
+                {
+                    <div class="row-item">
 
-            <div class="actions-grid">
+                        <div class="row-main">
+                            <a asp-controller="Admin"
+                               asp-action="UserDetails"
+                               asp-route-id="@user.UserId">
+                                @user.Username
+                            </a>
+                            <div>@user.Email · joined @user.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")</div>
+                        </div>
 
-                <a asp-controller="Admin"
-                   asp-action="Users"
-                   class="action-route-card">
-
-                    <div class="card-meta">
-
-                        <h4>
-                            User Management
-                        </h4>
-
-                        <p>
-                            Review registered users, account information
-                            and access levels.
-                        </p>
-
-                    </div>
-
-                    <div class="card-arrow">
-                        Open User Management →
-                    </div>
-
-                </a>
-
-
-                <a asp-controller="Admin"
-                   asp-action="Skills"
-                   class="action-route-card">
-
-                    <div class="card-meta">
-
-                        <h4>
-                            Skill Management
-                        </h4>
-
-                        <p>
-                            Review offered and wanted skills,
-                            proficiency levels and associated users.
-                        </p>
+                        @if (user.IsBlocked)
+                        {
+                            <span class="badge badge-red">Blocked</span>
+                        }
+                        else if (user.AccessLevel == 1)
+                        {
+                            <span class="badge badge-blue">Admin</span>
+                        }
+                        else if (!user.IsEmailVerified)
+                        {
+                            <span class="badge badge-amber">Unverified</span>
+                        }
+                        else
+                        {
+                            <span class="badge badge-green">Active</span>
+                        }
 
                     </div>
+                }
+            }
+            else
+            {
+                <div class="empty">No users have registered yet.</div>
+            }
 
-                    <div class="card-arrow">
-                        Open Skill Management →
-                    </div>
-
-                </a>
+        </div>
 
 
-                <a asp-controller="Admin"
-                   asp-action="Exchanges"
-                   class="action-route-card">
+        <div class="panel">
 
-                    <div class="card-meta">
-
-                        <h4>
-                            Exchange Management
-                        </h4>
-
-                        <p>
-                            Monitor pending, active, rejected and completed
-                            skill exchanges.
-                        </p>
-
-                    </div>
-
-                    <div class="card-arrow">
-                        Open Exchange Management →
-                    </div>
-
-                </a>
-
+            <div class="panel-header">
+                <h3>Recent Exchanges</h3>
+                <a asp-controller="Admin" asp-action="Exchanges">View all exchanges →</a>
             </div>
 
-        </section>
+            @if (Model?.RecentExchanges != null && Model.RecentExchanges.Any())
+            {
+                foreach (var request in Model.RecentExchanges)
+                {
+                    <div class="row-item">
 
-    </main>
+                        <div class="row-main">
+                            <strong>@(request.Skill?.SkillName ?? "Skill")</strong>
+                            <div>
+                                @(request.Sender?.Username ?? "User") → @(request.Receiver?.Username ?? "User")
+                                · @request.CreatedAt.ToLocalTime().ToString("dd MMM yyyy")
+                            </div>
+                        </div>
+
+                        <span class="@StatusClass(request.Status)">@request.Status</span>
+
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="empty">No exchange requests yet.</div>
+            }
+
+        </div>
+
+    </section>
 
 </div>

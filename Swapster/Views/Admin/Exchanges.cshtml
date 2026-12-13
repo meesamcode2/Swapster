@@ -4,6 +4,7 @@
     ViewData["Title"] = "Exchange Management";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
+    ViewData["AdminNav"] = "exchanges";
 }
 
 <style>
@@ -14,14 +15,14 @@
     body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f6f8ff;
+        background: #f4f6fb;
         color: #111827;
     }
 
     .admin-page {
         min-height: 100vh;
         padding: 35px;
-        background: radial-gradient( circle at top left, rgba(102, 116, 255, 0.10), transparent 35% ), #f6f8ff;
+        background: #f4f6fb;
     }
 
     .page-header {
@@ -176,13 +177,6 @@
 
         </div>
 
-        <a asp-controller="Home"
-           asp-action="AdminDashboard"
-           class="back-btn">
-
-            ← Dashboard
-
-        </a>
 
     </div>
 

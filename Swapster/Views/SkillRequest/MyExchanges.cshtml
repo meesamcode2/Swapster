@@ -4,6 +4,7 @@
     ViewData["Title"] = "My Exchanges";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
+    ViewData["ActiveNav"] = "exchanges";
 
     int currentUserId =
         Context.Session.GetInt32("UserId") ?? 0;
@@ -357,11 +358,6 @@
             </p>
         </div>
 
-        <a asp-controller="Home"
-           asp-action="Dashboard"
-           class="back-btn">
-            Back to Home
-        </a>
 
     </div>
 
@@ -511,7 +507,7 @@
 
                                 <button type="submit"
                                         class="action-btn accept-btn">
-                                         Accept
+                                    Accept
                                 </button>
 
                             </form>

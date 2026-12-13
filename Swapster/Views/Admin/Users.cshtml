@@ -5,6 +5,7 @@
     ViewData["Title"] = "User Management";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
+    ViewData["AdminNav"] = "users";
 
     var deactivatedUserIds =
         ViewBag.DeactivatedUserIds as HashSet<int>
@@ -33,14 +34,14 @@
     body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f6f8ff;
+        background: #f4f6fb;
         color: #111827;
     }
 
     .admin-page {
         min-height: 100vh;
         padding: 35px;
-        background: radial-gradient( circle at top left, rgba(102,116,255,.10), transparent 35% ), #f6f8ff;
+        background: #f4f6fb;
     }
 
     .page-header {
@@ -389,11 +390,6 @@
             </p>
         </div>
 
-        <a asp-controller="Admin"
-           asp-action="Dashboard"
-           class="back-btn">
-            ← Dashboard
-        </a>
 
     </div>
 
@@ -648,10 +644,10 @@
 
                                                 <button type="submit"
                                                         class="action-btn @(isDeactivated
-                                                                                                                                                ? "reactivate-btn"
-                                                                                                                                                : user.IsBlocked
-                                                                                                                                                ? "unblock-btn"
-                                                                                                                                                : "block-btn")">
+                                                                                                                                                                                                        ? "reactivate-btn"
+                                                                                                                                                                                                        : user.IsBlocked
+                                                                                                                                                                                                        ? "unblock-btn"
+                                                                                                                                                                                                        : "block-btn")">
 
                                                     @(isDeactivated
                                                                                         ? "Reactivate"

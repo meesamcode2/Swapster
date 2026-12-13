@@ -1,0 +1,147 @@
+﻿@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Html
+@using Microsoft.EntityFrameworkCore
+@inject Swapster.Data.ApplicationDbContext AdminSidebarDb
+
+@functions {
+    private static HtmlString AdminIcon(string name)
+    {
+        string paths = name switch
+        {
+            "dashboard" => "<rect x=\"3\" y=\"3\" width=\"7\" height=\"8\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"5\" rx=\"1.5\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"9\" rx=\"1.5\"/><rect x=\"3\" y=\"15\" width=\"7\" height=\"6\" rx=\"1.5\"/>",
+            "users" => "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20a6.5 6.5 0 0 1 13 0\"/><path d=\"M16 4.5a3.5 3.5 0 0 1 0 7\"/><path d=\"M18 14.5a6.5 6.5 0 0 1 3.5 5.5\"/>",
+            "skills" => "<path d=\"M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z\"/><path d=\"M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5\"/>",
+            "swap" => "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"m17 20 4-4-4-4\"/><path d=\"M21 16H7\"/>",
+            "logout" => "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>",
+            "menu" => "<path d=\"M3 6h18M3 12h18M3 18h18\"/>",
+            _ => ""
+        };
+
+        return new HtmlString(
+            "<svg class=\"sw-side-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">" + paths + "</svg>");
+    }
+}
+
+@{
+    string adminNav = ViewData["AdminNav"] as string ?? "";
+
+    string adminName = Context.Session.GetString("Username") ?? "";
+    if (string.IsNullOrWhiteSpace(adminName))
+    {
+        adminName = "Administrator";
+    }
+
+    string adminInitial = adminName.Trim().Substring(0, 1).ToUpper();
+
+    int pendingExchanges = AdminSidebarDb.SkillRequests
+        .AsNoTracking()
+        .Count(request => request.Status == "Pending");
+
+    string AdminLinkClass(string key) => key == adminNav ? "sw-side-link active" : "sw-side-link";
+}
+
+<aside class="sw-sidebar" id="swSidebar">
+
+    <a asp-controller="Home"
+       asp-action="AdminDashboard"
+       class="sw-side-brand">
+        <span class="sw-side-mark">S</span>
+        <span><span class="sw-side-swap">Swap</span><span class="sw-side-ster">ster</span></span>
+        <span class="sw-side-tag">Admin</span>
+    </a>
+
+    <div class="sw-side-label">Overview</div>
+
+    <nav class="sw-side-menu">
+
+        <a asp-controller="Home"
+           asp-action="AdminDashboard"
+           class="@AdminLinkClass("dashboard")">
+            @AdminIcon("dashboard") Dashboard
+        </a>
+
+    </nav>
+
+    <div class="sw-side-label">Management</div>
+
+    <nav class="sw-side-menu">
+
+        <a asp-controller="Admin"
+           asp-action="Users"
+           class="@AdminLinkClass("users")">
+            @AdminIcon("users") Users
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Skills"
+           class="@AdminLinkClass("skills")">
+            @AdminIcon("skills") Skills
+        </a>
+
+        <a asp-controller="Admin"
+           asp-action="Exchanges"
+           class="@AdminLinkClass("exchanges")">
+            @AdminIcon("swap") Exchanges
+            @if (pendingExchanges > 0)
+            {
+                <span class="sw-side-badge" title="Pending exchange requests">@pendingExchanges</span>
+            }
+        </a>
+
+    </nav>
+
+    <div class="sw-side-footer">
+
+        <div class="sw-side-user">
+
+            <div class="sw-side-avatar">@adminInitial</div>
+
+            <div>
+                <div class="sw-side-user-name">@adminName</div>
+                <div class="sw-side-user-role">Administrator</div>
+            </div>
+
+        </div>
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post"
+              class="sw-side-logout-form">
+
+            <button type="submit"
+                    class="sw-side-logout">
+                @AdminIcon("logout") Sign Out
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+<div class="sw-side-backdrop"
+     id="swSidebarBackdrop"
+     onclick="toggleSidebar(false)"></div>
+
+<button type="button"
+        class="sw-side-fab"
+        aria-label="Open menu"
+        onclick="toggleSidebar(true)">
+    @AdminIcon("menu")
+</button>
+
+<script>
+    function toggleSidebar(open) {
+        const sidebar = document.getElementById("swSidebar");
+        const backdrop = document.getElementById("swSidebarBackdrop");
+
+        if (!sidebar || !backdrop)
+            return;
+
+        sidebar.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+    }
+
+    document.querySelectorAll('#swSidebar a').forEach(link =>
+        link.addEventListener("click", () => toggleSidebar(false)));
+</script>

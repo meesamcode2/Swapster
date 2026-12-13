@@ -4,6 +4,7 @@
     ViewData["Title"] = "Messages";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
+    ViewData["ActiveNav"] = "messages";
 }
 
 <style>
@@ -76,11 +77,6 @@
     <div class="page-header">
         <h1>Messages</h1>
 
-        <a asp-controller="Home"
-           asp-action="Dashboard"
-           class="back-btn">
-            Back to Dashboard
-        </a>
     </div>
 
     @if (Model != null && Model.Any())

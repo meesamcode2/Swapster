@@ -9,6 +9,7 @@
 
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sidebar.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/Swapster.styles.css" asp-append-version="true" />
 
     <link rel="icon" type="image/svg+xml" href="~/images/swapster.svg" />
@@ -306,19 +307,30 @@
 </head>
 
 @{
-            var bodyClass = ViewData["BodyClass"]?.ToString() ?? "";
-            var hideNavbar = ViewData["HideNavbar"] != null;
+                var bodyClass = ViewData["BodyClass"]?.ToString() ?? "";
+                var hideNavbar = ViewData["HideNavbar"] != null;
 
-            var fullWidth =
-                            ViewData["FullWidth"] != null ||
-                            bodyClass == "auth-page" ||
-                            bodyClass == "landing-page" ||
-                            bodyClass == "dashboard-page" ||
-                            bodyClass == "privacy-page" ||
-                            bodyClass == "terms-page" ||
-                            bodyClass == "skills-page";
+                var fullWidth =
+                                                ViewData["FullWidth"] != null ||
+                                                bodyClass == "auth-page" ||
+                                                bodyClass == "landing-page" ||
+                                                bodyClass == "dashboard-page" ||
+                                                bodyClass == "privacy-page" ||
+                                                bodyClass == "terms-page" ||
+                                                bodyClass == "skills-page";
 
-            var isLoggedIn = Context.Session.GetInt32("UserId") != null;
+                var isLoggedIn = Context.Session.GetInt32("UserId") != null;
+
+                // Pages that set ViewData["ActiveNav"] get the shared user sidebar (Views/Shared/_UserSidebar.cshtml).
+                // Admin pages that set ViewData["AdminNav"] get the shared admin sidebar (Views/Shared/_AdminSidebar.cshtml).
+                var isAdmin = Context.Session.GetInt32("AccessLevel") == 1;
+                var showAdminSidebar = isAdmin && ViewData["AdminNav"] != null;
+                var showSidebar = showAdminSidebar || (isLoggedIn && ViewData["ActiveNav"] != null);
+
+                if (showSidebar)
+                {
+                        hideNavbar = true;
+                }
 }
 
 <body class="@bodyClass">
@@ -400,7 +412,39 @@
         </header>
     }
 
-    @if (fullWidth)
+    @if (showSidebar)
+    {
+        <div class="sw-app">
+
+            @if (showAdminSidebar)
+            {
+                <partial name="_AdminSidebar" />
+            }
+            else
+            {
+                <partial name="_UserSidebar" />
+            }
+
+            <div class="sw-main">
+                @if (fullWidth)
+                {
+                    <main role="main">
+                        @RenderBody()
+                    </main>
+                }
+                else
+                {
+                    <main role="main" class="layout-page-shell">
+                        <div class="layout-container">
+                            @RenderBody()
+                        </div>
+                    </main>
+                }
+            </div>
+
+        </div>
+    }
+    else if (fullWidth)
     {
         <main role="main">
             @RenderBody()

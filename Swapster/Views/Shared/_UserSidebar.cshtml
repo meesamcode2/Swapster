@@ -1,0 +1,194 @@
+﻿@using Microsoft.AspNetCore.Http
+@using Microsoft.AspNetCore.Html
+@using Microsoft.EntityFrameworkCore
+@inject Swapster.Data.ApplicationDbContext SidebarDb
+
+@functions {
+    private static HtmlString SideIcon(string name)
+    {
+        string paths = name switch
+        {
+            "home" => "<path d=\"M3 10.5 12 3l9 7.5\"/><path d=\"M5 9.5V21h14V9.5\"/><path d=\"M10 21v-6h4v6\"/>",
+            "explore" => "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m15.5 8.5-2 5-5 2 2-5z\"/>",
+            "swap" => "<path d=\"M7 4 3 8l4 4\"/><path d=\"M3 8h14\"/><path d=\"m17 20 4-4-4-4\"/><path d=\"M21 16H7\"/>",
+            "message" => "<path d=\"M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z\"/>",
+            "star" => "<path d=\"M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.5 6.7 19.4l1.2-6L3.4 9.3l6-.7z\"/>",
+            "user" => "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4 21a8 8 0 0 1 16 0\"/>",
+            "settings" => "<circle cx=\"12\" cy=\"12\" r=\"3\"/><path d=\"M12 2v3M12 19v3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M2 12h3M19 12h3M4.9 19.1 7 17M17 7l2.1-2.1\"/>",
+            "logout" => "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/><path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/>",
+            "menu" => "<path d=\"M3 6h18M3 12h18M3 18h18\"/>",
+            _ => ""
+        };
+
+        return new HtmlString(
+            "<svg class=\"sw-side-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\">" + paths + "</svg>");
+    }
+}
+
+@{
+    string activeNav = ViewData["ActiveNav"] as string ?? "";
+    bool ownToggle = ViewData["SidebarOwnToggle"] is bool ownToggleValue && ownToggleValue;
+
+    int sidebarUserId = Context.Session.GetInt32("UserId") ?? 0;
+
+    string sidebarUserName = Context.Session.GetString("Username") ?? "";
+    if (string.IsNullOrWhiteSpace(sidebarUserName))
+    {
+        sidebarUserName = "User";
+    }
+
+    int incomingRequests = 0;
+    if (sidebarUserId > 0)
+    {
+        // Read the name from the database so a renamed user sees the new name straight away.
+        string? dbUserName = SidebarDb.Users
+            .AsNoTracking()
+            .Where(user => user.UserId == sidebarUserId)
+            .Select(user => user.Username)
+            .FirstOrDefault();
+
+        if (!string.IsNullOrWhiteSpace(dbUserName))
+        {
+            sidebarUserName = dbUserName;
+        }
+
+        incomingRequests = SidebarDb.SkillRequests
+            .AsNoTracking()
+            .Count(request => request.ReceiverId == sidebarUserId &&
+                              request.Status == "Pending");
+    }
+
+    string sidebarInitial = sidebarUserName.Trim().Substring(0, 1).ToUpper();
+
+    string LinkClass(string key) => key == activeNav ? "sw-side-link active" : "sw-side-link";
+
+    string recommendedUrl = (Url.Action("Dashboard", "Home") ?? "/Home/Dashboard") + "#recommended";
+}
+
+
+<aside class="sw-sidebar" id="swSidebar">
+
+    <a asp-controller="Home"
+       asp-action="Dashboard"
+       class="sw-side-brand">
+        <span class="sw-side-mark">S</span>
+        <span><span class="sw-side-swap">Swap</span><span class="sw-side-ster">ster</span></span>
+    </a>
+
+    <div class="sw-side-label">Menu</div>
+
+    <nav class="sw-side-menu">
+
+        <a asp-controller="Home"
+           asp-action="Dashboard"
+           class="@LinkClass("home")">
+            @SideIcon("home") Home
+        </a>
+
+        <a asp-controller="Skill"
+           asp-action="Index"
+           class="@LinkClass("explore")">
+            @SideIcon("explore") Explore Skills
+        </a>
+
+        <a asp-controller="SkillRequest"
+           asp-action="MyExchanges"
+           class="@LinkClass("exchanges")">
+            @SideIcon("swap") My Exchanges
+            @if (incomingRequests > 0)
+            {
+                <span class="sw-side-badge">@incomingRequests</span>
+            }
+        </a>
+
+        <a asp-controller="Chat"
+           asp-action="Index"
+           class="@LinkClass("messages")">
+            @SideIcon("message") Messages
+        </a>
+
+        <a href="@recommendedUrl"
+           class="@LinkClass("recommended")">
+            @SideIcon("star") Recommended
+        </a>
+
+    </nav>
+
+    <div class="sw-side-label">Account</div>
+
+    <nav class="sw-side-menu">
+
+        <a asp-controller="Account"
+           asp-action="MyAccount"
+           class="@LinkClass("profile")">
+            @SideIcon("user") My Account
+        </a>
+
+        <a asp-controller="Home"
+           asp-action="Settings"
+           class="@LinkClass("settings")">
+            @SideIcon("settings") Settings
+        </a>
+
+    </nav>
+
+    <div class="sw-side-footer">
+
+        <a asp-controller="Account"
+           asp-action="MyAccount"
+           class="sw-side-user">
+
+            <div class="sw-side-avatar">@sidebarInitial</div>
+
+            <div>
+                <div class="sw-side-user-name">@sidebarUserName</div>
+                <div class="sw-side-user-role">Swapster Member</div>
+            </div>
+
+        </a>
+
+        <form asp-controller="Account"
+              asp-action="Logout"
+              method="post"
+              class="sw-side-logout-form">
+
+            <button type="submit"
+                    class="sw-side-logout">
+                @SideIcon("logout") Logout
+            </button>
+
+        </form>
+
+    </div>
+
+</aside>
+
+<div class="sw-side-backdrop"
+     id="swSidebarBackdrop"
+     onclick="toggleSidebar(false)"></div>
+
+@if (!ownToggle)
+{
+    <button type="button"
+            class="sw-side-fab"
+            aria-label="Open menu"
+            onclick="toggleSidebar(true)">
+        @SideIcon("menu")
+    </button>
+}
+
+<script>
+    function toggleSidebar(open) {
+        const sidebar = document.getElementById("swSidebar");
+        const backdrop = document.getElementById("swSidebarBackdrop");
+
+        if (!sidebar || !backdrop)
+            return;
+
+        sidebar.classList.toggle("open", open);
+        backdrop.classList.toggle("open", open);
+    }
+
+    document.querySelectorAll('#swSidebar a').forEach(link =>
+        link.addEventListener("click", () => toggleSidebar(false)));
+</script>

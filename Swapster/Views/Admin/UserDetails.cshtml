@@ -4,6 +4,7 @@
     ViewData["Title"] = "User Details";
     ViewData["HideNavbar"] = true;
     ViewData["FullWidth"] = true;
+    ViewData["AdminNav"] = "users";
 
     bool isCurrentAdmin =
         Model.User.UserId == Model.CurrentAdminId;
@@ -17,7 +18,7 @@
     body {
         margin: 0;
         font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
-        background: #f6f8ff;
+        background: #f4f6fb;
         color: #111827;
     }
 
@@ -114,7 +115,7 @@
         border-radius: 50%;
         display: grid;
         place-items: center;
-        background: linear-gradient(135deg, #6674ff, #ff64aa);
+        background: linear-gradient(110deg, #6674ff 0%, #6674ff 58%, #d9573b 100%);
         color: white;
         font-size: 24px;
         font-weight: 900;

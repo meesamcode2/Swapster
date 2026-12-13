@@ -352,6 +352,8 @@ namespace Swapster.Controllers
                 );
             }
 
+            DateTime weekAgo = DateTime.UtcNow.AddDays(-7);
+
             var model =
                 new AdminDashboardViewModel
                 {
@@ -360,13 +362,44 @@ namespace Swapster.Controllers
                             .GetString("Username")
                         ?? "Administrator",
 
+                    // ----- Users -----
                     TotalUsers =
                         _context.Users.Count(),
 
+                    NewUsersThisWeek =
+                        _context.Users.Count(
+                            user =>
+                                user.CreatedAt >= weekAgo
+                        ),
+
+                    BlockedUsers =
+                        _context.Users.Count(
+                            user =>
+                                user.IsBlocked
+                        ),
+
+                    UnverifiedUsers =
+                        _context.Users.Count(
+                            user =>
+                                !user.IsEmailVerified
+                        ),
+
+                    // ----- Skills and community -----
                     TotalSkills =
                         _context.UserSkills.Count(
                             skill =>
                                 !skill.IsDeleted
+                        ),
+
+                    TotalPosts =
+                        _context.Posts.Count(),
+
+                    // ----- Exchanges -----
+                    PendingRequests =
+                        _context.SkillRequests.Count(
+                            request =>
+                                request.Status ==
+                                "Pending"
                         ),
 
                     ActiveSwaps =
@@ -383,12 +416,36 @@ namespace Swapster.Controllers
                                 "Completed"
                         ),
 
-                    PendingRequests =
+                    RejectedRequests =
                         _context.SkillRequests.Count(
                             request =>
                                 request.Status ==
-                                "Pending"
-                        )
+                                "Rejected"
+                        ),
+
+                    // ----- Recent activity -----
+                    RecentUsers =
+                        _context.Users
+                            .AsNoTracking()
+                            .OrderByDescending(
+                                user =>
+                                    user.CreatedAt
+                            )
+                            .Take(5)
+                            .ToList(),
+
+                    RecentExchanges =
+                        _context.SkillRequests
+                            .AsNoTracking()
+                            .Include(request => request.Sender)
+                            .Include(request => request.Receiver)
+                            .Include(request => request.Skill)
+                            .OrderByDescending(
+                                request =>
+                                    request.CreatedAt
+                            )
+                            .Take(5)
+                            .ToList()
                 };
 
             return View(

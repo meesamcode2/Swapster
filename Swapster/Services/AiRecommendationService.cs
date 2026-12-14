@@ -135,16 +135,10 @@ namespace Swapster.Services
             }
             catch
             {
-                // Dashboard already has a safe database fallback.
-                // If Flask is offline, return no AI IDs so the
-                // controller can continue without crashing.
+                
                 return new List<int>();
             }
         }
-
-        // Sends one chatbot question to the Flask /chat endpoint and
-        // returns its JSON reply as text, or null if the service failed.
-        // Uses the same HttpClient (and base address) as recommendations.
         public async Task<string?> AskChatbotAsync(string message)
         {
             try

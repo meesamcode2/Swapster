@@ -3,64 +3,53 @@
   "WorkspaceRootPath": "C:\\Users\\Meesam\\source\\repos\\Swapster\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\account\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\account\\myaccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.3911.rartemp\\MyAccount.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\communitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\communitycontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.893.rartemp\\CommunityController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.49701.rartemp\\HomeController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.47804.rartemp\\SkillController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\skillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\skillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\accountcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.44264.rartemp\\AccountController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.41685.rartemp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\account\\checkemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\account\\checkemail.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\services\\airecommendationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\services\\airecommendationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.36365.rartemp\\AiRecommendationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\services\\loginattempttracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\services\\loginattempttracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\controllers\\skillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\controllers\\skillcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.36365.rartemp\\AiRecommendationService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.33154.rartemp\\LoginAttemptTracker.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -183,10 +172,6 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.1949.rartemp\\Terms.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.49624.rartemp\\Index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
@@ -201,10 +186,6 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.33930.rartemp\\Login.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\views\\account\\forgotpassword.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.28173.rartemp\\ChatController.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
@@ -223,14 +204,7 @@
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.16328.rartemp\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|solutionrelative:swapster\\services\\emailservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.11593.rartemp\\EmailService.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{F803AD3F-87F0-438D-BA51-BEB13DB127A2}|Swapster\\Swapster.csproj|c:\\users\\meesam\\source\\repos\\swapster\\swapster\\models\\admindashboardviewmodel.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -263,60 +237,8 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 7,
+          "SelectedChildIndex": 4,
           "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "MyAccount.cshtml",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.3911.rartemp\\MyAccount.cshtml",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.3911.rartemp\\MyAccount.cshtml",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.3911.rartemp\\MyAccount.cshtml",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.3911.rartemp\\MyAccount.cshtml",
-              "ViewState": "AgIAAOwEAAAAAAAAAAAowAUFAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T19:00:02.823Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "CommunityController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.893.rartemp\\CommunityController.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.893.rartemp\\CommunityController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.893.rartemp\\CommunityController.cs",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.893.rartemp\\CommunityController.cs",
-              "ViewState": "AgIAAEkDAAAAAAAAAAAAAGADAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:59:32.565Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.49701.rartemp\\HomeController.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.49701.rartemp\\HomeController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.49701.rartemp\\HomeController.cs",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.49701.rartemp\\HomeController.cs",
-              "ViewState": "AgIAALUCAAAAAAAAAAAAAMwCAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:59:20.667Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "SkillController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.47804.rartemp\\SkillController.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.47804.rartemp\\SkillController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.47804.rartemp\\SkillController.cs",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.47804.rartemp\\SkillController.cs",
-              "ViewState": "AgIAAIMDAAAAAAAAAAAAAIkDAAATAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:59:01.681Z",
-              "EditorCaption": ""
-            },
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{cce594b6-0c39-4442-ba28-10c64ac7e89f}"
@@ -327,111 +249,92 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.44264.rartemp\\AccountController.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.44264.rartemp\\AccountController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.44264.rartemp\\AccountController.cs",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.44264.rartemp\\AccountController.cs",
-              "ViewState": "AgIAALYGAAAAAAAAAAAAAM0GAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:58:26.3Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "MyAccount.cshtml",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\MyAccount.cshtml",
-              "RelativeDocumentMoniker": "Swapster\\Views\\Account\\MyAccount.cshtml",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\MyAccount.cshtml",
-              "RelativeToolTip": "Swapster\\Views\\Account\\MyAccount.cshtml",
-              "ViewState": "AgIAAO4EAAAAAAAAAAAAAAUFAAAAAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "CheckEmail.cshtml",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\CheckEmail.cshtml",
+              "RelativeDocumentMoniker": "Swapster\\Views\\Account\\CheckEmail.cshtml",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\CheckEmail.cshtml",
+              "RelativeToolTip": "Swapster\\Views\\Account\\CheckEmail.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA8BAABGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:19:18.662Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 11,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.41685.rartemp\\appsettings.json",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.41685.rartemp\\appsettings.json",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.41685.rartemp\\appsettings.json",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.41685.rartemp\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-13T18:58:00.558Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "CommunityController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\CommunityController.cs",
-              "RelativeDocumentMoniker": "Swapster\\Controllers\\CommunityController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\CommunityController.cs",
-              "RelativeToolTip": "Swapster\\Controllers\\CommunityController.cs",
-              "ViewState": "AgIAAEkDAAAAAAAAAAAAAGADAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:46:56.331Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Program.cs",
-              "RelativeDocumentMoniker": "Swapster\\Program.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Program.cs",
-              "RelativeToolTip": "Swapster\\Program.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAAAD8AAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:57:45.589Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 8,
-              "Title": "AccountController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\AccountController.cs",
-              "RelativeDocumentMoniker": "Swapster\\Controllers\\AccountController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\AccountController.cs",
-              "RelativeToolTip": "Swapster\\Controllers\\AccountController.cs",
-              "ViewState": "AgIAALYGAAAAAAAAAAAAAM0GAAABAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:40:16.85Z",
+              "WhenOpened": "2026-12-14T17:12:01.65Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
               "DocumentIndex": 4,
-              "Title": "HomeController.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\HomeController.cs",
-              "RelativeDocumentMoniker": "Swapster\\Controllers\\HomeController.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\HomeController.cs",
-              "RelativeToolTip": "Swapster\\Controllers\\HomeController.cs",
-              "ViewState": "AgIAALUCAAAAAAAAAAAAAMwCAAABAAAAAAAAAA==",
+              "Title": "EmailService.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\EmailService.cs",
+              "RelativeDocumentMoniker": "Swapster\\Services\\EmailService.cs",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\EmailService.cs",
+              "RelativeToolTip": "Swapster\\Services\\EmailService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:47:12.284Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-14T13:00:27.364Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
-              "ViewState": "AgIAACgAAAAAAAAAAAAAAD8AAAAKAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:57:39.051Z",
-              "EditorCaption": ""
+              "DocumentIndex": 0,
+              "Title": "ForgotPassword.cshtml",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeDocumentMoniker": "Swapster\\Views\\Account\\ForgotPassword.cshtml",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\ForgotPassword.cshtml",
+              "RelativeToolTip": "Swapster\\Views\\Account\\ForgotPassword.cshtml",
+              "ViewState": "AgIAAD4BAAAAAAAAAAAAAAYAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-13T17:41:26.957Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 5,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Swapster\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Swapster\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAP4EAAAAAAAAAAAAABUFAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-12-14T16:45:03.838Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "secrets.json",
+              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
+              "ToolTip": "C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-14T16:34:06.028Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "LoginAttemptTracker.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\LoginAttemptTracker.cs",
+              "RelativeDocumentMoniker": "Swapster\\Services\\LoginAttemptTracker.cs",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\LoginAttemptTracker.cs",
+              "RelativeToolTip": "Swapster\\Services\\LoginAttemptTracker.cs",
+              "ViewState": "AgIAADIAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T18:56:28.566Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "AiRecommendationService.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\AiRecommendationService.cs",
+              "RelativeDocumentMoniker": "Swapster\\Services\\AiRecommendationService.cs",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\AiRecommendationService.cs",
+              "RelativeToolTip": "Swapster\\Services\\AiRecommendationService.cs",
+              "ViewState": "AgIAAKwAAAAAAAAAAAASwLYAAAAMAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T18:57:01.423Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
               "Title": "SkillController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\SkillController.cs",
               "RelativeDocumentMoniker": "Swapster\\Controllers\\SkillController.cs",
@@ -439,25 +342,47 @@
               "RelativeToolTip": "Swapster\\Controllers\\SkillController.cs",
               "ViewState": "AgIAAIMDAAAAAAAAAAAAAJoDAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:47:28.216Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:47:28.216Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
-              "Title": "AiRecommendationService.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\AiRecommendationService.cs",
-              "RelativeDocumentMoniker": "Swapster\\Services\\AiRecommendationService.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\AiRecommendationService.cs",
-              "RelativeToolTip": "Swapster\\Services\\AiRecommendationService.cs",
-              "ViewState": "AgIAAOgAAAAAAAAAAAAcwPsAAAABAAAAAAAAAA==",
+              "DocumentIndex": 11,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
+              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
+              "ToolTip": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
+              "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.39534.rartemp\\Program.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAAD8AAAAKAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:57:01.423Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:57:39.051Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 8,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "Swapster\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "Swapster\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAALUCAAAAAAAAAAAAAMwCAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T18:47:12.284Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Program.cs",
+              "RelativeDocumentMoniker": "Swapster\\Program.cs",
+              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Program.cs",
+              "RelativeToolTip": "Swapster\\Program.cs",
+              "ViewState": "AgIAACgAAAAAAAAAAAAAAD8AAAAKAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-13T18:57:45.589Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
               "Title": "AiRecommendationService.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.36365.rartemp\\AiRecommendationService.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.36365.rartemp\\AiRecommendationService.cs",
@@ -465,8 +390,7 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.36365.rartemp\\AiRecommendationService.cs",
               "ViewState": "AgIAAOQAAAAAAAAAAAAAAPsAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:57:07.3Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:57:07.3Z"
             },
             {
               "$type": "Document",
@@ -478,12 +402,11 @@
               "RelativeToolTip": "Swapster\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABQAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-13T17:38:54.751Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:38:54.751Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 13,
               "Title": "LoginAttemptTracker.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.33154.rartemp\\LoginAttemptTracker.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.33154.rartemp\\LoginAttemptTracker.cs",
@@ -491,25 +414,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.33154.rartemp\\LoginAttemptTracker.cs",
               "ViewState": "AgIAADIAAAAAAAAAAAAAAEkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:56:35.206Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:56:35.206Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
-              "Title": "LoginAttemptTracker.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\LoginAttemptTracker.cs",
-              "RelativeDocumentMoniker": "Swapster\\Services\\LoginAttemptTracker.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\LoginAttemptTracker.cs",
-              "RelativeToolTip": "Swapster\\Services\\LoginAttemptTracker.cs",
-              "ViewState": "AgIAADIAAAAAAAAAAAAAAEkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:56:28.566Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 14,
               "Title": "AiRecommendationService.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.29868.rartemp\\AiRecommendationService.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.29868.rartemp\\AiRecommendationService.cs",
@@ -517,12 +426,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.29868.rartemp\\AiRecommendationService.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABEAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:47:42.337Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:47:42.337Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 15,
               "Title": "SkillController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.27736.rartemp\\SkillController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.27736.rartemp\\SkillController.cs",
@@ -530,12 +438,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.27736.rartemp\\SkillController.cs",
               "ViewState": "AgIAAIMDAAAAAAAAAAAAAJoDAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:47:21.014Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:47:21.014Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 16,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.26369.rartemp\\HomeController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.26369.rartemp\\HomeController.cs",
@@ -543,12 +450,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.26369.rartemp\\HomeController.cs",
               "ViewState": "AgIAALUCAAAAAAAAAAAAAMwCAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:47:07.338Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:47:07.338Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 17,
               "Title": "CommunityController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.24656.rartemp\\CommunityController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.24656.rartemp\\CommunityController.cs",
@@ -556,12 +462,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.24656.rartemp\\CommunityController.cs",
               "ViewState": "AgIAAEkDAAAAAAAAAAAAAGADAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:46:50.244Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:46:50.244Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 18,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.23069.rartemp\\AccountController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.23069.rartemp\\AccountController.cs",
@@ -569,12 +474,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.23069.rartemp\\AccountController.cs",
               "ViewState": "AgIAALYGAAAAAAAAAAAAAM0GAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:46:34.364Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:46:34.364Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 19,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa6356.17742.rartemp\\appsettings.json",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.17742.rartemp\\appsettings.json",
@@ -582,12 +486,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa6356.17742.rartemp\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAYAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-13T18:45:41.177Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:45:41.177Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 20,
               "Title": "MyExchanges.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\SkillRequest\\MyExchanges.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\SkillRequest\\MyExchanges.cshtml",
@@ -595,12 +498,11 @@
               "RelativeToolTip": "Swapster\\Views\\SkillRequest\\MyExchanges.cshtml",
               "ViewState": "AgIAADYCAAAAAAAAAADwv00CAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:23:13.409Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:23:13.409Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 21,
               "Title": "MyExchanges.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.32201.rartemp\\MyExchanges.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.32201.rartemp\\MyExchanges.cshtml",
@@ -608,12 +510,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.32201.rartemp\\MyExchanges.cshtml",
               "ViewState": "AgIAADQCAAAAAAAAAAAowE0CAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:23:05.7Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:23:05.7Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 23,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.29926.rartemp\\Index.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.29926.rartemp\\Index.cshtml",
@@ -621,12 +522,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.29926.rartemp\\Index.cshtml",
               "ViewState": "AgIAAAgCAAAAAAAAAAAowCECAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:22:42.93Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:22:42.93Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 22,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Skill\\Index.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Skill\\Index.cshtml",
@@ -634,12 +534,11 @@
               "RelativeToolTip": "Swapster\\Views\\Skill\\Index.cshtml",
               "ViewState": "AgIAAAoCAAAAAAAAAAAAACECAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:22:39.374Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:22:39.374Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 24,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Skill\\Create.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Skill\\Create.cshtml",
@@ -647,12 +546,11 @@
               "RelativeToolTip": "Swapster\\Views\\Skill\\Create.cshtml",
               "ViewState": "AgIAAOIAAAAAAAAAAAAAAPkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:22:32.58Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:22:32.58Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 25,
               "Title": "Create.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.27829.rartemp\\Create.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.27829.rartemp\\Create.cshtml",
@@ -660,12 +558,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.27829.rartemp\\Create.cshtml",
               "ViewState": "AgIAAOAAAAAAAAAAAAAowPkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:22:21.98Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:22:21.98Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 26,
               "Title": "Settings.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Settings.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Home\\Settings.cshtml",
@@ -673,12 +570,11 @@
               "RelativeToolTip": "Swapster\\Views\\Home\\Settings.cshtml",
               "ViewState": "AgIAAL0BAAAAAAAAAAAAANQBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:20:29.148Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:20:29.148Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 27,
               "Title": "Settings.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.15526.rartemp\\Settings.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.15526.rartemp\\Settings.cshtml",
@@ -686,12 +582,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.15526.rartemp\\Settings.cshtml",
               "ViewState": "AgIAALsBAAAAAAAAAAAowNQBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:20:18.927Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:20:18.927Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 28,
               "Title": "MyAccount.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.8968.rartemp\\MyAccount.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.8968.rartemp\\MyAccount.cshtml",
@@ -699,12 +594,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.8968.rartemp\\MyAccount.cshtml",
               "ViewState": "AgIAABoEAAAAAAAAAAAowDMEAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:19:13.357Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:19:13.357Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 29,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\Login.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Account\\Login.cshtml",
@@ -712,12 +606,11 @@
               "RelativeToolTip": "Swapster\\Views\\Account\\Login.cshtml",
               "ViewState": "AgIAANwCAAAAAAAAAAAAAPMCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:18:52.408Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:18:52.408Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 30,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.5474.rartemp\\Login.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.5474.rartemp\\Login.cshtml",
@@ -725,12 +618,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.5474.rartemp\\Login.cshtml",
               "ViewState": "AgIAANoCAAAAAAAAAAAowPMCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:18:38.401Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:18:38.401Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 33,
               "Title": "_UserSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.47171.rartemp\\_UserSidebar.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.47171.rartemp\\_UserSidebar.cshtml",
@@ -738,12 +630,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.47171.rartemp\\_UserSidebar.cshtml",
               "ViewState": "AgIAALMAAAAAAAAAAAAowMwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:17:15.364Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:17:15.364Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 35,
               "Title": "_AdminSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.45591.rartemp\\_AdminSidebar.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.45591.rartemp\\_AdminSidebar.cshtml",
@@ -751,12 +642,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.45591.rartemp\\_AdminSidebar.cshtml",
               "ViewState": "AgIAAIEAAAAAAAAAAAAowJoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:16:59.564Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:16:59.564Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 37,
               "Title": "Conversation.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.41014.rartemp\\Conversation.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.41014.rartemp\\Conversation.cshtml",
@@ -764,12 +654,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.41014.rartemp\\Conversation.cshtml",
               "ViewState": "AgIAACQCAAAAAAAAAAAowD0CAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:16:13.799Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:16:13.799Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 38,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Chat\\Index.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Chat\\Index.cshtml",
@@ -777,12 +666,11 @@
               "RelativeToolTip": "Swapster\\Views\\Chat\\Index.cshtml",
               "ViewState": "AgIAAPgAAAAAAAAAAAAAAA8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:16:04.82Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:16:04.82Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 39,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.38876.rartemp\\Index.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.38876.rartemp\\Index.cshtml",
@@ -790,12 +678,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.38876.rartemp\\Index.cshtml",
               "ViewState": "AgIAAPYAAAAAAAAAAAAowA8BAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:15:52.418Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:15:52.418Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 32,
               "Title": "_UserSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Shared\\_UserSidebar.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Shared\\_UserSidebar.cshtml",
@@ -803,12 +690,11 @@
               "RelativeToolTip": "Swapster\\Views\\Shared\\_UserSidebar.cshtml",
               "ViewState": "AgIAALUAAAAAAAAAAAAAAMwAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T15:39:53.34Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T15:39:53.34Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 31,
               "Title": "sidebar.css",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\wwwroot\\css\\sidebar.css",
               "RelativeDocumentMoniker": "Swapster\\wwwroot\\css\\sidebar.css",
@@ -816,12 +702,11 @@
               "RelativeToolTip": "Swapster\\wwwroot\\css\\sidebar.css",
               "ViewState": "AgIAAFgBAAAAAAAAAAAowHEBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
-              "WhenOpened": "2026-12-13T15:37:05.939Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T15:37:05.939Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 41,
               "Title": "ChatController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.35891.rartemp\\ChatController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.35891.rartemp\\ChatController.cs",
@@ -829,12 +714,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.35891.rartemp\\ChatController.cs",
               "ViewState": "AgIAAOkAAAAAAAAAAAAAAAABAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:15:22.566Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:15:22.566Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 42,
               "Title": "Exchanges.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Admin\\Exchanges.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Admin\\Exchanges.cshtml",
@@ -842,12 +726,11 @@
               "RelativeToolTip": "Swapster\\Views\\Admin\\Exchanges.cshtml",
               "ViewState": "AgIAAB0BAAAAAAAAAAAAADQBAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:14:04.714Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:14:04.714Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 34,
               "Title": "_AdminSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Shared\\_AdminSidebar.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Shared\\_AdminSidebar.cshtml",
@@ -855,12 +738,11 @@
               "RelativeToolTip": "Swapster\\Views\\Shared\\_AdminSidebar.cshtml",
               "ViewState": "AgIAAIMAAAAAAAAAAAAAAJoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T15:36:26.379Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T15:36:26.379Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 43,
               "Title": "Exchanges.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8928.27619.rartemp\\Exchanges.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.27619.rartemp\\Exchanges.cshtml",
@@ -868,12 +750,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8928.27619.rartemp\\Exchanges.cshtml",
               "ViewState": "AgIAABsBAAAAAAAAAAAowDQBAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:13:59.889Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:13:59.889Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 36,
               "Title": "Conversation.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Chat\\Conversation.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Chat\\Conversation.cshtml",
@@ -881,12 +762,11 @@
               "RelativeToolTip": "Swapster\\Views\\Chat\\Conversation.cshtml",
               "ViewState": "AgIAACYCAAAAAAAAAAAAAD0CAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:43:26.575Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:43:26.575Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 44,
               "Title": "ConversationSummaryViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Models\\ConversationSummaryViewModel.cs",
               "RelativeDocumentMoniker": "Swapster\\Models\\ConversationSummaryViewModel.cs",
@@ -894,12 +774,11 @@
               "RelativeToolTip": "Swapster\\Models\\ConversationSummaryViewModel.cs",
               "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAAkAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T18:09:58.507Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:09:58.507Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 40,
               "Title": "ChatController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Controllers\\ChatController.cs",
               "RelativeDocumentMoniker": "Swapster\\Controllers\\ChatController.cs",
@@ -907,12 +786,11 @@
               "RelativeToolTip": "Swapster\\Controllers\\ChatController.cs",
               "ViewState": "AgIAAOkAAAAAAAAAAAAAAAABAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:40:51.081Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:40:51.081Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 45,
               "Title": "Posts.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Admin\\Posts.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Admin\\Posts.cshtml",
@@ -920,12 +798,11 @@
               "RelativeToolTip": "Swapster\\Views\\Admin\\Posts.cshtml",
               "ViewState": "AgIAANEBAAAAAAAAAAAAAOgBAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T18:13:14.829Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T18:13:14.829Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 46,
               "Title": "Terms.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Terms.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Home\\Terms.cshtml",
@@ -933,12 +810,11 @@
               "RelativeToolTip": "Swapster\\Views\\Home\\Terms.cshtml",
               "ViewState": "AgIAAGMCAAAAAAAAAADwv3oCAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:53:07.217Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:53:07.217Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 47,
               "Title": "Terms.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.1949.rartemp\\Terms.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.1949.rartemp\\Terms.cshtml",
@@ -946,12 +822,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.1949.rartemp\\Terms.cshtml",
               "ViewState": "AgIAAGECAAAAAAAAAAAowHoCAAAGAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:53:03.238Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:53:03.238Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 48,
               "Title": "Index.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.49624.rartemp\\Index.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.49624.rartemp\\Index.cshtml",
@@ -959,12 +834,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.49624.rartemp\\Index.cshtml",
               "ViewState": "AgIAANkGAAAAAAAAAAAowPIGAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:52:39.889Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:52:39.889Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 49,
               "Title": "ChatViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Models\\ChatViewModel.cs",
               "RelativeDocumentMoniker": "Swapster\\Models\\ChatViewModel.cs",
@@ -972,12 +846,11 @@
               "RelativeToolTip": "Swapster\\Models\\ChatViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAMAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:42:42.242Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:42:42.242Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 50,
               "Title": "ChatViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.38436.rartemp\\ChatViewModel.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.38436.rartemp\\ChatViewModel.cs",
@@ -985,12 +858,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.38436.rartemp\\ChatViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:42:28.004Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:42:28.004Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 51,
               "Title": "Signup.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.35341.rartemp\\Signup.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.35341.rartemp\\Signup.cshtml",
@@ -998,12 +870,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.35341.rartemp\\Signup.cshtml",
               "ViewState": "AgIAAJ4CAAAAAAAAAAAowLcCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:41:57.064Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:41:57.064Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 52,
               "Title": "Login.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.33930.rartemp\\Login.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.33930.rartemp\\Login.cshtml",
@@ -1011,38 +882,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.33930.rartemp\\Login.cshtml",
               "ViewState": "AgIAALkCAAAAAAAAAAAowNICAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:41:43.009Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:41:43.009Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Swapster\\Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Swapster\\Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAANsGAAAAAAAAAAAAAOsGAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-11-05T15:56:48.206Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 58,
-              "Title": "ForgotPassword.cshtml",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\ForgotPassword.cshtml",
-              "RelativeDocumentMoniker": "Swapster\\Views\\Account\\ForgotPassword.cshtml",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Account\\ForgotPassword.cshtml",
-              "RelativeToolTip": "Swapster\\Views\\Account\\ForgotPassword.cshtml",
-              "ViewState": "AgIAAEUBAAAAAAAAAAAAAFwBAAAGAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:41:26.957Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 53,
               "Title": "ChatController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.28173.rartemp\\ChatController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.28173.rartemp\\ChatController.cs",
@@ -1050,12 +894,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.28173.rartemp\\ChatController.cs",
               "ViewState": "AgIAAKsAAAAAAAAAAAAAAMIAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:40:45.373Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:40:45.373Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 54,
               "Title": "AccountController.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.24385.rartemp\\AccountController.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.24385.rartemp\\AccountController.cs",
@@ -1063,12 +906,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.24385.rartemp\\AccountController.cs",
               "ViewState": "AgIAAHMGAAAAAAAAAAAAAIoGAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:40:07.505Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:40:07.505Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 56,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.19493.rartemp\\_Layout.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.19493.rartemp\\_Layout.cshtml",
@@ -1076,12 +918,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.19493.rartemp\\_Layout.cshtml",
               "ViewState": "AgIAADACAAAAAAAAAAAowEkCAAAHAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T17:39:18.764Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:39:18.764Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 57,
               "Title": "appsettings.json",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.16328.rartemp\\appsettings.json",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.16328.rartemp\\appsettings.json",
@@ -1089,25 +930,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.16328.rartemp\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-13T17:38:46.96Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:38:46.96Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
-              "Title": "EmailService.cs",
-              "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\EmailService.cs",
-              "RelativeDocumentMoniker": "Swapster\\Services\\EmailService.cs",
-              "ToolTip": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Services\\EmailService.cs",
-              "RelativeToolTip": "Swapster\\Services\\EmailService.cs",
-              "ViewState": "AgIAAAIAAAAAAAAAAAAAAAkAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:38:13.614Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 58,
               "Title": "EmailService.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa15480.11593.rartemp\\EmailService.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.11593.rartemp\\EmailService.cs",
@@ -1115,25 +942,11 @@
               "RelativeToolTip": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa15480.11593.rartemp\\EmailService.cs",
               "ViewState": "AgIAACoAAAAAAAAAAAAAAEEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T17:38:00.089Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T17:38:00.089Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
-              "Title": "secrets.json",
-              "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
-              "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
-              "ToolTip": "C:\\Users\\Meesam\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
-              "RelativeToolTip": "..\\..\\..\\AppData\\Roaming\\Microsoft\\UserSecrets\\7397e78f-412a-48c3-9317-167807fac1a7\\secrets.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAIAAAAsAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2026-12-13T16:11:17.955Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 55,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Shared\\_Layout.cshtml",
@@ -1141,12 +954,11 @@
               "RelativeToolTip": "Swapster\\Views\\Shared\\_Layout.cshtml",
               "ViewState": "AgIAADICAAAAAAAAAAAAADoCAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-12-13T15:39:29.838Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T15:39:29.838Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 67,
+              "DocumentIndex": 59,
               "Title": "AdminDashboardViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Models\\AdminDashboardViewModel.cs",
               "RelativeDocumentMoniker": "Swapster\\Models\\AdminDashboardViewModel.cs",
@@ -1154,12 +966,11 @@
               "RelativeToolTip": "Swapster\\Models\\AdminDashboardViewModel.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAA9AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-13T15:42:26.803Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-13T15:42:26.803Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 68,
+              "DocumentIndex": 60,
               "Title": "AdminDashboardViewModel.cs",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8288.17684.rartemp\\AdminDashboardViewModel.cs",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8288.17684.rartemp\\AdminDashboardViewModel.cs",
@@ -1171,7 +982,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 69,
+              "DocumentIndex": 61,
               "Title": "AdminDashboardViewModel.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\source\\repos\\Swapster\\Swapster\\Views\\Home\\AdminDashboardViewModel.cshtml",
               "RelativeDocumentMoniker": "Swapster\\Views\\Home\\AdminDashboardViewModel.cshtml",
@@ -1183,7 +994,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 70,
+              "DocumentIndex": 62,
               "Title": "AdminDashboardViewModel.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8288.6586.rartemp\\AdminDashboardViewModel.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8288.6586.rartemp\\AdminDashboardViewModel.cshtml",
@@ -1195,7 +1006,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 71,
+              "DocumentIndex": 63,
               "Title": "_UserSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8288.2236.rartemp\\_UserSidebar.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8288.2236.rartemp\\_UserSidebar.cshtml",
@@ -1207,7 +1018,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 72,
+              "DocumentIndex": 64,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8288.48931.rartemp\\_Layout.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8288.48931.rartemp\\_Layout.cshtml",
@@ -1219,7 +1030,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 73,
+              "DocumentIndex": 65,
               "Title": "_AdminSidebar.cshtml",
               "DocumentMoniker": "C:\\Users\\Meesam\\AppData\\Local\\Temp\\Rar$DIa8288.45914.rartemp\\_AdminSidebar.cshtml",
               "RelativeDocumentMoniker": "..\\..\\..\\AppData\\Local\\Temp\\Rar$DIa8288.45914.rartemp\\_AdminSidebar.cshtml",

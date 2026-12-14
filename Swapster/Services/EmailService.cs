@@ -7,6 +7,8 @@ namespace Swapster.Services
     {
         private readonly string _fromEmail;
         private readonly string _appPassword;
+
+        public string LastError { get; private set; } = string.Empty;
         public EmailService(IConfiguration configuration)
         {
             _fromEmail =
@@ -21,8 +23,10 @@ namespace Swapster.Services
             if (string.IsNullOrWhiteSpace(_fromEmail) ||
                 string.IsNullOrWhiteSpace(_appPassword))
             {
-                Console.WriteLine(
-                    "EMAIL ERROR: EmailSettings:FromEmail or EmailSettings:AppPassword is not set.");
+                LastError =
+                    "EmailSettings:AppPassword is not set (User Secrets or Azure setting is empty).";
+
+                Console.WriteLine("EMAIL ERROR: " + LastError);
 
                 return false;
             }
@@ -52,7 +56,11 @@ namespace Swapster.Services
             }
             catch (Exception ex)
             {
-                Console.WriteLine("EMAIL ERROR: " + ex.Message);
+                LastError = ex.InnerException == null
+                    ? ex.Message
+                    : ex.Message + " | " + ex.InnerException.Message;
+
+                Console.WriteLine("EMAIL ERROR: " + LastError);
                 return false;
             }
         }

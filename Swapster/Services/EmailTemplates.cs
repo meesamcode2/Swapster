@@ -50,7 +50,6 @@ namespace Swapster.Services
             return Layout(
                 title: "Welcome to Swapster",
                 preheader: $"Welcome aboard, {name}! Confirm your email to start swapping skills on Swapster.",
-                emoji: "&#127881;",
                 heading: $"Welcome to Swapster, {name}!",
                 subheading: "Teach what you know. Learn what you love.",
                 bodyHtml: body,
@@ -96,7 +95,6 @@ namespace Swapster.Services
             return Layout(
                 title: "Reset your Swapster password",
                 preheader: "Use this link to reset your Swapster password. It expires soon.",
-                emoji: "&#128272;",
                 heading: "Reset your password",
                 subheading: "Let's get you back into Swapster.",
                 bodyHtml: body,
@@ -107,8 +105,7 @@ namespace Swapster.Services
         private static string Layout(
             string title,
             string preheader,
-            string emoji,
-            string heading,
+             string heading,
             string subheading,
             string bodyHtml,
             string footerNote)
@@ -143,7 +140,7 @@ namespace Swapster.Services
                     Swap<span style=""color:#ffd8cf;"">ster</span>
                 </div>
 
-                <div style=""font-size:52px;line-height:1;margin:26px 0 14px;"">{emoji}</div>
+                <div style=""font-size:52px;line-height:1;margin:26px 0 14px;""></div>
 
                 <h1 style=""margin:0;font-size:28px;line-height:1.3;font-weight:800;color:#ffffff;"">
                     {heading}
@@ -184,9 +181,7 @@ namespace Swapster.Services
 </html>";
         }
 
-        // =====================================================
-        // BUILDING BLOCKS
-        // =====================================================
+
 
         private static string SafeName(string? username) =>
             WebUtility.HtmlEncode(

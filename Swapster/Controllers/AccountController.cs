@@ -898,6 +898,15 @@ namespace Swapster.Controllers
                 ViewBag.Error =
                     "Email could not be sent. Check Gmail app password or SMTP settings.";
 
+                var env = HttpContext.RequestServices
+                    .GetService<IWebHostEnvironment>();
+
+                if (env != null && env.IsDevelopment() &&
+                    !string.IsNullOrEmpty(_emailService.LastError))
+                {
+                    ViewBag.Error += " Details: " + _emailService.LastError;
+                }
+
                 return View();
             }
 

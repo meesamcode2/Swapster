@@ -26,7 +26,7 @@
     var profileSteps = new List<(bool Done, string Label, string Controller, string Action)>
     {
         (true, "Create your account", "Account", "MyAccount"),
-        (Model?.HasProfile ?? false, "Set up your profile", "Profile", "Setup"),
+        (Model?.HasProfile ?? false, "Set up your profile", "Account", "MyAccount"),
         (Model?.HasBio ?? false, "Write a short bio", "Account", "MyAccount"),
         ((Model?.SkillsOffered ?? 0) > 0, "Add a skill you can teach", "Skill", "Create"),
         ((Model?.SkillsWanted ?? 0) > 0, "Add a skill you want to learn", "Skill", "Create")

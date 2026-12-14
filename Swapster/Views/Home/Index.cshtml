@@ -1171,7 +1171,7 @@
 
         <div>
 
-            <span class="sw-badge"><i></i> Skill exchange community</span>
+            <span><i></i> Skill exchange community</span>
 
             <h1>
                 Learn new skills.<br />
@@ -1397,13 +1397,17 @@
 
                     @if (isSignedIn)
                             {
-                                <a class="sw-btn sw-btn-dark sw-btn-sm"
-                                   asp-controller="Request"
-                                   asp-action="Send"
-                                   asp-route-skillId="@r.SkillId"
-                                   asp-route-receiverId="@r.UserId">
-                                    Request skill
-                                </a>
+                                <form asp-controller="SkillRequest"
+                                      asp-action="Send"
+                                      method="post"
+                                      style="margin: 0;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="skillId" value="@r.SkillId" />
+                                    <input type="hidden" name="receiverId" value="@r.UserId" />
+                                    <button type="submit" class="sw-btn sw-btn-dark sw-btn-sm">
+                                        Request skill
+                                    </button>
+                                </form>
                             }
                             else
                             {

@@ -13,7 +13,7 @@ namespace Swapster.Controllers
 {
     public class CommunityController : Controller
     {
-        private const long MaxImageSize = 5 * 1024 * 1024; // 5 MB
+        private const long MaxImageSize = 5 * 1024 * 1024;
 
         private static readonly string[] AllowedExtensions =
         {
@@ -31,7 +31,7 @@ namespace Swapster.Controllers
         };
 
         private const long MaxVideoSize =
-            50 * 1024 * 1024; // 50 MB
+            50 * 1024 * 1024;
 
         private static readonly string[] AllowedVideoExtensions =
         {
@@ -58,9 +58,6 @@ namespace Swapster.Controllers
             _environment = environment;
         }
 
-        // =====================================================
-        // AUTHENTICATED ACTIVE USER
-        // =====================================================
 
         private async Task<User?> GetAuthenticatedUserAsync()
         {
@@ -88,12 +85,6 @@ namespace Swapster.Controllers
             return user;
         }
 
-        // =====================================================
-        // COMMUNITY PAGE
-        // The community feed is shown on the Dashboard,
-        // so this address just sends the user there
-        // (there is no separate Community page).
-        // =====================================================
 
         [HttpGet]
         public IActionResult Index()
@@ -104,10 +95,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CREATE POST
-        // Text-only, image-only, or text + image
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -413,11 +400,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // EDIT POST
-        // Only the owner can edit the post.
-        // Existing image/video remains attached.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -503,10 +485,6 @@ namespace Swapster.Controllers
         }
 
 
-        // =====================================================
-        // DELETE POST
-        // Permanent delete. Only the owner can delete it.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -585,10 +563,6 @@ namespace Swapster.Controllers
         }
 
 
-        // =====================================================
-        // DELETE UPLOADED POST FILE
-        // Only files under wwwroot/uploads/posts are deleted.
-        // =====================================================
 
         private void DeleteUploadedPostFile(
             string? relativePath)
@@ -638,9 +612,6 @@ namespace Swapster.Controllers
         }
 
 
-        // =====================================================
-        // LIKE / UNLIKE POST
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -712,9 +683,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // ADD COMMENT
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -801,10 +769,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // RECORD SHARE
-        // Called by JavaScript before native share/copy-link.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]

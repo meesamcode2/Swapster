@@ -19,9 +19,6 @@ namespace Swapster.Controllers
             _context = context;
         }
 
-        // =====================================================
-        // CURRENT USER
-        // =====================================================
 
         private int? GetCurrentUserId()
         {
@@ -59,9 +56,6 @@ namespace Swapster.Controllers
             return user;
         }
 
-        // =====================================================
-        // EXPLORE ACTIVE OFFERED SKILLS
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Index()
@@ -96,9 +90,6 @@ namespace Swapster.Controllers
             return View(skills);
         }
 
-        // =====================================================
-        // SEARCH ACTIVE OFFERED SKILLS
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Search(
@@ -131,7 +122,6 @@ namespace Swapster.Controllers
                         !skill.User.IsBlocked &&
                         !skill.User.IsDeactivated);
 
-            // Do not show the current user's own offered skills.
             if (currentUserId.HasValue)
             {
                 query =
@@ -139,7 +129,6 @@ namespace Swapster.Controllers
                         skill.UserId != currentUserId.Value);
             }
 
-            // Search by skill name, description, or username.
             if (!string.IsNullOrWhiteSpace(
                     cleanedSearch))
             {
@@ -164,7 +153,6 @@ namespace Swapster.Controllers
                         ));
             }
 
-            // Location is stored in UserProfiles.
             if (!string.IsNullOrWhiteSpace(
                     cleanedLocation))
             {
@@ -185,7 +173,6 @@ namespace Swapster.Controllers
                         ));
             }
 
-            // Gender is optional and stored in UserProfiles.
             if (!string.IsNullOrWhiteSpace(
                     cleanedGender))
             {
@@ -205,7 +192,6 @@ namespace Swapster.Controllers
                         ));
             }
 
-            // Availability can be filtered by day, time, or both.
             if (dayOfWeek.HasValue ||
                 availableAt.HasValue)
             {
@@ -281,9 +267,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CREATE SKILL GET
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Create()
@@ -315,9 +298,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CREATE OFFERED + WANTED SKILL
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -359,9 +339,6 @@ namespace Swapster.Controllers
                 model.Description?.Trim()
                 ?? string.Empty;
 
-            // =================================================
-            // VALIDATION
-            // =================================================
 
             if (string.IsNullOrWhiteSpace(
                     offeredSkillName))
@@ -410,9 +387,6 @@ namespace Swapster.Controllers
             int userId =
                 currentUser.UserId;
 
-            // =================================================
-            // DUPLICATE ACTIVE OFFERED SKILL CHECK
-            // =================================================
 
             bool offeredSkillExists =
                 await _context.UserSkills
@@ -431,9 +405,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // =================================================
-            // DUPLICATE ACTIVE WANTED SKILL CHECK
-            // =================================================
 
             bool wantedSkillExists =
                 await _context.UserWantedSkills
@@ -460,9 +431,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // =================================================
-            // CREATE OFFERED SKILL
-            // =================================================
 
             var userSkill =
                 new UserSkill
@@ -489,9 +457,6 @@ namespace Swapster.Controllers
                         null
                 };
 
-            // =================================================
-            // CREATE WANTED SKILL
-            // =================================================
 
             var userWantedSkill =
                 new UserWantedSkill
@@ -548,9 +513,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // USER SOFT DELETE OFFERED SKILL
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -606,9 +568,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // USER SOFT DELETE WANTED SKILL
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -664,11 +623,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // USER EDIT OFFERED SKILL
-        // Name, description and level can be changed from
-        // My Account instead of deleting and adding again.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -780,9 +734,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // USER EDIT WANTED SKILL
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -883,9 +834,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // INVALID CREATE MODEL HELPER
-        // =====================================================
 
         private IActionResult HandleInvalidCreateModel(
             AddSkillViewModel model,

@@ -12,7 +12,6 @@ namespace Swapster.Models
 
         public int UserId { get; set; }
 
-        // Text is optional because an image-only post is allowed.
         [StringLength(2000)]
         public string? Content { get; set; }
 

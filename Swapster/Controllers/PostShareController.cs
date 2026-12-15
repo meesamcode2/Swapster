@@ -25,9 +25,6 @@ namespace Swapster.Controllers
                 .GetInt32("UserId");
         }
 
-        // =====================================================
-        // USERS THAT ALREADY EXIST IN CURRENT USER'S MESSAGES
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Recipients(
@@ -134,9 +131,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // SHARE POST INTO AN EXISTING CONVERSATION
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]

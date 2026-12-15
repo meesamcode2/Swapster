@@ -30,9 +30,7 @@ namespace Swapster.Controllers
             _passwordHasher = new PasswordHasher<User>();
         }
 
-        // =====================================================
-        // SESSION HELPERS
-        // =====================================================
+
 
         private void SetUserSession(User user)
         {
@@ -91,10 +89,6 @@ namespace Swapster.Controllers
             return user;
         }
 
-        // =====================================================
-        // RESET PASSWORD EMAIL HELPER
-        // Used by Forgot Password + Settings Change Password
-        // =====================================================
 
         private async Task<bool> CreateAndSendPasswordResetEmailAsync(
             User user)
@@ -144,10 +138,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // WELCOME + VERIFICATION EMAIL HELPER
-        // Used by Signup, Login (unverified) and Resend.
-        // =====================================================
 
         private const int VerificationExpiryHours = 24;
 
@@ -195,8 +185,7 @@ namespace Swapster.Controllers
             );
         }
 
-        // A fresh link was sent less than a minute ago.
-        // Stops the resend button from spamming the inbox.
+
         private static bool VerificationSentRecently(
             User user)
         {
@@ -207,9 +196,7 @@ namespace Swapster.Controllers
                            .AddSeconds(-60);
         }
 
-        // =====================================================
-        // USER LOGIN
-        // =====================================================
+
 
         [HttpGet]
         public IActionResult Login()
@@ -267,9 +254,7 @@ namespace Swapster.Controllers
                 return View();
             }
 
-            // Blocked / deactivated accounts get a clear
-            // message even if the password is wrong, so the
-            // user knows why they cannot sign in.
+
             if (user.IsBlocked)
             {
                 ViewBag.AccountStatus =
@@ -281,8 +266,7 @@ namespace Swapster.Controllers
                 return View();
             }
 
-            // Self-deactivated account stays disabled until
-            // an administrator reactivates it.
+
             if (user.IsDeactivated)
             {
                 ViewBag.AccountStatus =
@@ -319,8 +303,6 @@ namespace Swapster.Controllers
 
             _loginAttempts.Reset(email);
 
-            // New users must confirm their email before
-            // they can sign in. Admins are not affected.
             if (!user.IsEmailVerified &&
                 user.AccessLevel != 1)
             {
@@ -343,9 +325,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // ADMIN LOGIN
-        // =====================================================
 
         [HttpGet]
         public IActionResult AdminLogin()
@@ -448,9 +427,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // SIGNUP
-        // =====================================================
 
         [HttpGet]
         public IActionResult Signup()
@@ -500,7 +476,6 @@ namespace Swapster.Controllers
                 return View(user);
             }
 
-            // Same minimum length as Reset Password.
             if (password.Length < 6)
             {
                 ViewBag.Error =
@@ -526,9 +501,7 @@ namespace Swapster.Controllers
 
             if (existingUser != null)
             {
-                // Registered before but never verified:
-                // send a fresh welcome/verification email
-                // instead of a dead-end error.
+
                 if (!existingUser.IsEmailVerified &&
                     existingUser.AccessLevel != 1)
                 {
@@ -556,8 +529,7 @@ namespace Swapster.Controllers
                 return View(user);
             }
 
-            // Usernames are shown in chat, exchanges and posts,
-            // so two accounts cannot have the same one.
+
             string usernameLower =
                 user.Username.ToLower();
 
@@ -603,7 +575,6 @@ namespace Swapster.Controllers
 
             await _context.SaveChangesAsync();
 
-            // Send the welcome + verification email right away.
             bool emailSent =
                 await CreateAndSendVerificationEmailAsync(
                     user);
@@ -621,9 +592,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // VERIFY EMAIL
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> VerifyEmail(
@@ -683,7 +651,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // Verified -> sign the user straight in.
             SetUserSession(user);
 
             TempData["Success"] =
@@ -695,9 +662,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // RESEND EMAIL VERIFICATION
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -750,9 +714,7 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CHECK YOUR EMAIL (shown after signup)
-        // =====================================================
+
 
         [HttpGet]
         public IActionResult CheckEmail(
@@ -771,9 +733,6 @@ namespace Swapster.Controllers
             return View();
         }
 
-        // =====================================================
-        // RESEND VERIFICATION (no login needed)
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -842,9 +801,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // FORGOT PASSWORD
-        // =====================================================
 
         [HttpGet]
         public IActionResult ForgotPassword()
@@ -916,10 +872,6 @@ namespace Swapster.Controllers
             return View();
         }
 
-        // =====================================================
-        // SETTINGS -> CHANGE PASSWORD
-        // Sends reset link to logged-in user's current email.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -962,9 +914,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // RESET PASSWORD GET
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> ResetPassword(
@@ -1003,9 +952,6 @@ namespace Swapster.Controllers
             return View();
         }
 
-        // =====================================================
-        // RESET PASSWORD POST
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -1068,7 +1014,6 @@ namespace Swapster.Controllers
                     newPassword
                 );
 
-            // A new password ends any login lock on this email.
             _loginAttempts.Reset(user.Email);
 
             user.VerificationToken =
@@ -1077,8 +1022,6 @@ namespace Swapster.Controllers
             user.TokenExpiry =
                 null;
 
-            // The reset link reached their inbox,
-            // so the email is confirmed as well.
             if (!user.IsEmailVerified)
             {
                 user.IsEmailVerified =
@@ -1106,8 +1049,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // Password reset does not reactivate a
-            // deactivated account.
             if (user.IsDeactivated)
             {
                 HttpContext.Session.Clear();
@@ -1140,9 +1081,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // MY ACCOUNT
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> MyAccount()
@@ -1165,9 +1103,6 @@ namespace Swapster.Controllers
             ViewBag.IsEmailVerified =
                 user.IsEmailVerified;
 
-            // =====================================================
-            // CURRENT PROFILE + AVAILABILITY
-            // =====================================================
 
             var userProfile =
                 await _context.UserProfiles
@@ -1189,13 +1124,13 @@ namespace Swapster.Controllers
 
             int[] orderedDays =
             {
-                1, // Monday
-                2, // Tuesday
-                3, // Wednesday
-                4, // Thursday
-                5, // Friday
-                6, // Saturday
-                0  // Sunday
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                0
             };
 
             var availability =
@@ -1229,7 +1164,6 @@ namespace Swapster.Controllers
                     })
                     .ToList();
 
-            // Current user's active offered skills
             var mySkills =
                 await _context.UserSkills
                     .AsNoTracking()
@@ -1242,7 +1176,6 @@ namespace Swapster.Controllers
                         skill.SkillId)
                     .ToListAsync();
 
-            // Current user's active wanted skills
             var wantedSkills =
                 await _context.UserWantedSkills
                     .AsNoTracking()
@@ -1255,7 +1188,6 @@ namespace Swapster.Controllers
                         skill.CreatedAt)
                     .ToListAsync();
 
-            // Other users' active offered skills
             var otherOfferedSkills =
                 await _context.UserSkills
                     .AsNoTracking()
@@ -1271,7 +1203,6 @@ namespace Swapster.Controllers
                         !skill.User.IsDeactivated)
                     .ToListAsync();
 
-            // Other users' active wanted skills
             var otherWantedSkills =
                 await _context.UserWantedSkills
                     .AsNoTracking()
@@ -1475,10 +1406,6 @@ namespace Swapster.Controllers
             return View(model);
         }
 
-        // =====================================================
-        // UPDATE PROFILE SEARCH DETAILS + AVAILABILITY
-        // Existing profile is updated; missing profile is created.
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -1667,9 +1594,6 @@ namespace Swapster.Controllers
             }
             else
             {
-                // Keep ExperienceLevel and the legacy Skills field
-                // exactly as they already are. Actual offered/wanted skills
-                // continue to be managed in their dedicated tables.
                 profile.Bio =
                     bio;
 
@@ -1732,9 +1656,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // LOGOUT
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]

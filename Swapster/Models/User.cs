@@ -26,37 +26,23 @@ namespace Swapster.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
-        // =====================================================
-        // EMAIL VERIFICATION
-        // =====================================================
-
+  
         public bool IsEmailVerified { get; set; } = false;
 
         public string? EmailVerificationToken { get; set; }
 
         public DateTime? EmailVerificationTokenExpiry { get; set; }
 
-        // =====================================================
-        // PASSWORD RESET
-        // =====================================================
-
+ 
         public string? VerificationToken { get; set; }
 
         public DateTime? TokenExpiry { get; set; }
 
-        // =====================================================
-        // ACCOUNT STATUS
-        // =====================================================
-
-        public bool IsBlocked { get; set; } = false;
+         public bool IsBlocked { get; set; } = false;
 
         public bool IsDeactivated { get; set; } = false;
 
         public DateTime? DeactivatedAt { get; set; }
-
-        // =====================================================
-        // NAVIGATION PROPERTIES
-        // =====================================================
 
         public ICollection<UserSkill> UserSkills { get; set; }
             = new List<UserSkill>();

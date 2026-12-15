@@ -29,10 +29,6 @@ namespace Swapster.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            // =====================================================
-            // SKILL REQUEST RELATIONSHIPS
-            // =====================================================
-
             modelBuilder.Entity<SkillRequest>()
                 .HasOne(request => request.Sender)
                 .WithMany()
@@ -51,11 +47,6 @@ namespace Swapster.Data
                 .HasForeignKey(request => request.SkillId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-            // =====================================================
-            // USER PROFILE RELATIONSHIP
-            // One user should have one profile.
-            // =====================================================
-
             modelBuilder.Entity<UserProfile>()
                 .HasOne(profile => profile.User)
                 .WithMany()
@@ -66,10 +57,7 @@ namespace Swapster.Data
                 .HasIndex(profile => profile.UserId)
                 .IsUnique();
 
-            // =====================================================
-            // USER AVAILABILITY RELATIONSHIP
-            // One user can have multiple day/time availability rows.
-            // =====================================================
+
 
             modelBuilder.Entity<UserAvailability>()
                 .HasOne(availability => availability.User)
@@ -87,9 +75,7 @@ namespace Swapster.Data
                         availability.EndTime
                     });
 
-            // =====================================================
-            // MESSAGE RELATIONSHIPS
-            // =====================================================
+
 
             modelBuilder.Entity<Message>()
                 .HasOne(message => message.Sender)
@@ -103,9 +89,6 @@ namespace Swapster.Data
                 .HasForeignKey(message => message.ReceiverId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // =====================================================
-            // COMMUNITY POST RELATIONSHIPS
-            // =====================================================
 
             modelBuilder.Entity<Post>()
                 .HasOne(post => post.User)
@@ -113,7 +96,6 @@ namespace Swapster.Data
                 .HasForeignKey(post => post.UserId)
                 .OnDelete(DeleteBehavior.Restrict);
 
-            // One user can like one post only once.
             modelBuilder.Entity<PostLike>()
                 .HasIndex(like =>
                     new

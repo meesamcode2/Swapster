@@ -26,7 +26,6 @@
         background: #f4f6fb;
     }
 
-    /* ================= MAIN ================= */
 
     .main {
         padding: 30px;
@@ -53,7 +52,6 @@
             opacity: 0.95;
         }
 
-    /* ================= ALERTS ================= */
 
     .alert-success {
         background: #ecfdf5;
@@ -127,7 +125,6 @@
             box-shadow: 0 13px 25px rgba(102, 116, 255, 0.3);
         }
 
-    /* ================= ADD SWAP FORM ================= */
 
     .swap-card {
         background: white;
@@ -235,7 +232,6 @@
             box-shadow: 0 16px 32px rgba(102, 116, 255, 0.32);
         }
 
-    /* ================= EXISTING SKILLS ================= */
 
     .account-grid {
         display: grid;
@@ -374,7 +370,6 @@
         font-size: 14px;
     }
 
-    /* ================= PROFILE SEARCH DETAILS ================= */
 
     .profile-settings-card {
         background: white;
@@ -535,7 +530,6 @@
 <div class="dashboard-layout">
 
 
-    <!-- ================= MAIN CONTENT ================= -->
 
     <main class="main">
 
@@ -546,7 +540,6 @@
             </div>
         </div>
 
-        <!-- SUCCESS MESSAGE -->
         @if (TempData["Success"] != null)
         {
             <div class="alert-success">
@@ -554,7 +547,6 @@
             </div>
         }
 
-        <!-- ERROR MESSAGE -->
         @if (TempData["Error"] != null)
         {
             <div class="alert-error">
@@ -562,7 +554,6 @@
             </div>
         }
 
-        <!-- ================= EMAIL VERIFICATION ================= -->
         @if (!(ViewBag.IsEmailVerified is bool isVerified && isVerified))
         {
             <div class="verification-alert">
@@ -593,7 +584,6 @@
             </div>
         }
 
-        <!-- ================= PROFILE SEARCH DETAILS ================= -->
 
         <section class="profile-settings-card">
 
@@ -741,7 +731,6 @@
         </section>
 
 
-        <!-- ================= CREATE SKILL SWAP ================= -->
         @if (ViewBag.IsEmailVerified is bool verified && verified)
         {
             <section class="swap-card">
@@ -756,13 +745,11 @@
 
                     @Html.AntiForgeryToken()
 
-                    <!-- Tells controller to return to My Account -->
 
                     <input type="hidden"
                            name="returnUrl"
                            value="MyAccount" />
 
-                    <!-- OFFERED SKILL -->
 
                     <div>
 
@@ -836,7 +823,6 @@
                         </div>
 
                     </div>
-                    <!-- WANTED SKILL -->
 
                     <div>
 
@@ -907,11 +893,9 @@
             </section>
         }
 
-        <!-- ================= EXISTING SKILLS ================= -->
 
         <section class="account-grid">
 
-            <!-- OFFERED SKILLS -->
 
             <div class="account-card">
 
@@ -1064,7 +1048,6 @@
 
             </div>
 
-            <!-- WANTED SKILLS -->
 
             <div class="account-card">
 
@@ -1243,8 +1226,6 @@
         }
     }
 
-    // Edit / Cancel buttons on "Skills I Can Teach" and
-    // "Skills I Want To Learn" show or hide the edit form.
     document.addEventListener("click", function (event) {
         const button = event.target.closest("[data-edit-toggle]");
 

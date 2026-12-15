@@ -301,7 +301,6 @@
 
 <div class="page">
 
-    <!-- ================= PAGE HEADER ================= -->
 
     <div class="sw-page-head">
 
@@ -316,7 +315,6 @@
 
     </div>
 
-    <!-- ================= MESSAGES ================= -->
     @if (TempData["Success"] != null)
     {
         <div class="alert-success">
@@ -331,7 +329,6 @@
         </div>
     }
 
-    <!-- ================= EXCHANGE LIST ================= -->
     @if (Model != null && Model.Any())
     {
         foreach (var request in Model)
@@ -368,7 +365,6 @@
 
             <div class="exchange-card">
 
-                <!-- ================= TOP INFORMATION ================= -->
 
                 <div class="exchange-top">
 
@@ -408,8 +404,6 @@
 
                     </div>
 
-                    <!-- ================= STATUS BADGE ================= -->
-
                     <div>
 
                         @if (request.Status == "Completed")
@@ -441,14 +435,12 @@
 
                 </div>
 
-                <!-- ================= PENDING REQUEST ================= -->
                 @if (request.Status == "Pending")
                 {
                     <div class="exchange-actions">
 
                         @if (isReceiver)
                         {
-                            <!-- RECEIVER CAN ACCEPT -->
 
                             <form asp-controller="SkillRequest"
                                   asp-action="Accept"
@@ -467,7 +459,6 @@
 
                             </form>
 
-                            <!-- RECEIVER CAN REJECT -->
 
                             <form asp-controller="SkillRequest"
                                   asp-action="Reject"
@@ -488,7 +479,6 @@
                         }
                         else if (isSender)
                         {
-                            <!-- SENDER ONLY WAITS -->
 
                             <span class="waiting-chip">
                                 Waiting for @otherUsername to respond
@@ -498,7 +488,6 @@
                     </div>
                 }
 
-                <!-- ================= ACCEPTED / ACTIVE ================= -->
                 @if (request.Status == "Accepted")
                 {
                     <div class="exchange-actions">
@@ -555,7 +544,6 @@
                     </div>
                 }
 
-                <!-- ================= REJECTED ================= -->
                 @if (request.Status == "Rejected")
                 {
                     <div class="rejected-note">
@@ -563,7 +551,6 @@
                     </div>
                 }
 
-                <!-- ================= COMPLETED ================= -->
                 @if (request.Status == "Completed")
                 {
                     <div class="completed-note">

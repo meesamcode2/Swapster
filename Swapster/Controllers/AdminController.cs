@@ -23,9 +23,6 @@ namespace Swapster.Controllers
             _environment = environment;
         }
 
-        // =====================================================
-        // ADMIN AUTHORIZATION CHECK
-        // =====================================================
 
         private bool IsAdmin()
         {
@@ -35,9 +32,6 @@ namespace Swapster.Controllers
             return accessLevel == 1;
         }
 
-        // =====================================================
-        // ADMIN DASHBOARD ROUTE
-        // =====================================================
 
         [HttpGet]
         public IActionResult Dashboard()
@@ -56,10 +50,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // USER MANAGEMENT
-        // Search + Role Filter + Status Filter + Activity
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Users(
@@ -89,7 +79,6 @@ namespace Swapster.Controllers
             IQueryable<User> usersQuery =
                 _context.Users.AsNoTracking();
 
-            // Search user by username or email
             if (!string.IsNullOrWhiteSpace(cleanedSearch))
             {
                 usersQuery = usersQuery.Where(user =>
@@ -97,7 +86,6 @@ namespace Swapster.Controllers
                     user.Email.Contains(cleanedSearch));
             }
 
-            // Role filter
             if (roleFilter == "admin")
             {
                 usersQuery = usersQuery.Where(user =>
@@ -113,7 +101,6 @@ namespace Swapster.Controllers
                 roleFilter = "all";
             }
 
-            // Account status filter
             if (statusFilter == "active")
             {
                 usersQuery = usersQuery.Where(user =>
@@ -133,9 +120,6 @@ namespace Swapster.Controllers
                 .OrderBy(user => user.UserId)
                 .ToListAsync();
 
-            // Used by the Admin Users view so self-deactivated accounts
-            // can be shown as "Deactivated" with a "Reactivate" action,
-            // while admin-blocked accounts still show "Blocked/Unblock".
             ViewBag.DeactivatedUserIds =
                 filteredUsers
                     .Where(user => user.IsDeactivated)
@@ -273,9 +257,6 @@ namespace Swapster.Controllers
             return View(model);
         }
 
-        // =====================================================
-        // USER DETAILS
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> UserDetails(int id)
@@ -364,9 +345,6 @@ namespace Swapster.Controllers
             return View(model);
         }
 
-        // =====================================================
-        // BLOCK / UNBLOCK USER
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -422,8 +400,6 @@ namespace Swapster.Controllers
             user.IsBlocked =
                 !user.IsBlocked;
 
-            // If the user deactivated their own account,
-            // unblocking from Admin also reactivates the account.
             if (!user.IsBlocked &&
                 user.IsDeactivated)
             {
@@ -447,9 +423,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CHANGE USER ROLE
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -517,7 +490,6 @@ namespace Swapster.Controllers
             {
                 user.AccessLevel = 1;
 
-                // Admin account cannot remain blocked or deactivated.
                 user.IsBlocked = false;
                 user.IsDeactivated = false;
                 user.DeactivatedAt = null;
@@ -534,10 +506,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // SKILL MANAGEMENT
-        // Search + Type/Level Filters + Sorting
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Skills(
@@ -598,7 +566,6 @@ namespace Swapster.Controllers
                     .Include(skill => skill.User)
                     .Where(skill => !skill.IsDeleted);
 
-            // Search by skill, username or email
             if (!string.IsNullOrWhiteSpace(cleanedSearch))
             {
                 offeredQuery = offeredQuery.Where(skill =>
@@ -622,7 +589,6 @@ namespace Swapster.Controllers
                     ));
             }
 
-            // Level filter
             if (levelFilter > 0)
             {
                 offeredQuery = offeredQuery.Where(skill =>
@@ -632,7 +598,6 @@ namespace Swapster.Controllers
                     skill.DesiredLevel == levelFilter);
             }
 
-            // Sorting
             if (sortOrder == "oldest")
             {
                 offeredQuery =
@@ -794,9 +759,6 @@ namespace Swapster.Controllers
             return View(model);
         }
 
-        // =====================================================
-        // SKILL DETAILS
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> SkillDetails(
@@ -975,9 +937,6 @@ namespace Swapster.Controllers
             return RedirectToAction(nameof(Skills));
         }
 
-        // =====================================================
-        // DELETE SKILL POST — PERMANENT DELETE
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -1056,9 +1015,6 @@ namespace Swapster.Controllers
             return RedirectToAction(nameof(Skills));
         }
 
-        // =====================================================
-        // EXCHANGE MANAGEMENT
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Exchanges()
@@ -1087,11 +1043,6 @@ namespace Swapster.Controllers
             return View(exchanges);
         }
 
-        // =====================================================
-        // COMMUNITY POST MODERATION
-        // Admin can see every community post with its comments
-        // and remove a post or a single comment.
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Posts(string? search)
@@ -1160,8 +1111,6 @@ namespace Swapster.Controllers
             string? imagePath = post.ImagePath;
             string? videoPath = post.VideoPath;
 
-            // Remove the post's likes, comments and shares first,
-            // the same way the owner's delete does.
             _context.PostLikes.RemoveRange(post.Likes);
             _context.PostComments.RemoveRange(post.Comments);
             _context.PostShares.RemoveRange(post.Shares);
@@ -1208,8 +1157,6 @@ namespace Swapster.Controllers
             return RedirectToAction(nameof(Posts), new { search });
         }
 
-        // Deletes an uploaded image or video of a removed post.
-        // Only files under wwwroot/uploads/posts are touched.
         private void DeleteUploadedPostFile(string? relativePath)
         {
             if (string.IsNullOrWhiteSpace(relativePath))
@@ -1243,17 +1190,12 @@ namespace Swapster.Controllers
             }
             catch (IOException)
             {
-                // The post is already deleted; a file that cannot be
-                // removed right now is not worth failing the request.
             }
             catch (UnauthorizedAccessException)
             {
             }
         }
 
-        // =====================================================
-        // USER ACTION REDIRECT HELPER
-        // =====================================================
 
         private IActionResult RedirectAfterUserAction(
             int userId,

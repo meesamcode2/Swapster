@@ -73,7 +73,6 @@ namespace Swapster.Services
 
                 {Note($"For your security, this link expires in {expiryMinutes} minutes and can only be used once.")}
 
-                <!-- Security box -->
                 <table role=""presentation"" width=""100%"" cellpadding=""0"" cellspacing=""0"" border=""0"" style=""background-color:#fff8f5;border:1px solid #fbe0d8;border-radius:18px;"">
                     <tr>
                         <td style=""padding:20px 24px;"">

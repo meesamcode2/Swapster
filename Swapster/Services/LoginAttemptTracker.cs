@@ -2,10 +2,7 @@
 
 namespace Swapster.Services
 {
-    // Counts wrong-password attempts per email address.
-    // After 5 wrong attempts the email is locked for 10 minutes,
-    // which stops someone from guessing passwords again and again.
-    // The counts are kept in memory, so they reset when the app restarts.
+
     public class LoginAttemptTracker
     {
         public const int MaxAttempts = 5;
@@ -24,7 +21,6 @@ namespace Swapster.Services
         private static string Key(string email) =>
             (email ?? string.Empty).Trim().ToLowerInvariant();
 
-        // Returns how many minutes are left if the email is locked, otherwise null.
         public int? GetMinutesLeft(string email)
         {
             if (!_attempts.TryGetValue(Key(email), out var info) ||
@@ -37,7 +33,6 @@ namespace Swapster.Services
 
             if (left <= TimeSpan.Zero)
             {
-                // The lock has ended: start counting again from zero.
                 _attempts.TryRemove(Key(email), out _);
                 return null;
             }
@@ -45,8 +40,7 @@ namespace Swapster.Services
             return (int)Math.Ceiling(left.TotalMinutes);
         }
 
-        // Records one wrong attempt and returns how many attempts are left
-        // before the lock (0 means the email is now locked).
+
         public int RecordFailure(string email)
         {
             var info = _attempts.GetOrAdd(Key(email), _ => new AttemptInfo());

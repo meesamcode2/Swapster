@@ -7,8 +7,6 @@ namespace Swapster.Models
     {
         public string Username { get; set; } = string.Empty;
         public string Email { get; set; } = string.Empty;
-
-        // Editable profile information.
         public string Bio { get; set; } = string.Empty;
         public string Interests { get; set; } = string.Empty;
         public string Location { get; set; } = string.Empty;

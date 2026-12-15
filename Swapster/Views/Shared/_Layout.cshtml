@@ -33,7 +33,6 @@
             color: #111827;
         }
 
-        /* ================= DEFAULT THEME NAVBAR ================= */
 
         .swapster-navbar {
             width: 100%;
@@ -83,7 +82,6 @@
             box-shadow: 0 0 18px rgba(102, 116, 255, 0.45);
         }
 
-        /* ✅ DESKTOP NAV AREA FIX */
         .layout-nav-area {
             flex: 1;
             display: flex;
@@ -199,7 +197,6 @@
             padding: 32px 22px;
         }
 
-        /* ================= FOOTER ================= */
 
         .layout-footer {
             background: white;
@@ -242,7 +239,6 @@
                     color: #6674ff;
                 }
 
-        /* ================= RESPONSIVE ================= */
 
         @@media (max-width: 900px) {
             .swapster-nav-inner {
@@ -311,30 +307,28 @@
 </head>
 
 @{
-                var bodyClass = ViewData["BodyClass"]?.ToString() ?? "";
-                var hideNavbar = ViewData["HideNavbar"] != null;
+                    var bodyClass = ViewData["BodyClass"]?.ToString() ?? "";
+                    var hideNavbar = ViewData["HideNavbar"] != null;
 
-                var fullWidth =
-                                                ViewData["FullWidth"] != null ||
-                                                bodyClass == "auth-page" ||
-                                                bodyClass == "landing-page" ||
-                                                bodyClass == "dashboard-page" ||
-                                                bodyClass == "privacy-page" ||
-                                                bodyClass == "terms-page" ||
-                                                bodyClass == "skills-page";
+                    var fullWidth =
+                                                                                    ViewData["FullWidth"] != null ||
+                                                                                    bodyClass == "auth-page" ||
+                                                                                    bodyClass == "landing-page" ||
+                                                                                    bodyClass == "dashboard-page" ||
+                                                                                    bodyClass == "privacy-page" ||
+                                                                                    bodyClass == "terms-page" ||
+                                                                                    bodyClass == "skills-page";
 
-                var isLoggedIn = Context.Session.GetInt32("UserId") != null;
+                    var isLoggedIn = Context.Session.GetInt32("UserId") != null;
 
-                // Pages that set ViewData["ActiveNav"] get the shared user sidebar (Views/Shared/_UserSidebar.cshtml).
-                // Admin pages that set ViewData["AdminNav"] get the shared admin sidebar (Views/Shared/_AdminSidebar.cshtml).
-                var isAdmin = Context.Session.GetInt32("AccessLevel") == 1;
-                var showAdminSidebar = isAdmin && ViewData["AdminNav"] != null;
-                var showSidebar = showAdminSidebar || (isLoggedIn && ViewData["ActiveNav"] != null);
+                    var isAdmin = Context.Session.GetInt32("AccessLevel") == 1;
+                    var showAdminSidebar = isAdmin && ViewData["AdminNav"] != null;
+                    var showSidebar = showAdminSidebar || (isLoggedIn && ViewData["ActiveNav"] != null);
 
-                if (showSidebar)
-                {
-                        hideNavbar = true;
-                }
+                    if (showSidebar)
+                    {
+                                hideNavbar = true;
+                    }
 }
 
 <body class="@bodyClass">
@@ -512,11 +506,8 @@
                 loader.classList.add("loader-hidden");
             }
 
-            // Hide as soon as the page has loaded (no extra delay).
             window.addEventListener("load", hideLoader);
 
-            // Back / Forward: the browser may restore the page from its cache
-            // with the loader still showing, so hide it again.
             window.addEventListener("pageshow", function (event) {
                 if (event.persisted) {
                     hideLoader();
@@ -529,7 +520,6 @@
                     link.addEventListener("click", function (event) {
                         const href = link.getAttribute("href");
 
-                        // Ctrl/Cmd/Shift click opens a new tab, so this page stays.
                         if (event.defaultPrevented ||
                             event.button !== 0 ||
                             event.ctrlKey || event.metaKey ||
@@ -547,9 +537,6 @@
                             return;
                         }
 
-                        // A link to a section of the same page (for example
-                        // /Home/Dashboard#recommended while on the Dashboard)
-                        // only scrolls, the page does not reload.
                         const url = new URL(link.href, window.location.href);
 
                         if (url.origin !== window.location.origin) {

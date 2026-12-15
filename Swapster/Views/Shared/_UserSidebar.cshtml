@@ -41,7 +41,6 @@
     int unreadMessages = 0;
     if (sidebarUserId > 0)
     {
-        // Read the name from the database so a renamed user sees the new name straight away.
         string? dbUserName = SidebarDb.Users
             .AsNoTracking()
             .Where(user => user.UserId == sidebarUserId)

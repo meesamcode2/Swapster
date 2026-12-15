@@ -14,9 +14,6 @@ namespace Swapster.Controllers
             _context = context;
         }
 
-        // Returns the logged-in user's id, or null if there is no session
-        // or the account has been blocked or deactivated
-        // (same rule as the other controllers).
         private async Task<int?> GetCurrentUserIdAsync()
         {
             int? userId = HttpContext.Session.GetInt32("UserId");
@@ -128,7 +125,6 @@ namespace Swapster.Controllers
                     : m.SenderId)
                 .Select(group =>
                 {
-                    // Messages are already sorted newest first.
                     var lastMessage = group.First();
 
                     var otherUser =
@@ -165,9 +161,6 @@ namespace Swapster.Controllers
             return View(conversations);
         }
 
-        // Called every few seconds by the open conversation page.
-        // Returns the id of the newest message between the two users,
-        // so the page only reloads its messages when something new arrived.
         [HttpGet]
         public async Task<IActionResult> LatestMessageId(int userId)
         {
@@ -228,7 +221,6 @@ namespace Swapster.Controllers
                 return NotFound();
             }
 
-            // Blocked or deactivated users cannot receive new messages.
             if (receiver.IsBlocked ||
                 receiver.IsDeactivated)
             {

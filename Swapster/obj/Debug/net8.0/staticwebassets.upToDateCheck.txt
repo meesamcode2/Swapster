@@ -1,5 +1,8 @@
-wwwroot\images\swapster.svg
+wwwroot\css\sidebar.css
+wwwroot\css\site.css
 wwwroot\favicon.ico
+wwwroot\images\swapster-logo.png
+wwwroot\images\swapster.svg
 wwwroot\js\site.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css.map
@@ -58,6 +61,3 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
-wwwroot\images\swapster-logo.png
-wwwroot\css\site.css
-wwwroot\css\sidebar.css

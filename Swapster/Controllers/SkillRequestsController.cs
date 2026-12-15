@@ -18,9 +18,6 @@ namespace Swapster.Controllers
             _context = context;
         }
 
-        // =====================================================
-        // AUTHENTICATION HELPERS
-        // =====================================================
 
         private int? GetCurrentUserId()
         {
@@ -58,9 +55,6 @@ namespace Swapster.Controllers
             return user;
         }
 
-        // =====================================================
-        // SEND SKILL EXCHANGE REQUEST
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -91,8 +85,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // Selected skill must still exist,
-            // belong to receiver and be available.
             var skill =
                 await _context.UserSkills
                     .AsNoTracking()
@@ -120,8 +112,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // Same skill ke liye Pending ya Accepted
-            // request dobara create nahi hogi.
             bool requestExists =
                 await _context.SkillRequests
                     .AnyAsync(request =>
@@ -198,9 +188,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // MY EXCHANGES
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> MyExchanges()
@@ -237,10 +224,6 @@ namespace Swapster.Controllers
             return View(requests);
         }
 
-        // =====================================================
-        // ACCEPT REQUEST
-        // Only receiver can accept Pending request
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -290,10 +273,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // REJECT REQUEST
-        // Only receiver can reject Pending request
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -343,10 +322,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // CONFIRM COMPLETION
-        // Both sender and receiver must confirm
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]

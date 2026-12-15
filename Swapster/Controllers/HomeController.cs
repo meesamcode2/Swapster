@@ -27,18 +27,12 @@ namespace Swapster.Controllers
             _aiRecommendationService = aiRecommendationService;
         }
 
-        // =====================================================
-        // LANDING PAGE
-        // =====================================================
 
         public IActionResult Index()
         {
             return View();
         }
 
-        // =====================================================
-        // USER DASHBOARD
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Dashboard()
@@ -80,9 +74,6 @@ namespace Swapster.Controllers
                 username =
                     currentUser.Username ?? username;
 
-                // =============================================
-                // PERSONALIZED SKILL RECOMMENDATIONS
-                // =============================================
 
                 var currentUserWants =
                     await _context.UserWantedSkills
@@ -113,8 +104,6 @@ namespace Swapster.Controllers
 
                     if (allOtherSkills.Any())
                     {
-                        // Ask the Flask Transformer service to rank
-                        // the real SQL skills semantically.
                         var rankedSkillIds =
                             await _aiRecommendationService
                                 .GetRecommendedSkillIdsAsync(
@@ -145,9 +134,6 @@ namespace Swapster.Controllers
                 }
             }
 
-            // =================================================
-            // FALLBACK RECOMMENDATIONS
-            // =================================================
 
             if (!recommendedSkillsList.Any())
             {
@@ -173,9 +159,6 @@ namespace Swapster.Controllers
                         .ToListAsync();
             }
 
-            // =================================================
-            // COMMUNITY POSTS
-            // =================================================
 
             var communityPosts =
                 await _context.Posts
@@ -200,9 +183,6 @@ namespace Swapster.Controllers
                     .Take(15)
                     .ToListAsync();
 
-            // =================================================
-            // DASHBOARD VIEW MODEL
-            // =================================================
 
             var model =
                 new DashboardViewModel
@@ -217,9 +197,6 @@ namespace Swapster.Controllers
                         communityPosts
                 };
 
-            // =================================================
-            // OVERVIEW STATS, SKILLS + RECENT EXCHANGES
-            // =================================================
 
             if (currentUserId.HasValue)
             {
@@ -332,9 +309,6 @@ namespace Swapster.Controllers
             return View(model);
         }
 
-        // =====================================================
-        // ADMIN DASHBOARD
-        // =====================================================
 
         [HttpGet]
         public IActionResult AdminDashboard()
@@ -362,7 +336,6 @@ namespace Swapster.Controllers
                             .GetString("Username")
                         ?? "Administrator",
 
-                    // ----- Users -----
                     TotalUsers =
                         _context.Users.Count(),
 
@@ -384,7 +357,6 @@ namespace Swapster.Controllers
                                 !user.IsEmailVerified
                         ),
 
-                    // ----- Skills and community -----
                     TotalSkills =
                         _context.UserSkills.Count(
                             skill =>
@@ -394,7 +366,6 @@ namespace Swapster.Controllers
                     TotalPosts =
                         _context.Posts.Count(),
 
-                    // ----- Exchanges -----
                     PendingRequests =
                         _context.SkillRequests.Count(
                             request =>
@@ -423,7 +394,6 @@ namespace Swapster.Controllers
                                 "Rejected"
                         ),
 
-                    // ----- Recent activity -----
                     RecentUsers =
                         _context.Users
                             .AsNoTracking()
@@ -454,9 +424,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // SETTINGS
-        // =====================================================
 
         [HttpGet]
         public async Task<IActionResult> Settings()
@@ -526,9 +493,6 @@ namespace Swapster.Controllers
             return View();
         }
 
-        // =====================================================
-        // DEACTIVATE ACCOUNT
-        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -587,9 +551,6 @@ namespace Swapster.Controllers
                 );
             }
 
-            // Mark the account as deactivated and blocked.
-            // This makes it appear in the existing Admin user-management
-            // blocked list, where an administrator can reactivate it.
             user.IsDeactivated =
                 true;
 
@@ -612,9 +573,6 @@ namespace Swapster.Controllers
             );
         }
 
-        // =====================================================
-        // STATIC PAGES
-        // =====================================================
 
         [HttpGet]
         public IActionResult Privacy()
@@ -634,9 +592,6 @@ namespace Swapster.Controllers
             return View();
         }
 
-        // =====================================================
-        // AI CHATBOT
-        // =====================================================
 
         [HttpPost]
         public async Task<IActionResult> Chat(

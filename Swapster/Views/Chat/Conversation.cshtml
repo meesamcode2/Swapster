@@ -145,7 +145,6 @@
         opacity: .72;
     }
 
-    /* Shared post message uses a card instead of a normal text bubble. */
     .message-row.shared-post-row .message-bubble {
         width: min(430px, 78vw);
         max-width: 78%;
@@ -490,9 +489,6 @@
 
         messagesArea.scrollTop = messagesArea.scrollHeight;
 
-        // Check for new messages every 4 seconds. Only the small
-        // "latest message id" is fetched each time; the messages
-        // themselves are reloaded only when something new arrived.
         const checkUrl =
             "@Url.Action("LatestMessageId", "Chat")?userId=@Model.OtherUserId";
 
@@ -528,8 +524,6 @@
                     return;
                 }
 
-                // Reload this page in the background and take only the
-                // messages part. Opening the page also marks them as read.
                 const pageResponse =
                     await fetch(window.location.href, { cache: "no-store" });
 
@@ -556,7 +550,6 @@
                     messagesArea.scrollTop = messagesArea.scrollHeight;
                 }
             } catch (error) {
-                // Network problem: try again on the next check.
             } finally {
                 busy = false;
             }
